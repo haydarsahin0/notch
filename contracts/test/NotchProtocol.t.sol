@@ -202,8 +202,9 @@ contract NotchProtocolTest is Test {
         assertEq(factory.feeSplitter().owner(), metamaskUser);
 
         // User can immediately gift from BuilderGiftVault to a real builder
+        BuilderGiftVault gv = factory.giftVault();
         vm.prank(metamaskUser);
-        factory.giftVault().giftToBuilder(bob, 3003, 99001, 25);
+        gv.giftToBuilder(bob, 3003, 99001, 25);
         assertEq(factory.token().balanceOf(bob), 25 ether);
     }
 }
