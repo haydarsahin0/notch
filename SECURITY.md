@@ -1,3 +1,5 @@
+**English** · [Türkçe](SECURITY.tr.md) · [简体中文](SECURITY.zh-CN.md)
+
 # Security Policy
 
 ## Scope

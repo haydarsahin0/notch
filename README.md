@@ -6,6 +6,10 @@
 
 <br/>
 
+**English** · [Türkçe](README.tr.md) · [简体中文](README.zh-CN.md)
+
+<br/>
+
 [![NOTCH Live Badge](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?theme=dark&v=2)](https://notchprotocol.org/#passport)
 
 [![Contracts CI](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml)
