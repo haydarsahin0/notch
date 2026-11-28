@@ -48,33 +48,39 @@ contract NotchGenesisFactory {
         address feeWallet = feeRecipient == address(0) ? owner : feeRecipient;
         address buybackWallet = buybackReserve == address(0) ? owner : buybackReserve;
 
-        giftVault = new BuilderGiftVault(owner, verifier);
-        lpVault = new LiquidityTrancheVault(owner, lpWallet);
-        founderVesting = new FounderVesting(owner, uint64(block.timestamp));
+        BuilderGiftVault _giftVault = new BuilderGiftVault(owner, verifier);
+        LiquidityTrancheVault _lpVault = new LiquidityTrancheVault(owner, lpWallet);
+        FounderVesting _founderVesting = new FounderVesting(owner, uint64(block.timestamp));
 
-        token = new NotchToken(
-            address(giftVault),
+        NotchToken _token = new NotchToken(
+            address(_giftVault),
             lpWallet,
-            address(lpVault),
-            address(founderVesting)
+            address(_lpVault),
+            address(_founderVesting)
         );
 
-        giftVault.setToken(address(token));
-        lpVault.setToken(address(token));
+        _giftVault.setToken(address(_token));
+        _lpVault.setToken(address(_token));
 
-        feeSplitter = new NotchFeeSplitter(
+        NotchFeeSplitter _feeSplitter = new NotchFeeSplitter(
             owner,
-            address(token),
+            address(_token),
             feeWallet,
             buybackWallet
         );
 
+        giftVault = _giftVault;
+        lpVault = _lpVault;
+        founderVesting = _founderVesting;
+        token = _token;
+        feeSplitter = _feeSplitter;
+
         emit NotchProtocolDeployed(
-            address(token),
-            address(giftVault),
-            address(lpVault),
-            address(founderVesting),
-            address(feeSplitter)
+            address(_token),
+            address(_giftVault),
+            address(_lpVault),
+            address(_founderVesting),
+            address(_feeSplitter)
         );
     }
 }
