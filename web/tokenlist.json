@@ -1,0 +1,27 @@
+{
+  "name": "NOTCH ($NTCH) Official Base Token List",
+  "timestamp": "2026-11-28T19:25:00.000Z",
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "logoURI": "https://haydarsahin0.github.io/notch/logo-256.png",
+  "keywords": [
+    "notch",
+    "ntch",
+    "base",
+    "open-source",
+    "github"
+  ],
+  "tokens": [
+    {
+      "chainId": 8453,
+      "address": "0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b",
+      "name": "NOTCH",
+      "symbol": "NTCH",
+      "decimals": 18,
+      "logoURI": "https://haydarsahin0.github.io/notch/logo-256.png"
+    }
+  ]
+}

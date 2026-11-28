@@ -1,0 +1,75 @@
+name: Verify Base Contracts (Blockscout & Sourcify)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - name: Install Dependencies & Build
+        run: |
+          forge install foundry-rs/forge-std --no-git
+          forge install OpenZeppelin/openzeppelin-contracts@v5.1.0 --no-git
+          forge build
+
+      - name: Verify All 6 Contracts on Base Blockscout & Sourcify (0 Cost)
+        env:
+          RPC: https://base-rpc.publicnode.com
+          TOKEN: "0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b"
+          GIFT_VAULT: "0xa9af4c22e4ecdf6caee7be61aabd250c9d956314"
+          LP_VAULT: "0x174499bc48828c84e22d4f04d58f592d5f09c772"
+          VESTING: "0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb"
+          FEE_SPLITTER: "0xb3a193f72a7676224871627db081e569b8cd1534"
+          FACTORY: "0x24f7ecb835b8ef053ae8875555f49dc5682c877a"
+          ZERO: "0x0000000000000000000000000000000000000000"
+        run: |
+          OWNER=$(cast call "$GIFT_VAULT" "owner()(address)" --rpc-url "$RPC")
+          START=$(cast call "$VESTING" "start()(uint256)" --rpc-url "$RPC" | awk '{print $1}')
+          echo "Detected on-chain owner: $OWNER, vesting start: $START"
+
+          verify_both() {
+            local addr="$1"
+            local contract="$2"
+            local args="$3"
+            echo "=== Verifying $contract at $addr ==="
+            forge verify-contract "$addr" "$contract" \
+              --chain-id 8453 \
+              --verifier blockscout \
+              --verifier-url https://base.blockscout.com/api/ \
+              --constructor-args "$args" \
+              --watch || true
+            forge verify-contract "$addr" "$contract" \
+              --chain-id 8453 \
+              --verifier sourcify \
+              --constructor-args "$args" || true
+          }
+
+          verify_both "$TOKEN" "src/NotchToken.sol:NotchToken" \
+            "$(cast abi-encode 'constructor(address,address,address,address,address)' "$GIFT_VAULT" "$OWNER" "$OWNER" "$LP_VAULT" "$VESTING")"
+
+          verify_both "$GIFT_VAULT" "src/BuilderGiftVault.sol:BuilderGiftVault" \
+            "$(cast abi-encode 'constructor(address,address)' "$OWNER" "$OWNER")"
+
+          verify_both "$LP_VAULT" "src/LiquidityTrancheVault.sol:LiquidityTrancheVault" \
+            "$(cast abi-encode 'constructor(address,address)' "$OWNER" "$OWNER")"
+
+          verify_both "$VESTING" "src/FounderVesting.sol:FounderVesting" \
+            "$(cast abi-encode 'constructor(address,uint64)' "$OWNER" "$START")"
+
+          verify_both "$FEE_SPLITTER" "src/NotchFeeSplitter.sol:NotchFeeSplitter" \
+            "$(cast abi-encode 'constructor(address,address,address,address)' "$OWNER" "$TOKEN" "$OWNER" "$OWNER")"
+
+          verify_both "$FACTORY" "src/NotchGenesisFactory.sol:NotchGenesisFactory" \
+            "$(cast abi-encode 'constructor(address,address,address,address,address)' "$OWNER" "$ZERO" "$ZERO" "$ZERO" "$ZERO")"
