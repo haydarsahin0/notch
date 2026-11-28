@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="NOTCH ($NTCH) Logo">
+  <rect width="256" height="256" fill="#F3EDE2"/>
+  <!-- Swiss monolith with right-edge V-notch and recessed bottom-right corner for the crimson mark -->
+  <path d="M52 52 H204 V104 L168 128 L204 152 V170 H170 V204 H52 Z" fill="#191512"/>
+  <rect x="178" y="178" width="26" height="26" fill="#B3261E"/>
+</svg>
