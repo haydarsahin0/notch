@@ -14,7 +14,7 @@
 [![Network: Base](https://img.shields.io/badge/Network-Base%20Mainnet%20(8453)-264C3A?style=flat-square)](https://base.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-B3261E?style=flat-square)](LICENSE)
 
-[**Live Site & README Badge**](https://notchprotocol.org/) · [**Buy `$NTCH` on Uniswap**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**Blockscout**](https://base.blockscout.com/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**BaseScan**](https://basescan.org/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b)
+[**🌐 notchprotocol.org**](https://notchprotocol.org) · [**Buy `$NTCH` on Uniswap**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**GeckoTerminal**](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee) · [**Blockscout**](https://base.blockscout.com/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**BaseScan**](https://basescan.org/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b)
 
 </div>
 
@@ -90,7 +90,7 @@ Every anti-rug and fairness guarantee is enforced directly in Solidity rather th
 | **FounderVesting (`1,000,000 NTCH`)** | `0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb` | [BaseScan](https://basescan.org/address/0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb) · [Blockscout](https://base.blockscout.com/address/0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb) |
 | **NotchFeeSplitter (`15% Burn / 85% Fee`)** | `0xb3a193f72a7676224871627db081e569b8cd1534` | [BaseScan](https://basescan.org/address/0xb3a193f72a7676224871627db081e569b8cd1534) · [Blockscout](https://base.blockscout.com/address/0xb3a193f72a7676224871627db081e569b8cd1534) |
 | **NotchGenesisFactory** | `0x24f7ecb835b8ef053ae8875555f49dc5682c877a` | [BaseScan](https://basescan.org/address/0x24f7ecb835b8ef053ae8875555f49dc5682c877a) · [Blockscout](https://base.blockscout.com/address/0x24f7ecb835b8ef053ae8875555f49dc5682c877a) |
-| **Uniswap v3 Genesis LP (`ETH/NTCH · 1%`)** | Position NFT `#6699964` (`500,000 NTCH` · Full Range) | [Uniswap LP](https://app.uniswap.org/positions/v3/base/6699964) · [DexScreener](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) |
+| **Uniswap v3 Genesis LP (`ETH/NTCH · 1%`)** | `0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee` (`LP #6699964`) | [Uniswap LP](https://app.uniswap.org/positions/v3/base/6699964) · [DexScreener](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [GeckoTerminal](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee) |
 
 ---
 
