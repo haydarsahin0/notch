@@ -4,4 +4,10 @@ compatibility_date = "2026-01-01"
 
 [vars]
 CHAIN_ID = "8453"
-CORS_ORIGIN = "*"
+CORS_ORIGIN = "https://notchprotocol.org"
+SITE_URL = "https://notchprotocol.org"
+BUILDER_GIFT_VAULT_ADDRESS = "0xa9af4c22e4ecdf6caee7be61aabd250c9d956314"
+
+routes = [
+  { pattern = "api.notchprotocol.org", custom_domain = true }
+]

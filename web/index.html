@@ -603,42 +603,111 @@
       </div>
     </section>
 
-    <!-- 05 / BUILDER PASSPORT & LIVE README BADGE STUDIO -->
+    <!-- 05 / GITHUB OAUTH 1-TIME CLAIM & LIVE README BADGE STUDIO -->
     <section class="section" id="passport">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">05 / Builder Passport &amp; README Badge</div>
-            <h2>Check any 5–100 ★ repo and preview its mark.</h2>
+            <div class="section-kicker">05 / Builder Claim &amp; README Badge</div>
+            <h2>Connect GitHub &amp; claim your one-time $NTCH.</h2>
             <p class="section-desc">
-              Look up a public GitHub repository to check its <code>1 ★ = 1 $NTCH</code> eligibility and copy an archival SVG badge for your <code>README.md</code>.
+              Sign in with GitHub to verify your <code>5–100 ★</code> repository, enter your Base address, and claim <code>1 $NTCH</code> per star directly from the locked 3M <code>BuilderGiftVault</code>.
             </p>
           </div>
         </div>
 
         <div class="passport-layout">
           <div class="lookup-box">
-            <label for="repoInput" style="display:block; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted); margin-bottom:8px;">
-              GitHub Repository (owner/repo)
-            </label>
-            <div class="field-row">
-              <input type="text" id="repoInput" value="emgfc/qembian" placeholder="owner/repo" />
-              <button class="btn btn-ivory" id="checkBtn" type="button">Check</button>
+            <div class="mode-tabs" role="tablist">
+              <button class="mode-tab active" type="button" id="tabClaimBtn">1. Claim with GitHub</button>
+              <button class="mode-tab" type="button" id="tabPreviewBtn">2. Preview Any Repo</button>
             </div>
 
-            <div class="presets">
-              <button class="preset-chip" type="button" data-repo="emgfc/qembian" data-stars="31" data-desc="QEMU for Symbian S60 3rd ed and classic Nokia phones">★31 qembian</button>
-              <button class="preset-chip" type="button" data-repo="Povstalez/SetNet" data-stars="8" data-desc="Lightweight high-throughput .NET TCP/UDP networking library">★8 SetNet</button>
-              <button class="preset-chip" type="button" data-repo="JunLin615/os-optics" data-stars="38" data-desc="Python optics and lens simulation toolkit">★38 os-optics</button>
-              <button class="preset-chip" type="button" data-repo="Liggi/lattice-app" data-stars="18" data-desc="TypeScript local-first lattice canvas">★18 lattice-app</button>
+            <!-- LIVE GITHUB OAUTH CLAIM PANE -->
+            <div id="claimModePane">
+              <!-- Logged out view -->
+              <div id="ghLoggedOut">
+                <button class="btn btn-ivory" id="ghLoginBtn" type="button" style="width:100%; padding:13px;">
+                  <svg class="icon"><use href="#ic-github"/></svg>
+                  Connect with GitHub
+                </button>
+                <div class="claim-rules">
+                  <strong style="color:var(--ink);">Automatic Verification Rules (1-Time Claim):</strong>
+                  <ul>
+                    <li>Public, non-fork repo you own with <strong>5 to 100 stars</strong></li>
+                    <li>GitHub account at least <strong>30 days old</strong></li>
+                    <li>Indie builder rule: no repo on your account above <strong>1,000 stars</strong></li>
+                    <li>Strictly <strong>one-time claim per GitHub account</strong> (enforced on Base)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Logged in view -->
+              <div id="ghLoggedIn" style="display:none;">
+                <div class="gh-user-bar">
+                  <div class="gh-user-meta">
+                    <img class="gh-avatar" id="ghAvatar" src="./logo.svg" alt="GitHub Avatar" />
+                    <div style="min-width:0;">
+                      <div style="font-family:var(--font-mono); font-size:13px; font-weight:700;" id="ghLoginName">@builder</div>
+                      <div style="font-family:var(--font-mono); font-size:11px; color:var(--ink-dim);" id="ghUserStats">Verified via GitHub OAuth</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-sm" id="ghLogoutBtn" type="button">Sign out</button>
+                </div>
+
+                <div class="check-list">
+                  <div class="check-pill" id="chkAge">Age ≥ 30d</div>
+                  <div class="check-pill" id="chkIndie">Max &lt; 1000★</div>
+                  <div class="check-pill" id="chkOnce">1-Time Open</div>
+                </div>
+
+                <label for="eligibleRepoSelect" style="display:block; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted); margin-bottom:6px;">
+                  Select Your Eligible Repo (5–100 ★)
+                </label>
+                <select class="repo-select" id="eligibleRepoSelect"></select>
+
+                <label for="baseRecipientInput" style="display:block; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted); margin-bottom:6px;">
+                  Your Base Wallet Address (0x...)
+                </label>
+                <div class="field-row">
+                  <input type="text" id="baseRecipientInput" placeholder="0x... (Base Mainnet address)" />
+                  <button class="btn" id="connectBaseClaimBtn" type="button">
+                    <svg class="icon-sm"><use href="#ic-wallet"/></svg> Connect
+                  </button>
+                </div>
+
+                <button class="btn btn-primary" id="executeClaimBtn" type="button" style="width:100%; padding:13px;">
+                  Verify &amp; Claim $NTCH on Base
+                </button>
+              </div>
+
+              <div class="claim-status" id="claimStatusMsg"></div>
             </div>
 
-            <button class="btn btn-primary" id="claimBtn" type="button" style="width:100%; padding:12px;">
-              Stamp Passport Preview (31 $NTCH)
-            </button>
-            <p style="margin:12px 0 0; font-size:12.5px; color:var(--ink-dim);">
-              Eligible: original non-fork public GitHub repos with <strong>5 to 100 stars</strong> (max 3 repos per developer).
-            </p>
+            <!-- PUBLIC PREVIEW PANE -->
+            <div id="previewModePane" style="display:none;">
+              <label for="repoInput" style="display:block; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted); margin-bottom:8px;">
+                GitHub Repository (owner/repo)
+              </label>
+              <div class="field-row">
+                <input type="text" id="repoInput" value="emgfc/qembian" placeholder="owner/repo" />
+                <button class="btn btn-ivory" id="checkBtn" type="button">Check</button>
+              </div>
+
+              <div class="presets">
+                <button class="preset-chip" type="button" data-repo="emgfc/qembian" data-stars="31" data-desc="QEMU for Symbian S60 3rd ed and classic Nokia phones">★31 qembian</button>
+                <button class="preset-chip" type="button" data-repo="TannerMidd/LANCET-model" data-stars="18" data-desc="Local CPU INT8 Bash command risk classifier">★18 LANCET</button>
+                <button class="preset-chip" type="button" data-repo="chiefenne/Foehncraft" data-stars="16" data-desc="Open-source Rust CFD solver for CPUs and GPUs">★16 Foehncraft</button>
+                <button class="preset-chip" type="button" data-repo="ChanMeng666/archlang" data-stars="95" data-desc="Floor plans as code compiled to SVG, DXF, and PDF">★95 archlang</button>
+              </div>
+
+              <button class="btn btn-primary" id="claimBtn" type="button" style="width:100%; padding:12px;">
+                Stamp Passport Preview (31 $NTCH)
+              </button>
+              <p style="margin:12px 0 0; font-size:12.5px; color:var(--ink-dim);">
+                Preview mode only. Switch to <strong>Claim with GitHub</strong> to claim live <code>$NTCH</code> on Base Mainnet.
+              </p>
+            </div>
           </div>
 
           <!-- Warm Archival Paper Passport Artifact -->
@@ -743,7 +812,9 @@
 
   <script>
     const NTCH_TOKEN = "0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b";
-    const BADGE_BASE_URL = "https://notch-verifier.workers.dev";
+    const BUILDER_GIFT_VAULT = "0xa9af4c22e4ecdf6caee7be61aabd250c9d956314";
+    const API_BASE = "https://api.notchprotocol.org";
+    const BADGE_BASE_URL = API_BASE;
     const BASE_RPCS = [
       "https://base-rpc.publicnode.com",
       "https://base.api.onfinality.io/public",
@@ -883,7 +954,215 @@
         : ok ? `Stamp Passport Preview (${cur.stars} $NTCH)` : "Requires 5–100 Stars";
 
       $("badgeSvgHost").innerHTML = makeBadgeSvg(cur.stars);
-      $("badgeMarkdown").textContent = `[![Notched at ★${cur.stars}](${BADGE_BASE_URL}/badge/${cur.name}.svg?stars=${cur.stars})](https://github.com/haydarsahin0/notch)`;
+      $("badgeMarkdown").textContent = `[![Notched at ★${cur.stars}](${BADGE_BASE_URL}/badge/${cur.name}.svg?stars=${cur.stars})](https://notchprotocol.org)`;
+    }
+
+    // Mode tab switcher
+    function setPassportMode(mode) {
+      const isClaim = mode === "claim";
+      $("tabClaimBtn").classList.toggle("active", isClaim);
+      $("tabPreviewBtn").classList.toggle("active", !isClaim);
+      $("claimModePane").style.display = isClaim ? "block" : "none";
+      $("previewModePane").style.display = isClaim ? "none" : "block";
+    }
+    $("tabClaimBtn").addEventListener("click", () => setPassportMode("claim"));
+    $("tabPreviewBtn").addEventListener("click", () => setPassportMode("preview"));
+
+    // Live GitHub OAuth 1-Time Claim State
+    const GH_TOKEN_KEY = "notch_gh_token_v1";
+    const GH_STATE_KEY = "notch_gh_session_v1";
+    let ghSession = null;
+
+    function setClaimStatus(msg, cls = "", allowHtml = false) {
+      const el = $("claimStatusMsg");
+      el.className = "claim-status" + (cls ? " " + cls : "");
+      if (allowHtml) el.innerHTML = msg;
+      else el.textContent = msg;
+    }
+
+    function renderGitHubSession(data) {
+      ghSession = data;
+      $("ghLoggedOut").style.display = "none";
+      $("ghLoggedIn").style.display = "block";
+      $("ghAvatar").src = data.user.avatar_url || "./logo.svg";
+      $("ghLoginName").textContent = `@${data.user.login}`;
+      $("ghUserStats").textContent = `Account ${data.user.accountAgeDays}d old · Highest repo: ${data.user.maxAuthorStars}★`;
+
+      const setChk = (id, ok, yesTxt, noTxt) => {
+        const el = $(id);
+        el.className = "check-pill " + (ok ? "ok" : "bad");
+        el.textContent = ok ? `✓ ${yesTxt}` : `✕ ${noTxt}`;
+      };
+      setChk("chkAge", data.checks.ageOk, `Age ${data.user.accountAgeDays}d`, "Age < 30d");
+      setChk("chkIndie", data.checks.under1000MaxStars, `Max ${data.user.maxAuthorStars}★`, `Max ${data.user.maxAuthorStars}★ (≥1000)`);
+      setChk("chkOnce", data.checks.oneTimeAvailable, "1-Time Open", "Already Claimed");
+
+      const sel = $("eligibleRepoSelect");
+      const repos = data.eligibleRepos || [];
+      if (!repos.length) {
+        sel.innerHTML = `<option value="">No eligible 5–100★ public non-fork repos found</option>`;
+        $("executeClaimBtn").disabled = true;
+        setClaimStatus("No public, non-fork repo between 5 and 100 stars found on this GitHub account.", "err");
+        return;
+      }
+
+      sel.innerHTML = repos.map((r) =>
+        `<option value="${r.full_name}" ${r.already_notched ? "disabled" : ""}>${r.full_name} — ★${r.stars} (${r.stars} $NTCH)${r.already_notched ? " [ALREADY CLAIMED]" : ""}</option>`
+      ).join("");
+
+      const syncSelected = () => {
+        const chosen = repos.find((r) => r.full_name === sel.value) || repos[0];
+        if (!chosen) return;
+        cur = { name: chosen.full_name, stars: chosen.stars, desc: chosen.description || "Verified GitHub repository" };
+        if (chosen.already_notched) claimed.add(chosen.full_name);
+        renderPassport();
+        const canClaim = data.checks.ageOk && data.checks.under1000MaxStars && data.checks.oneTimeAvailable && !chosen.already_notched;
+        $("executeClaimBtn").disabled = !canClaim;
+        $("executeClaimBtn").textContent = canClaim
+          ? `Verify & Claim ${chosen.stars} $NTCH on Base`
+          : !data.checks.oneTimeAvailable ? "One-Time Claim Already Used"
+          : !data.checks.under1000MaxStars ? "Indie Cutoff Exceeded (≥1,000★)"
+          : chosen.already_notched ? "Repo Already Notched" : "Account Not Eligible";
+      };
+      sel.onchange = syncSelected;
+      syncSelected();
+    }
+
+    $("ghLoginBtn").addEventListener("click", async () => {
+      setClaimStatus("Connecting to NOTCH GitHub verifier...");
+      try {
+        const res = await fetch(`${API_BASE}/api/config`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const cfg = await res.json();
+        if (!cfg.ready) {
+          setClaimStatus("GitHub OAuth verifier is finishing setup on api.notchprotocol.org. Meanwhile you can preview your badge or nominate your repo on GitHub.", "err");
+          return;
+        }
+        window.location.href = `${API_BASE}/api/github/login`;
+      } catch (_) {
+        setClaimStatus("Verifier API (api.notchprotocol.org) is being activated right now. Use Preview Any Repo or open a nomination issue on GitHub.", "err");
+      }
+    });
+
+    $("ghLogoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(GH_TOKEN_KEY);
+      sessionStorage.removeItem(GH_STATE_KEY);
+      ghSession = null;
+      $("ghLoggedIn").style.display = "none";
+      $("ghLoggedOut").style.display = "block";
+      setClaimStatus("");
+    });
+
+    $("connectBaseClaimBtn").addEventListener("click", async () => {
+      if (!window.ethereum) {
+        setClaimStatus("No Web3 wallet found in this browser. Open notchprotocol.org inside Coinbase Wallet, Rabby, or MetaMask to sign your claim.", "err");
+        return;
+      }
+      try {
+        try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); } catch (_) {}
+        const [acc] = await window.ethereum.request({ method: "eth_requestAccounts" });
+        if (acc) {
+          $("baseRecipientInput").value = acc;
+          setClaimStatus(`Base wallet connected: ${acc.slice(0, 6)}...${acc.slice(-4)}`, "ok");
+        }
+      } catch (e) {
+        setClaimStatus(`Wallet connection cancelled: ${e.message || e}`, "err");
+      }
+    });
+
+    $("executeClaimBtn").addEventListener("click", async () => {
+      const token = sessionStorage.getItem(GH_TOKEN_KEY);
+      const repoFullName = $("eligibleRepoSelect").value;
+      const recipient = $("baseRecipientInput").value.trim();
+
+      if (!token || !ghSession) return setClaimStatus("Please sign in with GitHub first.", "err");
+      if (!repoFullName) return setClaimStatus("Select an eligible 5–100★ repository.", "err");
+      if (!/^0x[a-fA-F0-9]{40}$/.test(recipient)) {
+        return setClaimStatus("Enter a valid Base Mainnet wallet address starting with 0x...", "err");
+      }
+
+      setClaimStatus("Verifying GitHub ownership & on-chain 1-time status on Base Mainnet...");
+      $("executeClaimBtn").disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/api/voucher`, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify({ recipient, repoFullName })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `Verifier returned HTTP ${res.status}`);
+
+        if (!window.ethereum) {
+          setClaimStatus(`Eligibility verified & EIP-712 voucher signed for ${data.voucher.amountNtch} $NTCH! Open notchprotocol.org inside Coinbase Wallet / MetaMask with address ${recipient.slice(0, 6)}...${recipient.slice(-4)} to submit the Base claim tx.`, "ok");
+          $("executeClaimBtn").disabled = false;
+          return;
+        }
+
+        const [connected] = await window.ethereum.request({ method: "eth_requestAccounts" });
+        if (!connected || connected.toLowerCase() !== recipient.toLowerCase()) {
+          throw new Error(`Connected wallet (${connected ? connected.slice(0, 8) : "none"}) must match the Base address you entered (${recipient.slice(0, 8)}...).`);
+        }
+
+        try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); } catch (_) {}
+
+        setClaimStatus(`Voucher approved for ${data.voucher.amountNtch} $NTCH! Confirm the Base Mainnet claim transaction in your wallet...`);
+        const txHash = await window.ethereum.request({
+          method: "eth_sendTransaction",
+          params: [{
+            from: connected,
+            to: data.builderGiftVaultAddress || BUILDER_GIFT_VAULT,
+            data: data.calldata
+          }]
+        });
+
+        claimed.add(repoFullName);
+        renderPassport();
+        const safeTx = /^0x[a-fA-F0-9]{64}$/.test(String(txHash || "")) ? txHash : "";
+        setClaimStatus(
+          safeTx
+            ? `Claim submitted on Base Mainnet! ${Number(data.voucher.amountNtch)} $NTCH sent to ${recipient.slice(0, 6)}...${recipient.slice(-4)} · <a href="https://base.blockscout.com/tx/${safeTx}" target="_blank" rel="noreferrer" style="text-decoration:underline;">View Tx on Blockscout</a>`
+            : `Claim submitted on Base Mainnet! ${Number(data.voucher.amountNtch)} $NTCH sent to ${recipient.slice(0, 6)}...${recipient.slice(-4)}.`,
+          "ok",
+          Boolean(safeTx)
+        );
+      } catch (err) {
+        setClaimStatus(`Claim failed: ${err.message || err}`, "err");
+        $("executeClaimBtn").disabled = false;
+      }
+    });
+
+    async function handleOAuthReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      if (code) {
+        window.history.replaceState({}, document.title, window.location.pathname + "#passport");
+        setPassportMode("claim");
+        setClaimStatus("Verifying your GitHub account and scanning eligible 5–100★ repos...");
+        try {
+          const res = await fetch(`${API_BASE}/api/github/exchange`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ code })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "GitHub verification failed");
+          sessionStorage.setItem(GH_TOKEN_KEY, data.access_token);
+          sessionStorage.setItem(GH_STATE_KEY, JSON.stringify({ user: data.user, checks: data.checks, eligibleRepos: data.eligibleRepos }));
+          setClaimStatus("");
+          renderGitHubSession(data);
+        } catch (err) {
+          setClaimStatus(`GitHub sign-in error: ${err.message || err}`, "err");
+        }
+        return;
+      }
+
+      const cached = sessionStorage.getItem(GH_STATE_KEY);
+      if (cached && sessionStorage.getItem(GH_TOKEN_KEY)) {
+        try { renderGitHubSession(JSON.parse(cached)); } catch (_) {}
+      }
     }
 
     document.querySelectorAll(".preset-chip").forEach((b) => b.addEventListener("click", () => {
@@ -920,6 +1199,7 @@
     });
 
     renderPassport();
+    handleOAuthReturn();
     hydrateLiveOnChainData();
   </script>
 </body>
