@@ -183,18 +183,23 @@ export default {
       });
     }
 
+    const ghClientId = (env.GITHUB_CLIENT_ID || "").trim();
+    const ghClientSecret = (env.GITHUB_CLIENT_SECRET || "").trim();
+    const rawVerifierPk = (env.VERIFIER_PRIVATE_KEY || "").trim();
+    const verifierPk = rawVerifierPk ? (rawVerifierPk.startsWith("0x") ? rawVerifierPk : `0x${rawVerifierPk}`) : "";
+
     // 1. Public Config & Health
     if (url.pathname === "/api/config" && request.method === "GET") {
       let verifierAddress = null;
       try {
-        if (env.VERIFIER_PRIVATE_KEY) {
-          verifierAddress = privateKeyToAccount(env.VERIFIER_PRIVATE_KEY).address;
+        if (verifierPk) {
+          verifierAddress = privateKeyToAccount(verifierPk).address;
         }
       } catch (_) {}
       return json(
         {
-          ready: Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET && verifierAddress),
-          githubClientId: env.GITHUB_CLIENT_ID || null,
+          ready: Boolean(ghClientId && ghClientSecret && verifierAddress),
+          githubClientId: ghClientId || null,
           vaultAddress,
           verifierAddress,
           chainId,
@@ -213,13 +218,13 @@ export default {
 
     // 2. GitHub OAuth Login Redirect
     if (url.pathname === "/api/github/login" && request.method === "GET") {
-      if (!env.GITHUB_CLIENT_ID) {
+      if (!ghClientId) {
         return json({ error: "GITHUB_CLIENT_ID is not configured on Worker" }, 503, corsOrigin);
       }
       const redirectUri = `${siteUrl}/`;
       const state = crypto.randomUUID();
       const ghAuth = new URL("https://github.com/login/oauth/authorize");
-      ghAuth.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
+      ghAuth.searchParams.set("client_id", ghClientId);
       ghAuth.searchParams.set("redirect_uri", redirectUri);
       ghAuth.searchParams.set("scope", "read:user");
       ghAuth.searchParams.set("state", state);
@@ -236,8 +241,8 @@ export default {
           method: "POST",
           headers: { "content-type": "application/json", accept: "application/json" },
           body: JSON.stringify({
-            client_id: env.GITHUB_CLIENT_ID,
-            client_secret: env.GITHUB_CLIENT_SECRET,
+            client_id: ghClientId,
+            client_secret: ghClientSecret,
             code,
             redirect_uri: `${siteUrl}/`,
           }),
@@ -363,12 +368,12 @@ export default {
           return json({ error: "This repository has already been notched on Base Mainnet" }, 409, corsOrigin);
         }
 
-        if (!env.VERIFIER_PRIVATE_KEY) {
+        if (!verifierPk) {
           return json({ error: "VERIFIER_PRIVATE_KEY is not configured yet" }, 503, corsOrigin);
         }
 
         const deadline = BigInt(Math.floor(Date.now() / 1000) + VOUCHER_TTL_SECONDS);
-        const account = privateKeyToAccount(env.VERIFIER_PRIVATE_KEY);
+        const account = privateKeyToAccount(verifierPk);
 
         const signature = await account.signTypedData({
           domain: {
