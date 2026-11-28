@@ -1,20 +1,11 @@
 /**
- * NOTCH ($NTCH) — GitHub OAuth & EIP-712 Claim Voucher Worker (Cloudflare Workers, 0 TL free tier)
+ * NOTCH ($NTCH) — GitHub OAuth Verifier, EIP-712 Voucher Signer & Live README SVG Badge Worker
+ * (Cloudflare Workers, 0 TL free tier)
  *
- * Verifies:
- *  1. Caller authenticated with GitHub OAuth
- *  2. Target repo belongs to that GitHub user (owner.id === user.id)
- *  3. Repo is public, non-fork, non-archived, and has 5 <= stargazers_count <= 100
- *  4. Account age >= 30 days (basic anti-sybil)
- *
- * Then returns an EIP-712 signed voucher ready for StarClaim.claim() on Base Mainnet (8453).
- *
- * Required Cloudflare Secrets (`wrangler secret put ...`):
- *   GITHUB_CLIENT_ID
- *   GITHUB_CLIENT_SECRET
- *   VERIFIER_PRIVATE_KEY   (matches `StarClaim.verifier()` on Base)
- *   STAR_CLAIM_ADDRESS     (deployed StarClaim contract address)
- *   CHAIN_ID               ("8453" for Base Mainnet, "84532" for Base Sepolia)
+ * Endpoints:
+ *   GET  /badge/:owner/:repo.svg[?stars=38]  -> Live archival-ledger GitHub README SVG badge
+ *   POST /api/github/exchange                -> GitHub OAuth code exchange + eligible 5–100★ repos
+ *   POST /api/voucher                        -> EIP-712 ClaimVoucher signature for BuilderGiftVault
  */
 
 import { privateKeyToAccount } from "viem/accounts";
@@ -22,7 +13,7 @@ import { privateKeyToAccount } from "viem/accounts";
 const MIN_STARS = 5;
 const MAX_STARS = 100;
 const MIN_ACCOUNT_AGE_DAYS = 30;
-const VOUCHER_TTL_SECONDS = 900; // 15 minutes
+const VOUCHER_TTL_SECONDS = 900;
 
 const CLAIM_TYPES = {
   ClaimVoucher: [
@@ -46,40 +37,75 @@ function json(data, status = 200, corsOrigin = "*") {
   });
 }
 
+function escapeXml(str) {
+  return String(str).replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));
+}
+
+function renderNotchBadgeSvg(starsLabel) {
+  const rightText = `NOTCHED AT ★${escapeXml(starsLabel)} · ${escapeXml(starsLabel)} $NTCH`;
+  const rightWidth = Math.max(176, rightText.length * 7.2 + 22);
+  const leftWidth = 74;
+  const totalWidth = Math.round(leftWidth + rightWidth);
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="28" viewBox="0 0 ${totalWidth} 28" role="img" aria-label="NOTCH ${rightText}">
+  <rect x="1" y="1" width="${totalWidth - 2}" height="26" fill="#F3EDE2" stroke="#191512" stroke-width="2"/>
+  <rect x="1" y="1" width="${leftWidth}" height="26" fill="#191512"/>
+  <polygon points="${leftWidth},10 ${leftWidth + 5},14 ${leftWidth},18" fill="#B3261E"/>
+  <text x="${leftWidth / 2}" y="18" fill="#F3EDE2" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1.2">NOTCH</text>
+  <text x="${leftWidth + rightWidth / 2 + 2}" y="18" fill="#B3261E" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.5">${rightText}</text>
+</svg>`;
+}
+
 async function githubFetch(path, accessToken) {
-  const res = await fetch(`https://api.github.com${path}`, {
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      Accept: "application/vnd.github+json",
-      "User-Agent": "notch-protocol-verifier/1.0",
-    },
-  });
-  if (!res.ok) {
-    throw new Error(`GitHub API ${path} returned ${res.status}`);
-  }
+  const headers = {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "notch-protocol-verifier/1.0",
+  };
+  if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+  const res = await fetch(`https://api.github.com${path}`, { headers });
+  if (!res.ok) throw new Error(`GitHub API ${path} returned ${res.status}`);
   return res.json();
 }
 
 export default {
   async fetch(request, env) {
     const corsOrigin = env.CORS_ORIGIN || "*";
-    if (request.method === "OPTIONS") {
-      return json({ ok: true }, 204, corsOrigin);
-    }
+    if (request.method === "OPTIONS") return json({ ok: true }, 204, corsOrigin);
 
     const url = new URL(request.url);
 
-    // 1. Exchange GitHub OAuth code for token
+    // 0. Live GitHub README SVG Badge: /badge/:owner/:repo.svg[?stars=38]
+    const badgeMatch = url.pathname.match(/^\/badge\/([^/]+)\/([^/]+?)(?:\.svg)?$/);
+    if (badgeMatch && request.method === "GET") {
+      const [, owner, repo] = badgeMatch;
+      let stars = url.searchParams.get("stars");
+      if (!stars || !/^\d{1,3}$/.test(stars)) {
+        try {
+          const data = await githubFetch(`/repos/${owner}/${repo}`, env.GITHUB_PUBLIC_TOKEN);
+          stars = String(data.stargazers_count ?? 5);
+        } catch {
+          stars = "EARLY";
+        }
+      }
+      return new Response(renderNotchBadgeSvg(stars), {
+        status: 200,
+        headers: {
+          "content-type": "image/svg+xml; charset=utf-8",
+          "cache-control": "public, max-age=1800",
+          "access-control-allow-origin": "*",
+        },
+      });
+    }
+
+    // 1. Exchange GitHub OAuth code
     if (url.pathname === "/api/github/exchange" && request.method === "POST") {
       const { code } = await request.json();
       if (!code) return json({ error: "Missing OAuth code" }, 400, corsOrigin);
 
       const tokenRes = await fetch("https://github.com/login/oauth/access_token", {
         method: "POST",
-        headers: {
-          "content-type": "application/json",
-          accept: "application/json",
-        },
+        headers: { "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify({
           client_id: env.GITHUB_CLIENT_ID,
           client_secret: env.GITHUB_CLIENT_SECRET,
@@ -87,22 +113,13 @@ export default {
         }),
       });
       const tokenData = await tokenRes.json();
-      if (!tokenData.access_token) {
-        return json({ error: "GitHub OAuth failed" }, 401, corsOrigin);
-      }
+      if (!tokenData.access_token) return json({ error: "GitHub OAuth failed" }, 401, corsOrigin);
 
       const user = await githubFetch("/user", tokenData.access_token);
       const repos = await githubFetch("/user/repos?type=owner&per_page=100&sort=updated", tokenData.access_token);
 
       const eligibleRepos = repos
-        .filter(
-          (r) =>
-            !r.private &&
-            !r.fork &&
-            !r.archived &&
-            r.stargazers_count >= MIN_STARS &&
-            r.stargazers_count <= MAX_STARS
-        )
+        .filter((r) => !r.private && !r.fork && !r.archived && r.stargazers_count >= MIN_STARS && r.stargazers_count <= MAX_STARS)
         .map((r) => ({
           id: r.id,
           full_name: r.full_name,
@@ -110,6 +127,7 @@ export default {
           stars: r.stargazers_count,
           allocation_ntch: r.stargazers_count,
           html_url: r.html_url,
+          badge_markdown: `[![Notched at ★${r.stargazers_count}](${url.origin}/badge/${r.full_name}.svg?stars=${r.stargazers_count})](https://github.com/haydarsahin0/notch)`,
         }));
 
       return json(
@@ -123,7 +141,7 @@ export default {
       );
     }
 
-    // 2. Verify repo ownership & sign EIP-712 claim voucher
+    // 2. Verify repo ownership & sign EIP-712 ClaimVoucher for BuilderGiftVault
     if (url.pathname === "/api/voucher" && request.method === "POST") {
       const auth = request.headers.get("authorization") || "";
       const accessToken = auth.replace(/^Bearer\s+/i, "").trim();
@@ -164,30 +182,28 @@ export default {
       const chainId = Number(env.CHAIN_ID || "8453");
       const account = privateKeyToAccount(env.VERIFIER_PRIVATE_KEY);
 
-      const message = {
-        recipient,
-        githubUserId: BigInt(user.id),
-        repoId: BigInt(repo.id),
-        stars: BigInt(repo.stargazers_count),
-        deadline,
-      };
-
       const signature = await account.signTypedData({
         domain: {
-          name: "NOTCH StarClaim",
+          name: "NOTCH BuilderGiftVault",
           version: "1",
           chainId,
-          verifyingContract: env.STAR_CLAIM_ADDRESS,
+          verifyingContract: env.BUILDER_GIFT_VAULT_ADDRESS,
         },
         types: CLAIM_TYPES,
         primaryType: "ClaimVoucher",
-        message,
+        message: {
+          recipient,
+          githubUserId: BigInt(user.id),
+          repoId: BigInt(repo.id),
+          stars: BigInt(repo.stargazers_count),
+          deadline,
+        },
       });
 
       return json(
         {
           chainId,
-          starClaimAddress: env.STAR_CLAIM_ADDRESS,
+          builderGiftVaultAddress: env.BUILDER_GIFT_VAULT_ADDRESS,
           voucher: {
             recipient,
             githubUserId: user.id,
@@ -198,12 +214,13 @@ export default {
             deadline: Number(deadline),
             signature,
           },
+          badgeMarkdown: `[![Notched at ★${repo.stargazers_count}](${url.origin}/badge/${repo.full_name}.svg?stars=${repo.stargazers_count})](https://github.com/haydarsahin0/notch)`,
         },
         200,
         corsOrigin
       );
     }
 
-    return json({ name: "NOTCH ($NTCH) Verifier API", rule: "1 Star = 1 NTCH (5–100 stars)" }, 200, corsOrigin);
+    return json({ name: "NOTCH ($NTCH) Verifier & Badge API", rule: "1 Star = 1 NTCH (5–100 stars)" }, 200, corsOrigin);
   },
 };

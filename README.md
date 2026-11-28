@@ -2,18 +2,22 @@
 
 **An open-source Base community token built for early indie GitHub builders (5–100 stars).**
 
-- **Fixed Supply:** `10,000,000 NTCH` minted once at deployment. No `mint()` function exists. No staking complexity.
-- **Gift Rule:** `1 ★ = 1 $NTCH` for original, public, solo-developer GitHub repositories with **5 to 100 stars** (max 3 repos per GitHub user, once per immutable `repoId`).
-- **On-Chain Holder & Buy/Sell Panel:** [`web/panel.html`](web/panel.html) reads Base Mainnet `Transfer` events directly via public RPC (0 cost) to track your wallet balance, every gifted developer address, all current holders, who accumulated more (`+`), and who sold (`-`).
+- **Fixed Initial Supply:** `10,000,000 NTCH` minted once at deployment. Zero `mint()` function, zero transfer tax (100% Uniswap v3 safe), `ERC20Burnable`.
+- **Builder Gift Rule (`30%`):** `1 ★ = 1 $NTCH` for original, public, solo-developer GitHub repositories with **5 to 100 stars** (max 3 repos per GitHub user, once per immutable `repoId`, daily vault cap `5,000 NTCH`, founder self-withdrawal blocked on-chain).
+- **Democratic Liquidity (`60%`):** `5%` opens the initial Uniswap v3 `1%` fee pool; `55%` is locked in `LiquidityTrancheVault` (max `500k NTCH` per 30 days, mandatory **48-hour public timelock**, strictly to the whitelisted LP manager — never dumped into spot bids).
+- **15% Fee Burn / 85% Fee Wallet (`NotchFeeSplitter`):** `15%` of collected Uniswap v3 `$NTCH` pool fees are permanently burned on-chain; `85%` go to the configured fee wallet.
+- **Live GitHub README Badge:** Every notched repository gets an archival SVG badge (`NOTCHED AT ★38 · 38 $NTCH`) served from `/badge/:owner/:repo.svg`.
+- **On-Chain Holder & Buy/Sell Panel:** [`web/panel.html`](web/panel.html) reads Base Mainnet `Transfer` events via public RPC (0 cost) to track your wallet, every gifted repo, live burns, who accumulated more (`+`), and who sold (`-`).
 
 ---
 
-## Tokenomics (Fixed 10,000,000 NTCH)
+## Tokenomics (10,000,000 NTCH Fixed Supply, Deflationary via 15% Fee Burn)
 
-| Allocation | Amount | Share | Contract / Purpose |
+| Allocation | Amount | Share | Contract / Rule |
 |---|---:|---:|---|
-| **Star Claim Vault** | `6,500,000 NTCH` | 65% | [`StarClaim.sol`](contracts/src/StarClaim.sol) — `1 ★ = 1 NTCH` for 5–100★ repos |
-| **Community & Direct Gifts Wallet** | `2,500,000 NTCH` | 25% | Direct gifts to builders & community treasury |
+| **Builder Gift Vault** | `3,000,000 NTCH` | 30% | [`BuilderGiftVault.sol`](contracts/src/BuilderGiftVault.sol) — `1 ★ = 1 NTCH` (5–100★), daily cap `5,000 NTCH`, no self-withdrawal |
+| **Genesis Liquidity (Uniswap v3 1%)** | `500,000 NTCH` | 5% | Initial active pool + single-sided upper liquidity band |
+| **Liquidity Tranche Vault** | `5,500,000 NTCH` | 55% | [`LiquidityTrancheVault.sol`](contracts/src/LiquidityTrancheVault.sol) — 11 × `500k` tranches, 30-day cooldown + 48h public timelock |
 | **Founder Allocation** | `1,000,000 NTCH` | 10% | [`FounderVesting.sol`](contracts/src/FounderVesting.sol) — 12-month linear on-chain vesting |
 
 ---
@@ -24,18 +28,20 @@
 notch/
 ├── contracts/
 │   ├── src/
-│   │   ├── NotchToken.sol       # Fixed 10M ERC-20 + Permit + Burnable (no mint)
-│   │   ├── StarClaim.sol        # EIP-712 claim: 5–100 stars, 1★=1 NTCH, anti-sybil cap
-│   │   └── FounderVesting.sol   # OpenZeppelin 12-month linear vesting wallet
-│   ├── script/DeployBase.s.sol  # One-command Base Mainnet / Base Sepolia deploy
-│   └── test/NotchProtocol.t.sol # Full Foundry test suite
+│   │   ├── NotchToken.sol             # Pure 10M ERC-20 + Permit + Burnable (no mint, no tax)
+│   │   ├── BuilderGiftVault.sol       # 3M vault: GitHub EIP-712 claim + founder direct gift (5–100★)
+│   │   ├── LiquidityTrancheVault.sol  # 5.5M vault: 500k cap, 30d cooldown, 48h timelock -> LP only
+│   │   ├── NotchFeeSplitter.sol       # Permissionless 15% permanent NTCH burn / 85% fee wallet
+│   │   └── FounderVesting.sol         # OpenZeppelin 12-month linear vesting wallet (1M NTCH)
+│   ├── script/DeployBase.s.sol        # One-command Base Mainnet / Base Sepolia deploy
+│   └── test/NotchProtocol.t.sol       # Full Foundry test suite (CI verified)
 ├── api/
-│   └── voucher-worker.mjs       # Free Cloudflare Worker for GitHub OAuth + EIP-712 signing
+│   └── voucher-worker.mjs             # Free Cloudflare Worker: GitHub OAuth + EIP-712 + live SVG badge
 ├── web/
-│   ├── index.html               # Builder Passport Claim UI
-│   └── panel.html               # Live Base Mainnet Holder, Gift & Buy/Sell Tracking Panel
+│   ├── index.html                     # Builder Passport Claim + Live README Badge Generator
+│   └── panel.html                     # Live Base Mainnet Holder, Burn, Gift & Buy/Sell Panel
 └── radar/
-    └── hunt_mini_repos.py       # 0-cost `gh api` radar for active 5–100 star indie builders
+    └── hunt_mini_repos.py             # 0-cost `gh api` radar for active 5–100 star indie builders
 ```
 
 ---
@@ -50,23 +56,26 @@ forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.1.0 --
 forge test -vvv
 ```
 
-### 2. Deploy to Base Mainnet (~$1–2 ETH gas)
+### 2. Deploy to Base Mainnet (~$5 ETH gas)
+
+Fill `.env` from `.env.example`, then:
 
 ```bash
-export BASE_RPC_URL="https://mainnet.base.org"
-export BASESCAN_API_KEY="your_basescan_key"
-export DEPLOYER_PRIVATE_KEY="0x..."
-export VERIFIER_ADDRESS="0x..."
-export TREASURY_ADDRESS="0x..."      # Your community/direct-gift wallet (2.5M NTCH)
-export FOUNDER_BENEFICIARY="0x..."   # 12-month linear vesting recipient (1M NTCH)
-
 cd contracts
 forge script script/DeployBase.s.sol --rpc-url base --broadcast --verify
 ```
 
-### 3. Open the Tracking Panel
+### 3. Deploy the Free Verifier & Badge Worker (Cloudflare Workers)
 
-Open `web/panel.html` (or deploy `web/` to GitHub Pages), paste your deployed `NotchToken` contract address and your wallet address, and click **"Base'den Canlı Çek"** to inspect all holders, gifted addresses, buyers, and sellers live on Base.
+```bash
+cd api
+npm install
+wrangler secret put GITHUB_CLIENT_ID
+wrangler secret put GITHUB_CLIENT_SECRET
+wrangler secret put VERIFIER_PRIVATE_KEY
+wrangler secret put BUILDER_GIFT_VAULT_ADDRESS
+wrangler deploy
+```
 
 ### 4. Find Active 5–100 Star Indie Builders (0 Cost)
 

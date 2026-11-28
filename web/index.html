@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOTCH ($NTCH) — Early GitHub Builder Passport on Base</title>
+  <title>NOTCH ($NTCH) — Early GitHub Builder Passport &amp; README Badge on Base</title>
   <style>
     :root {
       --paper: #f3ede2;
@@ -14,9 +14,7 @@
       --rule: #c8bca8;
       --rule-strong: #1a1613;
       --notch: #b3261e;
-      --notch-soft: rgba(179, 38, 30, 0.1);
       --olive: #2a4d3c;
-      --olive-soft: rgba(42, 77, 60, 0.12);
       --saffron: #a66d0c;
       --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
       --display: "Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif;
@@ -33,29 +31,19 @@
       line-height: 1.45;
     }
     .sheet { max-width: 960px; margin: 0 auto; padding: 20px 20px 64px; }
-    .masthead {
-      border-top: 3px solid var(--rule-strong);
-      border-bottom: 3px solid var(--rule-strong);
-      padding: 16px 0 14px;
-      margin-bottom: 24px;
-    }
+    .masthead { border-top: 3px solid var(--rule-strong); border-bottom: 3px solid var(--rule-strong); padding: 16px 0 14px; margin-bottom: 24px; }
     .masthead-top {
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 10px;
-      font-family: var(--mono); font-size: 12px; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--ink-soft);
+      font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft);
     }
     .masthead-main { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
     .wordmark { margin: 0; font-family: var(--display); font-size: clamp(50px, 9vw, 96px); line-height: 0.86; letter-spacing: 0.06em; text-transform: uppercase; }
     .wordmark span { color: var(--notch); }
-    .rule-badge {
-      display: inline-block; font-family: var(--mono); font-size: 13px; font-weight: 700;
-      padding: 5px 10px; border: 2px solid var(--notch); color: var(--notch); transform: rotate(-1.5deg);
-    }
+    .rule-badge { display: inline-block; font-family: var(--mono); font-size: 13px; font-weight: 700; padding: 5px 10px; border: 2px solid var(--notch); color: var(--notch); transform: rotate(-1.5deg); }
     .btn {
-      font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.06em; padding: 9px 14px; border: 2px solid var(--ink);
-      background: var(--paper-3); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block;
+      font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 9px 14px; border: 2px solid var(--ink); background: var(--paper-3); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block;
     }
     .btn:hover { background: var(--paper-2); }
     .btn-notch { background: var(--notch); border-color: var(--notch); color: #fffaf5; }
@@ -63,40 +51,39 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .panel { background: var(--paper-3); border: 2px solid var(--rule-strong); padding: 22px; margin-bottom: 22px; }
     .kicker {
-      font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--ink-soft); border-bottom: 1px solid var(--rule);
-      padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--ink-soft); border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between;
     }
     .field-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    input[type="text"] {
-      font-family: var(--mono); font-size: 13px; padding: 10px 12px;
-      border: 2px solid var(--ink); background: var(--paper); color: var(--ink); width: 100%;
-    }
+    input[type="text"] { font-family: var(--mono); font-size: 13px; padding: 10px 12px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); width: 100%; }
     .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
     .preset-chip { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; }
-    .passport-box {
-      border: 1px dashed var(--rule-strong); background: var(--paper);
-      padding: 18px; position: relative; overflow: hidden; margin-bottom: 16px; min-height: 148px;
-    }
+    .passport-box { border: 1px dashed var(--rule-strong); background: var(--paper); padding: 18px; position: relative; overflow: hidden; margin-bottom: 16px; min-height: 148px; }
     .rubber-seal {
       position: absolute; right: 16px; bottom: 14px; border: 3px solid var(--notch); color: var(--notch);
-      padding: 6px 10px; font-family: var(--display); font-size: 13px; letter-spacing: 0.08em;
-      text-transform: uppercase; text-align: center; transform: rotate(-11deg) scale(1.4); opacity: 0;
-      transition: transform 0.22s ease, opacity 0.18s ease; background: rgba(243, 237, 226, 0.88);
+      padding: 6px 10px; font-family: var(--display); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+      text-align: center; transform: rotate(-11deg) scale(1.4); opacity: 0; transition: transform 0.22s ease, opacity 0.18s ease; background: rgba(243, 237, 226, 0.88);
     }
     .rubber-seal.notched { opacity: 0.92; transform: rotate(-9deg) scale(1); }
     .rubber-seal small { display: block; font-family: var(--mono); font-size: 10px; margin-top: 2px; }
+    .badge-preview-box {
+      margin-top: 16px; padding: 14px; border: 1px solid var(--rule-strong); background: var(--paper);
+    }
+    .code-snip {
+      font-family: var(--mono); font-size: 11px; background: #fff; border: 1px solid var(--rule);
+      padding: 8px 10px; overflow-x: auto; white-space: nowrap; margin: 10px 0 8px;
+    }
     .supply-bar { display: flex; height: 18px; border: 2px solid var(--ink); overflow: hidden; margin: 12px 0; }
-    .supply-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-family: var(--mono); font-size: 12px; }
-    @media (max-width: 720px) { .supply-legend { grid-template-columns: 1fr; } }
+    .supply-legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-family: var(--mono); font-size: 12px; }
+    @media (max-width: 720px) { .supply-legend { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
   <div class="sheet">
     <header class="masthead">
       <div class="masthead-top">
-        <span>NOTCH ($NTCH) · BASE MAINNET (8453) · FIXED 10,000,000 SUPPLY</span>
-        <span>NO STAKING · NO MINT FUNCTION · OPEN SOURCE</span>
+        <span>NOTCH ($NTCH) · BASE MAINNET (8453) · 10,000,000 FIXED SUPPLY</span>
+        <span>15% FEE BURN · 0% TAX · OPEN SOURCE</span>
       </div>
       <div class="masthead-main">
         <h1 class="wordmark">NOTCH<span>.</span></h1>
@@ -112,12 +99,12 @@
 
     <section class="panel">
       <div class="kicker">
-        <span>BUILDER PASSPORT CLAIM</span>
+        <span>01 / BUILDER PASSPORT CLAIM &amp; LIVE README BADGE</span>
         <span>MAX 3 REPOS / GITHUB USER</span>
       </div>
-      <h2 style="margin:0 0 6px;">Claim 1 $NTCH for every star on your early repo</h2>
+      <h2 style="margin:0 0 6px;">Claim 1 $NTCH per star &amp; grab your README badge</h2>
       <p style="margin:0 0 16px; color:var(--ink-soft); font-size:14px;">
-        Exclusively for solo GitHub developers with <strong>5 to 100 stars</strong>. No staking lockups, no presale — just a fixed-supply gift recognizing early builders.
+        Exclusively for solo GitHub builders with <strong>5 to 100 stars</strong>. No presale, zero transfer tax — just early recognition and an archival badge for your README.
       </p>
 
       <div class="field-row">
@@ -144,26 +131,53 @@
       </div>
 
       <button class="btn btn-notch" id="claimBtn" style="width:100%; padding:12px;">Notch Repo &amp; Claim 38 $NTCH</button>
+
+      <div class="badge-preview-box">
+        <div style="font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px;">
+          Live GitHub README Badge Preview
+        </div>
+        <div id="badgeSvgHost"></div>
+        <div class="code-snip" id="badgeMarkdown"></div>
+        <button class="btn" id="copyBadgeBtn" style="padding:6px 10px;">Copy README Markdown</button>
+      </div>
     </section>
 
     <section class="panel">
-      <div class="kicker"><span>FIXED 10,000,000 $NTCH GENESIS DISTRIBUTION</span><span>ZERO STAKING · ZERO INFLATION</span></div>
+      <div class="kicker"><span>02 / 10,000,000 $NTCH GENESIS SPLIT</span><span>15% FEE BURN / 85% FEE WALLET</span></div>
       <div class="supply-bar">
-        <div style="width:65%; background:var(--notch);"></div>
-        <div style="width:25%; background:var(--ink);"></div>
-        <div style="width:10%; background:var(--saffron);"></div>
+        <div style="width:30%; background:var(--notch);"></div>
+        <div style="width:5%; background:var(--olive);"></div>
+        <div style="width:55%; background:var(--saffron);"></div>
+        <div style="width:10%; background:var(--ink);"></div>
       </div>
       <div class="supply-legend">
-        <div><b>6,500,000 (65%)</b><br/>StarClaim Vault (5–100★)</div>
-        <div><b>2,500,000 (25%)</b><br/>Community &amp; Direct Gifts Wallet</div>
-        <div><b>1,000,000 (10%)</b><br/>12-Month Linear Founder Vesting</div>
+        <div><b>3,000,000 (30%)</b><br/>BuilderGiftVault (5–100★)</div>
+        <div><b>500,000 (5%)</b><br/>Genesis Uniswap v3 (1% Fee)</div>
+        <div><b>5,500,000 (55%)</b><br/>LiquidityTrancheVault (48h Lock)</div>
+        <div><b>1,000,000 (10%)</b><br/>12-Month Founder Vesting</div>
       </div>
     </section>
   </div>
   <script>
+    const BADGE_BASE_URL = "https://notch-verifier.workers.dev";
     const claimed = new Set();
     let cur = { name: "JunLin615/os-optics", stars: 38, desc: "Python optics & lens simulation toolkit." };
     const $ = (id) => document.getElementById(id);
+
+    function makeBadgeSvg(stars) {
+      const rightText = `NOTCHED AT ★${stars} · ${stars} $NTCH`;
+      const rightWidth = Math.max(176, rightText.length * 7.2 + 22);
+      const leftWidth = 74;
+      const totalWidth = Math.round(leftWidth + rightWidth);
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="28" viewBox="0 0 ${totalWidth} 28">
+        <rect x="1" y="1" width="${totalWidth - 2}" height="26" fill="#F3EDE2" stroke="#191512" stroke-width="2"/>
+        <rect x="1" y="1" width="${leftWidth}" height="26" fill="#191512"/>
+        <polygon points="${leftWidth},10 ${leftWidth + 5},14 ${leftWidth},18" fill="#B3261E"/>
+        <text x="${leftWidth / 2}" y="18" fill="#F3EDE2" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1.2">NOTCH</text>
+        <text x="${leftWidth + rightWidth / 2 + 2}" y="18" fill="#B3261E" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.5">${rightText}</text>
+      </svg>`;
+    }
+
     function render() {
       const ok = cur.stars >= 5 && cur.stars <= 100;
       const done = claimed.has(cur.name);
@@ -176,7 +190,11 @@
       $("rubberSeal").classList.toggle("notched", done);
       $("claimBtn").disabled = !ok || done;
       $("claimBtn").textContent = done ? `Notched (${cur.stars} $NTCH Claimed)` : ok ? `Notch Repo & Claim ${cur.stars} $NTCH` : "Requires 5–100 Stars";
+
+      $("badgeSvgHost").innerHTML = makeBadgeSvg(cur.stars);
+      $("badgeMarkdown").textContent = `[![Notched at ★${cur.stars}](${BADGE_BASE_URL}/badge/${cur.name}.svg?stars=${cur.stars})](https://github.com/haydarsahin0/notch)`;
     }
+
     document.querySelectorAll(".preset-chip").forEach((b) => b.addEventListener("click", () => {
       $("repoInput").value = b.dataset.repo;
       cur = { name: b.dataset.repo, stars: Number(b.dataset.stars), desc: b.dataset.desc };
@@ -192,6 +210,9 @@
       render();
     });
     $("claimBtn").addEventListener("click", () => { claimed.add(cur.name); render(); });
+    $("copyBadgeBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText($("badgeMarkdown").textContent); $("copyBadgeBtn").textContent = "Copied!"; setTimeout(() => { $("copyBadgeBtn").textContent = "Copy README Markdown"; }, 1400); } catch (_) {}
+    });
     $("connectBtn").addEventListener("click", async () => {
       if (!window.ethereum) return;
       const [a] = await window.ethereum.request({ method: "eth_requestAccounts" });

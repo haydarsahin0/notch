@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOTCH ($NTCH) — Cüzdan, Dağıtım &amp; Alım-Satım Takip Paneli</title>
+  <title>NOTCH ($NTCH) — Cüzdan, Yakım, Dağıtım &amp; Alım-Satım Takip Paneli</title>
   <style>
     :root {
       --paper: #f3ede2;
@@ -23,9 +23,7 @@
       --display: "Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       background-color: var(--paper);
@@ -36,412 +34,109 @@
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
-
-    .wrap {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 18px 20px 64px;
-    }
-
-    /* Masthead */
-    .head {
-      border-top: 3px solid var(--rule-strong);
-      border-bottom: 3px solid var(--rule-strong);
-      padding: 12px 0 14px;
-      margin-bottom: 18px;
-    }
-
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 18px 20px 64px; }
+    .head { border-top: 3px solid var(--rule-strong); border-bottom: 3px solid var(--rule-strong); padding: 12px 0 14px; margin-bottom: 18px; }
     .head-meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft);
+      border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 10px;
     }
-
-    .head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .title-block h1 {
-      margin: 0;
-      font-family: var(--display);
-      font-size: clamp(34px, 5vw, 56px);
-      line-height: 0.92;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
+    .head-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .title-block h1 { margin: 0; font-family: var(--display); font-size: clamp(32px, 5vw, 54px); line-height: 0.92; letter-spacing: 0.04em; text-transform: uppercase; }
     .title-block h1 span { color: var(--sell); }
-    .title-sub {
-      margin-top: 6px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-soft);
-    }
-
-    .head-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .mode-badge {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border: 2px solid var(--buy);
-      color: var(--buy);
-      background: var(--buy-bg);
-      text-transform: uppercase;
-    }
-    .mode-badge.demo {
-      border-color: var(--hold);
-      color: var(--hold);
-      background: var(--hold-bg);
-    }
-
-    .btn {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 8px 13px;
-      border: 2px solid var(--ink);
-      background: var(--paper-3);
-      color: var(--ink);
-      cursor: pointer;
-    }
+    .title-sub { margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+    .head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .mode-badge { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 6px 10px; border: 2px solid var(--buy); color: var(--buy); background: var(--buy-bg); text-transform: uppercase; }
+    .mode-badge.demo { border-color: var(--hold); color: var(--hold); background: var(--hold-bg); }
+    .btn { font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 8px 13px; border: 2px solid var(--ink); background: var(--paper-3); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
     .btn:hover { background: var(--paper-2); }
-    .btn-primary { background: var(--ink); color: var(--paper-3); }
-    .btn-primary:hover { background: #332c27; }
     .btn-buy { background: var(--buy); border-color: var(--buy); color: #f6f4ee; }
     .btn-buy:hover { background: #1e3d2f; }
 
-    /* Base RPC Config Drawer */
-    .rpc-bar {
-      background: var(--paper-3);
-      border: 2px solid var(--rule-strong);
-      padding: 14px 16px;
-      margin-bottom: 18px;
-    }
-
-    .rpc-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1.3fr 1.2fr 0.7fr auto;
-      gap: 10px;
-      align-items: end;
-    }
-
-    .field label {
-      display: block;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-      margin-bottom: 4px;
-    }
-
-    input[type="text"], input[type="number"], select {
-      width: 100%;
-      font-family: var(--mono);
-      font-size: 12px;
-      padding: 8px 10px;
-      border: 2px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-    }
+    .rpc-bar { background: var(--paper-3); border: 2px solid var(--rule-strong); padding: 14px 16px; margin-bottom: 18px; }
+    .rpc-grid { display: grid; grid-template-columns: 1.25fr 1.25fr 1.15fr 0.7fr auto; gap: 10px; align-items: end; }
+    .field label { display: block; font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-bottom: 4px; }
+    input[type="text"], input[type="number"], select { width: 100%; font-family: var(--mono); font-size: 12px; padding: 8px 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
     input:focus, select:focus { outline: none; background: #fff; }
-
-    .rpc-msg {
-      margin-top: 8px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
+    .rpc-msg { margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
     .rpc-msg.err { color: var(--sell); font-weight: 700; }
     .rpc-msg.ok { color: var(--buy); font-weight: 700; }
 
-    /* 5-Column Treasury & Flow KPI Rail */
-    .kpi-rail {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border: 2px solid var(--rule-strong);
-      background: var(--paper-3);
-      margin-bottom: 20px;
-    }
-
-    .kpi {
-      padding: 14px 14px 12px;
-      border-right: 1px solid var(--rule);
-    }
+    .kpi-rail { display: grid; grid-template-columns: repeat(6, 1fr); border: 2px solid var(--rule-strong); background: var(--paper-3); margin-bottom: 18px; }
+    .kpi { padding: 12px 12px 10px; border-right: 1px solid var(--rule); }
     .kpi:last-child { border-right: none; }
-
-    .kpi-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-    }
-
-    .kpi-val {
-      font-family: var(--mono);
-      font-size: 21px;
-      font-weight: 700;
-      margin: 4px 0 2px;
-      font-variant-numeric: tabular-nums;
-    }
+    .kpi-label { font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+    .kpi-val { font-family: var(--mono); font-size: 18px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
     .kpi-val.buy { color: var(--buy); }
     .kpi-val.sell { color: var(--sell); }
     .kpi-val.hold { color: var(--hold); }
+    .kpi-sub { font-family: var(--mono); font-size: 10px; color: var(--ink-soft); }
 
-    .kpi-sub {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
-
-    /* Distribution proportion bar */
-    .dist-bar-wrap {
-      margin-bottom: 20px;
-      background: var(--paper-3);
-      border: 2px solid var(--rule-strong);
-      padding: 12px 16px;
-    }
-    .dist-head {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 8px;
-    }
-    .dist-track {
-      display: flex;
-      height: 16px;
-      border: 2px solid var(--ink);
-      overflow: hidden;
-      background: var(--paper-2);
-    }
+    .dist-bar-wrap { margin-bottom: 18px; background: var(--paper-3); border: 2px solid var(--rule-strong); padding: 12px 16px; }
+    .dist-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .dist-track { display: flex; height: 16px; border: 2px solid var(--ink); overflow: hidden; background: var(--paper-2); }
     .seg { height: 100%; }
-    .dist-legend {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-      font-family: var(--mono);
-      font-size: 11px;
-    }
+    .dist-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-family: var(--mono); font-size: 11px; }
     .dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; vertical-align: middle; }
 
-    /* Tabs + Filter Strip */
-    .nav-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 2px solid var(--rule-strong);
-      margin-bottom: 14px;
-    }
+    .nav-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid var(--rule-strong); margin-bottom: 14px; }
+    .tabs { display: flex; gap: 0; flex-wrap: wrap; }
+    .tab { font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 10px 14px; border: 2px solid var(--rule-strong); border-bottom: none; margin-right: -2px; background: var(--paper-2); color: var(--ink-soft); cursor: pointer; }
+    .tab.active { background: var(--paper-3); color: var(--ink); position: relative; top: 2px; padding-bottom: 12px; }
 
-    .tabs { display: flex; gap: 0; }
-    .tab {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 10px 16px;
-      border: 2px solid var(--rule-strong);
-      border-bottom: none;
-      margin-right: -2px;
-      background: var(--paper-2);
-      color: var(--ink-soft);
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--paper-3);
-      color: var(--ink);
-      position: relative;
-      top: 2px;
-      padding-bottom: 12px;
-    }
-
-    .tools-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
+    .tools-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-    .chip {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border: 1px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      cursor: pointer;
-      text-transform: uppercase;
-    }
+    .chip { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 6px 10px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; text-transform: uppercase; }
     .chip.active { background: var(--ink); color: var(--paper-3); }
     .chip.buy.active { background: var(--buy); border-color: var(--buy); color: #fff; }
     .chip.sell.active { background: var(--sell); border-color: var(--sell); color: #fff; }
     .chip.hold.active { background: var(--hold); border-color: var(--hold); color: #fff; }
 
-    .search-sort {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .search-sort input { width: 220px; }
+    .search-sort { display: flex; gap: 8px; align-items: center; }
+    .search-sort input { width: 200px; }
     .search-sort select { width: 190px; }
 
-    /* Ledger Table */
-    .table-box {
-      background: var(--paper-3);
-      border: 2px solid var(--rule-strong);
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-
-    thead th {
-      text-align: left;
-      padding: 10px 12px;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-      background: var(--paper-2);
-      border-bottom: 2px solid var(--rule-strong);
-      white-space: nowrap;
-    }
+    .table-box { background: var(--paper-3); border: 2px solid var(--rule-strong); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+    thead th { text-align: left; padding: 10px 12px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); background: var(--paper-2); border-bottom: 2px solid var(--rule-strong); white-space: nowrap; }
     th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
-
-    tbody td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--rule);
-      vertical-align: middle;
-    }
+    tbody td { padding: 11px 12px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
     tbody tr:hover { background: rgba(232, 223, 208, 0.45); }
 
     .addr-main { font-weight: 700; color: var(--ink); }
     .addr-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
     .addr-link { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--ink-soft); }
     .addr-link:hover { color: var(--sell); }
-
-    .tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border: 1.5px solid;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
+    .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 7px; border: 1.5px solid; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
     .tag-buy { color: var(--buy); border-color: var(--buy); background: var(--buy-bg); }
     .tag-sell { color: var(--sell); border-color: var(--sell); background: var(--sell-bg); }
     .tag-hold { color: var(--hold); border-color: var(--hold); background: var(--hold-bg); }
     .tag-me { color: var(--ink); border-color: var(--ink); background: var(--paper-2); }
-
     .pos { color: var(--buy); font-weight: 700; }
     .neg { color: var(--sell); font-weight: 700; }
     .zero { color: var(--ink-soft); }
-
-    .mini-bar {
-      width: 90px;
-      height: 6px;
-      background: var(--paper-2);
-      display: inline-block;
-      vertical-align: middle;
-      margin-left: 6px;
-    }
+    .mini-bar { width: 80px; height: 6px; background: var(--paper-2); display: inline-block; vertical-align: middle; margin-left: 6px; }
     .mini-fill { height: 100%; background: var(--ink); }
     .mini-fill.buy { background: var(--buy); }
     .mini-fill.sell { background: var(--sell); }
+    .edit-btn { font-family: var(--mono); font-size: 10px; padding: 2px 6px; border: 1px solid var(--rule-strong); background: var(--paper); cursor: pointer; margin-left: 6px; }
 
-    .edit-btn {
-      font-family: var(--mono);
-      font-size: 10px;
-      padding: 2px 6px;
-      border: 1px solid var(--rule-strong);
-      background: var(--paper);
-      cursor: pointer;
-      margin-left: 6px;
-    }
-    .edit-btn:hover { background: var(--paper-2); }
-
-    /* Bottom Two-Column Spotlight: Top Buyers vs Top Sellers */
-    .split-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 20px;
-    }
-
-    .mini-panel {
-      background: var(--paper-3);
-      border: 2px solid var(--rule-strong);
-      padding: 14px 16px;
-    }
-
-    .mini-panel h3 {
-      margin: 0 0 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--rule);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .mini-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 0;
-      border-bottom: 1px dashed var(--rule);
-      font-family: var(--mono);
-      font-size: 12px;
-    }
+    .split-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .mini-panel { background: var(--paper-3); border: 2px solid var(--rule-strong); padding: 14px 16px; }
+    .mini-panel h3 { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; padding-bottom: 8px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; }
+    .mini-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--rule); font-family: var(--mono); font-size: 12px; }
     .mini-row:last-child { border-bottom: none; }
 
-    @media (max-width: 980px) {
+    .badge-studio { padding: 18px; background: var(--paper-3); border: 2px solid var(--rule-strong); display: none; }
+    .code-box { font-family: var(--mono); font-size: 12px; background: #fff; border: 1px solid var(--rule-strong); padding: 10px; margin: 12px 0; overflow-x: auto; white-space: nowrap; }
+
+    @media (max-width: 1040px) {
       .rpc-grid { grid-template-columns: 1fr 1fr; }
-      .kpi-rail { grid-template-columns: repeat(2, 1fr); }
+      .kpi-rail { grid-template-columns: repeat(3, 1fr); }
       .split-cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .kpi-rail { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -449,23 +144,22 @@
   <div class="wrap">
     <header class="head">
       <div class="head-meta">
-        <span>NOTCH ($NTCH) · BASE MAINNET (8453) · SABİT 10.000.000 ARZ</span>
-        <span>STAKE YOK · DOĞRUDAN ZİNCİR ÜSTÜ TRANSFER TAKİBİ</span>
+        <span>NOTCH ($NTCH) · BASE MAINNET (8453) · 30% HEDİYE / 60% LİKİDİTE / 10% VESTING</span>
+        <span>UNISWAP v3 %1 ÜCRET: %15 KALICI YAKIM · %85 CÜZDANIN</span>
       </div>
       <div class="head-row">
         <div class="title-block">
           <h1>NOTCH <span>TAKİP PANELİ</span></h1>
-          <div class="title-sub">Benim cüzdanım · Gönderdiğimiz hediyeler · Tüm cüzdan bakiyeleri · Kim sattı / Kim daha çok aldı</div>
+          <div class="title-sub">Benim cüzdanım · Canlı yakım sayacı · Gönderilen hediyeler · Kim sattı / Kim daha çok aldı · README rozeti</div>
         </div>
         <div class="head-actions">
           <span class="mode-badge demo" id="modeBadge">ÖRNEK VERİ MODU</span>
           <button class="btn" id="exportCsvBtn">CSV İndir</button>
-          <a href="./index.html" class="btn" style="text-decoration:none;">Claim Sayfası</a>
+          <a href="./index.html" class="btn">Claim &amp; Rozet</a>
         </div>
       </div>
     </header>
 
-    <!-- Base RPC Live Connection Bar -->
     <section class="rpc-bar">
       <div class="rpc-grid">
         <div class="field">
@@ -473,12 +167,12 @@
           <input type="text" id="tokenAddrInput" placeholder="0x... (deploy sonrası yapıştır)" />
         </div>
         <div class="field">
-          <label>Benim Cüzdanım (Kurucu / Hediye Cüzdanı)</label>
+          <label>Benim Cüzdanım (%85 Ücret + LP)</label>
           <input type="text" id="myWalletInput" placeholder="0x... (kendi cüzdan adresin)" />
         </div>
         <div class="field">
-          <label>StarClaim Kasası (Opsiyonel)</label>
-          <input type="text" id="claimVaultInput" placeholder="0x... (StarClaim kontratı)" />
+          <label>BuilderGiftVault (3M Kasa)</label>
+          <input type="text" id="giftVaultInput" placeholder="0x... (BuilderGiftVault)" />
         </div>
         <div class="field">
           <label>Başlangıç Bloğu</label>
@@ -486,61 +180,40 @@
         </div>
         <div style="display:flex; gap:6px;">
           <button class="btn btn-buy" id="syncBaseBtn">Base'den Canlı Çek</button>
-          <button class="btn" id="loadDemoBtn" title="Örnek veriye dön">Örnek</button>
+          <button class="btn" id="loadDemoBtn">Örnek</button>
         </div>
       </div>
       <div class="rpc-msg" id="rpcMsg">
-        Deploy ettiğinde <b>NotchToken</b> ve <b>kendi cüzdan adresini</b> girip "Base'den Canlı Çek" dediğinde tüm Transfer kayıtlarını ücretsiz Base RPC'den (0 TL) anında çeker.
+        Deploy sonrası <b>NotchToken</b> ve <b>kendi cüzdan adresini</b> girip "Base'den Canlı Çek" dediğinde tüm transferleri ve <code>0x000...000</code> yakımlarını ücretsiz Base RPC'den (0 TL) canlı çeker.
       </div>
     </section>
 
-    <!-- 5 Main KPI Cards -->
     <section class="kpi-rail">
-      <div class="kpi">
-        <div class="kpi-label">Benim Cüzdanım</div>
-        <div class="kpi-val" id="kpiMyBal">0 NTCH</div>
-        <div class="kpi-sub" id="kpiMyPct">%0,00 toplam arz</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Kasa + Vesting Kalan</div>
-        <div class="kpi-val" id="kpiVaultBal">0 NTCH</div>
-        <div class="kpi-sub" id="kpiVaultSub">StarClaim + 12ay Vesting</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Gönderilen Hediyeler</div>
-        <div class="kpi-val hold" id="kpiGifted">0 NTCH</div>
-        <div class="kpi-sub" id="kpiGiftedSub">0 geliştirici cüzdanı</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Daha Çok Alanlar (+)</div>
-        <div class="kpi-val buy" id="kpiBought">+0 NTCH</div>
-        <div class="kpi-sub" id="kpiBoughtSub">0 biriktiren cüzdan</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Satanlar / Çıkaranlar (-)</div>
-        <div class="kpi-val sell" id="kpiSold">-0 NTCH</div>
-        <div class="kpi-sub" id="kpiSoldSub">0 satan cüzdan</div>
-      </div>
+      <div class="kpi"><div class="kpi-label">Benim Cüzdanım</div><div class="kpi-val" id="kpiMyBal">0 NTCH</div><div class="kpi-sub" id="kpiMyPct">%85 ücret + LP cüzdanı</div></div>
+      <div class="kpi"><div class="kpi-label">Kasalar (Hediye + LP)</div><div class="kpi-val" id="kpiVaultBal">0 NTCH</div><div class="kpi-sub">3M Hediye + 5,5M Kademeli LP</div></div>
+      <div class="kpi"><div class="kpi-label">Yakılan (%15 Burn)</div><div class="kpi-val sell" id="kpiBurned">0 NTCH</div><div class="kpi-sub" id="kpiLiveSupply">Kalan Arz: 10.000.000</div></div>
+      <div class="kpi"><div class="kpi-label">Gönderilen Hediyeler</div><div class="kpi-val hold" id="kpiGifted">0 NTCH</div><div class="kpi-sub" id="kpiGiftedSub">0 geliştirici (5–100★)</div></div>
+      <div class="kpi"><div class="kpi-label">Daha Çok Alanlar (+)</div><div class="kpi-val buy" id="kpiBought">+0 NTCH</div><div class="kpi-sub" id="kpiBoughtSub">0 biriktiren cüzdan</div></div>
+      <div class="kpi"><div class="kpi-label">Satanlar / Çıkaranlar</div><div class="kpi-val sell" id="kpiSold">-0 NTCH</div><div class="kpi-sub" id="kpiSoldSub">0 satan cüzdan</div></div>
     </section>
 
-    <!-- Supply & Distribution Visual Bar -->
     <section class="dist-bar-wrap">
       <div class="dist-head">
-        <span>10.000.000 $NTCH GÜNCEL DAĞILIM HARİTASI</span>
+        <span>CANLI ARZ &amp; KASA HARİTASI (48 SAATLİK LİKİDİTE DİLİMİ KİLİDİ AKTİF)</span>
         <span id="holderCountLabel">0 aktif cüzdan</span>
       </div>
       <div class="dist-track" id="distTrack"></div>
       <div class="dist-legend" id="distLegend"></div>
     </section>
 
-    <!-- Tabs -->
     <div class="nav-strip">
       <div class="tabs">
-        <button class="tab active" data-tab="wallets">1. Tüm Cüzdanlar &amp; Durum</button>
-        <button class="tab" data-tab="gifts">2. Gönderdiğimiz Hediyeler</button>
-        <button class="tab" data-tab="feed">3. Alım / Satım Akışı</button>
+        <button class="tab active" data-tab="wallets">1. Tüm Cüzdanlar</button>
+        <button class="tab" data-tab="gifts">2. Gönderilen Hediyeler</button>
+        <button class="tab" data-tab="feed">3. Alım / Satım / Yakım</button>
+        <button class="tab" data-tab="badge">4. README Rozeti Üret</button>
       </div>
-      <div class="search-sort">
+      <div class="search-sort" id="searchSortBox">
         <input type="text" id="searchInput" placeholder="Adres veya repo ara..." />
         <select id="sortSelect">
           <option value="balance">Güncel Bakiye (Yüksek → Düşük)</option>
@@ -551,7 +224,6 @@
       </div>
     </div>
 
-    <!-- Filter Chips (for Wallets tab) -->
     <div class="tools-row" id="filterRow">
       <div class="chips">
         <button class="chip active" data-filter="all">Tümü</button>
@@ -560,57 +232,61 @@
         <button class="chip sell" data-filter="sold">Sattı / Çıkardı (-)</button>
         <button class="chip" data-filter="external">Dışarıdan Alıcı</button>
       </div>
-      <div style="font-family:var(--mono); font-size:11px; color:var(--ink-soft);">
-        İpucu: Herhangi bir adrese <b>Etiket</b> tıklayıp repo/geliştirici adı kaydedebilirsin.
-      </div>
+      <div style="font-family:var(--mono); font-size:11px; color:var(--ink-soft);">İpucu: Herhangi bir adrese <b>Etiket</b> tıklayıp GitHub repo adını kaydedebilirsin.</div>
     </div>
 
-    <!-- Main Ledger Table -->
-    <section class="table-box">
-      <table id="mainTable">
-        <thead id="tableHead"></thead>
-        <tbody id="tableBody"></tbody>
-      </table>
+    <section class="table-box" id="tableBox">
+      <table id="mainTable"><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table>
     </section>
 
-    <!-- Bottom Quick Intelligence: Top Accumulators vs Top Sellers -->
+    <!-- Tab 4: Live README Badge Generator -->
+    <section class="badge-studio" id="badgeStudio">
+      <div style="font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px;">
+        Geliştiriciye Hediye Gönderdikten Sonra README'sine Koyması İçin Canlı Rozet Kodu Üret
+      </div>
+      <div style="display:grid; grid-template-columns: 1.5fr 0.6fr auto; gap:10px; margin-bottom:14px;">
+        <input type="text" id="badgeRepoIn" value="JunLin615/os-optics" placeholder="owner/repo" />
+        <input type="number" id="badgeStarsIn" value="38" min="5" max="100" />
+        <button class="btn btn-buy" id="copyBadgePanelBtn">Markdown Kopyala</button>
+      </div>
+      <div id="panelBadgeSvg"></div>
+      <div class="code-box" id="panelBadgeMd"></div>
+    </section>
+
     <section class="split-cards">
       <div class="mini-panel">
-        <h3>
-          <span style="color:var(--buy);">EN ÇOK BİRİKTİRENLER / ÜSTÜNE EKLEYENLER</span>
-          <span>NET ALIM</span>
-        </h3>
+        <h3><span style="color:var(--buy);">EN ÇOK BİRİKTİRENLER / ÜSTÜNE EKLEYENLER</span><span>NET ALIM</span></h3>
         <div id="topBuyersList"></div>
       </div>
       <div class="mini-panel">
-        <h3>
-          <span style="color:var(--sell);">HEDİYESİNİ SATANLAR / ÇIKARANLAR</span>
-          <span>NET ÇIKIŞ</span>
-        </h3>
+        <h3><span style="color:var(--sell);">HEDİYESİNİ SATANLAR / ÇIKARANLAR</span><span>NET ÇIKIŞ</span></h3>
         <div id="topSellersList"></div>
       </div>
     </section>
   </div>
 
   <script>
-    const TOTAL_SUPPLY = 10_000_000;
+    const INITIAL_SUPPLY = 10_000_000;
     const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
     const ZERO_ADDR = "0x0000000000000000000000000000000000000000";
     const BASE_RPC = "https://mainnet.base.org";
-    const LABEL_STORAGE_KEY = "notch_wallet_labels_v1";
+    const LABEL_STORAGE_KEY = "notch_wallet_labels_v2";
 
-    // Realistic demo dataset built from real 5-100 star repos so user can inspect every panel feature immediately
     const DEMO_CONFIG = {
       myWallet: "0x7a3f0000000000000000000000000000000091c2",
-      claimVault: "0x5c1a00000000000000000000000000000000c1a1",
-      vestingVault: "0x10c000000000000000000000000000000000ve57",
+      giftVault: "0x30000000000000000000000000000000000091f7",
+      lpVault: "0x5500000000000000000000000000000000001190",
+      vestingVault: "0x100000000000000000000000000000000000ve57",
+      feeSplitter: "0xfee0000000000000000000000000000000001585",
       dexPool: "0xdex000000000000000000000000000000000p001"
     };
 
     const DEMO_LABELS = {
-      "0x7a3f0000000000000000000000000000000091c2": "Benim Cüzdanım (Topluluk / Hediye)",
-      "0x5c1a00000000000000000000000000000000c1a1": "StarClaim Kasası (5–100★)",
-      "0x10c000000000000000000000000000000000ve57": "Kurucu Vesting (12 Ay Kilitli)",
+      "0x7a3f0000000000000000000000000000000091c2": "Benim Cüzdanım (%85 Ücret + Genesis LP)",
+      "0x30000000000000000000000000000000000091f7": "BuilderGiftVault (3M · 5–100★)",
+      "0x5500000000000000000000000000000000001190": "LiquidityTrancheVault (5,5M · 48s Kilit)",
+      "0x100000000000000000000000000000000000ve57": "Kurucu Vesting (1M · 12 Ay)",
+      "0xfee0000000000000000000000000000000001585": "NotchFeeSplitter (%15 Yakım / %85 Sen)",
       "0x1111000000000000000000000000000000000a01": "JunLin615/os-optics (★38)",
       "0x2222000000000000000000000000000000000b02": "JohnWangggg/magpie-muse-web (★46)",
       "0x3333000000000000000000000000000000000c03": "Liggi/lattice-app (★18)",
@@ -619,540 +295,264 @@
       "0x6666000000000000000000000000000000000f06": "tharunkumardeveloper/turnout (★10)",
       "0x7777000000000000000000000000000000001007": "mgcrea/cupertino (★7)",
       "0x8888000000000000000000000000000000001108": "figueiredoluiz/cuke-dedup (★7)",
-      "0x9999000000000000000000000000000000001209": "mweinbach/apple-silicon-port-factory (★6)",
       "0xaaaa000000000000000000000000000000001310": "Dışarıdan Erken Destekçi #1",
       "0xbbbb000000000000000000000000000000001411": "Dışarıdan Erken Destekçi #2"
     };
 
     const DEMO_TRANSFERS = [
-      // Genesis mint (6.5M Claim, 2.5M My Wallet, 1M Vesting)
-      { from: ZERO_ADDR, to: DEMO_CONFIG.claimVault, amount: 6_500_000, ts: "2026-11-20 10:00", tx: "0xgen01", note: "Genesis Mint (StarClaim)" },
-      { from: ZERO_ADDR, to: DEMO_CONFIG.myWallet, amount: 2_500_000, ts: "2026-11-20 10:00", tx: "0xgen02", note: "Genesis Mint (Benim Cüzdanım)" },
-      { from: ZERO_ADDR, to: DEMO_CONFIG.vestingVault, amount: 1_000_000, ts: "2026-11-20 10:00", tx: "0xgen03", note: "Genesis Mint (12 Ay Vesting)" },
+      // Genesis 30 / 5+55 / 10 split
+      { from: ZERO_ADDR, to: DEMO_CONFIG.giftVault, amount: 3_000_000, ts: "2026-11-20 10:00", tx: "0xgen01", note: "Genesis (30% BuilderGiftVault)" },
+      { from: ZERO_ADDR, to: DEMO_CONFIG.myWallet, amount: 500_000, ts: "2026-11-20 10:00", tx: "0xgen02", note: "Genesis (5% Genesis Uniswap v3 LP)" },
+      { from: ZERO_ADDR, to: DEMO_CONFIG.lpVault, amount: 5_500_000, ts: "2026-11-20 10:00", tx: "0xgen03", note: "Genesis (55% LiquidityTrancheVault)" },
+      { from: ZERO_ADDR, to: DEMO_CONFIG.vestingVault, amount: 1_000_000, ts: "2026-11-20 10:00", tx: "0xgen04", note: "Genesis (10% 12 Ay Vesting)" },
 
-      // Gifts sent to 5-100 star indie developers (1 Star = 1 NTCH)
-      { from: DEMO_CONFIG.claimVault, to: "0x1111000000000000000000000000000000000a01", amount: 38, ts: "2026-11-21 14:12", tx: "0xgft01", note: "★38 Hediye" },
-      { from: DEMO_CONFIG.claimVault, to: "0x2222000000000000000000000000000000000b02", amount: 46, ts: "2026-11-21 16:40", tx: "0xgft02", note: "★46 Hediye" },
-      { from: DEMO_CONFIG.myWallet,   to: "0x3333000000000000000000000000000000000c03", amount: 18, ts: "2026-11-22 09:20", tx: "0xgft03", note: "★18 Doğrudan Hediye" },
-      { from: DEMO_CONFIG.claimVault, to: "0x4444000000000000000000000000000000000d04", amount: 15, ts: "2026-11-22 18:05", tx: "0xgft04", note: "★15 Hediye" },
-      { from: DEMO_CONFIG.myWallet,   to: "0x5555000000000000000000000000000000000e05", amount: 11, ts: "2026-11-23 11:30", tx: "0xgft05", note: "★11 Doğrudan Hediye" },
-      { from: DEMO_CONFIG.claimVault, to: "0x6666000000000000000000000000000000000f06", amount: 10, ts: "2026-11-24 08:15", tx: "0xgft06", note: "★10 Hediye" },
-      { from: DEMO_CONFIG.myWallet,   to: "0x7777000000000000000000000000000000001007", amount: 7,  ts: "2026-11-24 15:44", tx: "0xgft07", note: "★7 Doğrudan Hediye" },
-      { from: DEMO_CONFIG.claimVault, to: "0x8888000000000000000000000000000000001108", amount: 7,  ts: "2026-11-25 10:12", tx: "0xgft08", note: "★7 Hediye" },
-      { from: DEMO_CONFIG.myWallet,   to: "0x9999000000000000000000000000000000001209", amount: 6,  ts: "2026-11-25 19:50", tx: "0xgft09", note: "★6 Doğrudan Hediye" },
+      // Gifts to 5-100 star builders
+      { from: DEMO_CONFIG.giftVault, to: "0x1111000000000000000000000000000000000a01", amount: 38, ts: "2026-11-21 14:12", tx: "0xgft01", note: "★38 Hediye" },
+      { from: DEMO_CONFIG.giftVault, to: "0x2222000000000000000000000000000000000b02", amount: 46, ts: "2026-11-21 16:40", tx: "0xgft02", note: "★46 Hediye" },
+      { from: DEMO_CONFIG.giftVault, to: "0x3333000000000000000000000000000000000c03", amount: 18, ts: "2026-11-22 09:20", tx: "0xgft03", note: "★18 Hediye" },
+      { from: DEMO_CONFIG.giftVault, to: "0x4444000000000000000000000000000000000d04", amount: 15, ts: "2026-11-22 18:05", tx: "0xgft04", note: "★15 Hediye" },
+      { from: DEMO_CONFIG.giftVault, to: "0x5555000000000000000000000000000000000e05", amount: 11, ts: "2026-11-23 11:30", tx: "0xgft05", note: "★11 Hediye" },
+      { from: DEMO_CONFIG.giftVault, to: "0x6666000000000000000000000000000000000f06", amount: 10, ts: "2026-11-24 08:15", tx: "0xgft06", note: "★10 Hediye" },
+      { from: DEMO_CONFIG.giftVault, to: "0x7777000000000000000000000000000000001007", amount: 7,  ts: "2026-11-24 15:44", tx: "0xgft07", note: "★7 Hediye" },
+      { from: DEMO_CONFIG.giftVault, to: "0x8888000000000000000000000000000000001108", amount: 7,  ts: "2026-11-25 10:12", tx: "0xgft08", note: "★7 Hediye" },
 
-      // Subsequent market / peer activity: some developers bought MORE, some SOLD!
+      // Market buys & sells
       { from: DEMO_CONFIG.dexPool, to: "0x1111000000000000000000000000000000000a01", amount: 450, ts: "2026-11-26 11:05", tx: "0xbuy01", note: "Üstüne ekledi" },
       { from: DEMO_CONFIG.dexPool, to: "0x3333000000000000000000000000000000000c03", amount: 220, ts: "2026-11-26 15:30", tx: "0xbuy02", note: "Üstüne ekledi" },
       { from: DEMO_CONFIG.dexPool, to: "0xaaaa000000000000000000000000000000001310", amount: 1200, ts: "2026-11-27 09:10", tx: "0xbuy03", note: "Dışarıdan alım" },
       { from: DEMO_CONFIG.dexPool, to: "0xbbbb000000000000000000000000000000001411", amount: 640, ts: "2026-11-27 13:45", tx: "0xbuy04", note: "Dışarıdan alım" },
-
-      // Sellers / exits
       { from: "0x2222000000000000000000000000000000000b02", to: DEMO_CONFIG.dexPool, amount: 46, ts: "2026-11-26 18:20", tx: "0xsel01", note: "Tamamını sattı" },
       { from: "0x4444000000000000000000000000000000000d04", to: DEMO_CONFIG.dexPool, amount: 10, ts: "2026-11-27 10:02", tx: "0xsel02", note: "Kısmen sattı" },
-      { from: "0x6666000000000000000000000000000000000f06", to: DEMO_CONFIG.dexPool, amount: 10, ts: "2026-11-27 20:15", tx: "0xsel03", note: "Tamamını sattı" }
+      { from: "0x6666000000000000000000000000000000000f06", to: DEMO_CONFIG.dexPool, amount: 10, ts: "2026-11-27 20:15", tx: "0xsel03", note: "Tamamını sattı" },
+
+      // Uniswap v3 1% FeeSplitter: 15% burned (to ZERO_ADDR), 85% to your wallet!
+      { from: DEMO_CONFIG.dexPool, to: DEMO_CONFIG.feeSplitter, amount: 10_000, ts: "2026-11-28 08:00", tx: "0xfee01", note: "Uniswap v3 %1 Havuz Ücreti" },
+      { from: DEMO_CONFIG.feeSplitter, to: ZERO_ADDR, amount: 1_500, ts: "2026-11-28 08:01", tx: "0xbrn01", note: "%15 Kalıcı Yakım (NotchFeeSplitter)" },
+      { from: DEMO_CONFIG.feeSplitter, to: DEMO_CONFIG.myWallet, amount: 8_500, ts: "2026-11-28 08:01", tx: "0xbrn01", note: "%85 Ücret Payı → Cüzdanın" }
     ];
 
     const app = {
-      isDemo: true,
-      tab: "wallets",
-      filter: "all",
-      sort: "balance",
-      search: "",
-      myWallet: DEMO_CONFIG.myWallet,
-      claimVault: DEMO_CONFIG.claimVault,
-      vestingVault: DEMO_CONFIG.vestingVault,
-      transfers: [],
-      wallets: [],
-      gifts: [],
-      labels: loadLabels()
+      isDemo: true, tab: "wallets", filter: "all", sort: "balance", search: "",
+      myWallet: DEMO_CONFIG.myWallet, giftVault: DEMO_CONFIG.giftVault, lpVault: DEMO_CONFIG.lpVault, vestingVault: DEMO_CONFIG.vestingVault,
+      totalBurned: 0, wallets: [], gifts: [], feed: [], labels: loadLabels()
     };
-
     const $ = (id) => document.getElementById(id);
+    function loadLabels() { try { return { ...DEMO_LABELS, ...JSON.parse(localStorage.getItem(LABEL_STORAGE_KEY) || "{}") }; } catch { return { ...DEMO_LABELS }; } }
+    function saveLabel(addr, label) { const k = addr.toLowerCase(); app.labels[k] = label; try { const s = JSON.parse(localStorage.getItem(LABEL_STORAGE_KEY) || "{}"); s[k] = label; localStorage.setItem(LABEL_STORAGE_KEY, JSON.stringify(s)); } catch {} renderAll(); }
+    function shortAddr(a) { return a ? `${a.slice(0, 6)}...${a.slice(-4)}` : "-"; }
+    function fmt(n) { return Number(n || 0).toLocaleString("tr-TR", { maximumFractionDigits: 2 }); }
 
-    function loadLabels() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(LABEL_STORAGE_KEY) || "{}");
-        return { ...DEMO_LABELS, ...saved };
-      } catch {
-        return { ...DEMO_LABELS };
-      }
-    }
-
-    function saveLabel(addr, label) {
-      const key = addr.toLowerCase();
-      app.labels[key] = label;
-      try {
-        const saved = JSON.parse(localStorage.getItem(LABEL_STORAGE_KEY) || "{}");
-        saved[key] = label;
-        localStorage.setItem(LABEL_STORAGE_KEY, JSON.stringify(saved));
-      } catch {}
-      renderAll();
-    }
-
-    function shortAddr(a) {
-      if (!a) return "-";
-      return `${a.slice(0, 6)}...${a.slice(-4)}`;
-    }
-
-    function fmt(n) {
-      return Number(n || 0).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
-    }
-
-    function analyzeTransfers(transfers, myWallet, claimVault, vestingVault) {
+    function analyzeTransfers(transfers, myWallet, giftVault, lpVault, vestingVault) {
       const my = (myWallet || "").toLowerCase();
-      const claim = (claimVault || "").toLowerCase();
+      const gift = (giftVault || "").toLowerCase();
+      const lp = (lpVault || "").toLowerCase();
       const vest = (vestingVault || "").toLowerCase();
-      const systemSenders = new Set([my, claim].filter(Boolean));
-      const excludedFromMarket = new Set([ZERO_ADDR, my, claim, vest, DEMO_CONFIG.dexPool.toLowerCase()].filter(Boolean));
+      const splitter = DEMO_CONFIG.feeSplitter.toLowerCase();
+      const dex = DEMO_CONFIG.dexPool.toLowerCase();
+      const systemSet = new Set([my, gift, lp, vest, splitter].filter(Boolean));
+      const giftSenders = new Set([gift, my].filter(Boolean));
 
       const map = new Map();
-      const ensure = (addr) => {
-        const k = addr.toLowerCase();
-        if (!map.has(k)) {
-          map.set(k, {
-            address: k,
-            balance: 0,
-            gifted: 0,
-            boughtAfter: 0,
-            soldOrOut: 0,
-            txCount: 0,
-            lastTs: "-"
-          });
-        }
-        return map.get(k);
-      };
-
-      const gifts = [];
-      const feed = [];
+      const ensure = (addr) => { const k = addr.toLowerCase(); if (!map.has(k)) map.set(k, { address: k, balance: 0, gifted: 0, boughtAfter: 0, soldOrOut: 0, txCount: 0, lastTs: "-" }); return map.get(k); };
+      const gifts = [], feed = [];
+      let totalBurned = 0;
 
       for (const t of transfers) {
-        const from = t.from.toLowerCase();
-        const to = t.to.toLowerCase();
-        const amt = Number(t.amount);
-
+        const from = t.from.toLowerCase(), to = t.to.toLowerCase(), amt = Number(t.amount);
         if (from !== ZERO_ADDR) {
           const s = ensure(from);
           s.balance = Math.max(0, s.balance - amt);
-          s.txCount++;
-          s.lastTs = t.ts;
-          if (!systemSenders.has(from) && from !== vest && from !== DEMO_CONFIG.dexPool.toLowerCase()) {
-            s.soldOrOut += amt;
-          }
+          s.txCount++; s.lastTs = t.ts;
+          if (!systemSet.has(from) && from !== dex) s.soldOrOut += amt;
         }
-
-        if (to !== ZERO_ADDR) {
+        if (to === ZERO_ADDR && from !== ZERO_ADDR) {
+          totalBurned += amt;
+          feed.push({ type: "burn", from, to, amount: amt, ts: t.ts, tx: t.tx, note: t.note || "Kalıcı Yakım (Burn)" });
+        } else if (to !== ZERO_ADDR) {
           const r = ensure(to);
-          r.balance += amt;
-          r.txCount++;
-          r.lastTs = t.ts;
-
-          if (systemSenders.has(from) && !excludedFromMarket.has(to)) {
+          r.balance += amt; r.txCount++; r.lastTs = t.ts;
+          if (giftSenders.has(from) && !systemSet.has(to) && to !== dex) {
             r.gifted += amt;
             gifts.push({ ...t, from, to, amount: amt });
             feed.push({ type: "gift", from, to, amount: amt, ts: t.ts, tx: t.tx, note: t.note || "Hediye gönderildi" });
-          } else if (from !== ZERO_ADDR && !excludedFromMarket.has(to)) {
+          } else if (from !== ZERO_ADDR && !systemSet.has(to) && to !== dex) {
             r.boughtAfter += amt;
             feed.push({ type: "buy", from, to, amount: amt, ts: t.ts, tx: t.tx, note: t.note || "Alım / Ekleme" });
-          } else if (from !== ZERO_ADDR && !excludedFromMarket.has(from)) {
+          } else if (from !== ZERO_ADDR && !systemSet.has(from) && from !== dex) {
             feed.push({ type: "sell", from, to, amount: amt, ts: t.ts, tx: t.tx, note: t.note || "Satış / Çıkış" });
+          } else if (from === splitter && to === my) {
+            feed.push({ type: "buy", from, to, amount: amt, ts: t.ts, tx: t.tx, note: t.note || "%85 Havuz Ücreti Geliri" });
           }
         }
       }
 
-      // Compute behavior status for every wallet
       const wallets = [];
       for (const w of map.values()) {
-        if (w.address === ZERO_ADDR || w.address === DEMO_CONFIG.dexPool.toLowerCase()) continue;
-        const isSystem = [my, claim, vest].includes(w.address);
-        let status = "holding";
-        let statusLabel = "HEDİYESİNİ TUTUYOR";
-        if (isSystem) {
-          status = "system";
-          statusLabel = w.address === my ? "BENİM CÜZDANIM" : "PROJE KASASI";
-        } else if (w.gifted === 0 && w.boughtAfter > 0 && w.balance > 0) {
-          status = "external";
-          statusLabel = "DIŞARIDAN ALDI";
-        } else if (w.boughtAfter > w.soldOrOut && w.balance > w.gifted) {
-          status = "accumulated";
-          statusLabel = "DAHA ÇOK ALDI";
-        } else if (w.soldOrOut > 0 && w.balance === 0) {
-          status = "sold";
-          statusLabel = "TAMAMINI SATTI";
-        } else if (w.soldOrOut > 0 && w.balance < w.gifted) {
-          status = "sold";
-          statusLabel = "KISMEN SATTI";
-        }
-
-        const netChange = w.boughtAfter - w.soldOrOut;
-        wallets.push({ ...w, isSystem, status, statusLabel, netChange });
+        if (w.address === ZERO_ADDR || w.address === dex || w.address === splitter) continue;
+        const isSystem = systemSet.has(w.address);
+        let status = "holding", statusLabel = "HEDİYESİNİ TUTUYOR";
+        if (isSystem) { status = "system"; statusLabel = w.address === my ? "BENİM CÜZDANIM" : "PROJE KASASI"; }
+        else if (w.gifted === 0 && w.boughtAfter > 0 && w.balance > 0) { status = "external"; statusLabel = "DIŞARIDAN ALDI"; }
+        else if (w.boughtAfter > w.soldOrOut && w.balance > w.gifted) { status = "accumulated"; statusLabel = "DAHA ÇOK ALDI"; }
+        else if (w.soldOrOut > 0 && w.balance === 0) { status = "sold"; statusLabel = "TAMAMINI SATTI"; }
+        else if (w.soldOrOut > 0 && w.balance < w.gifted) { status = "sold"; statusLabel = "KISMEN SATTI"; }
+        wallets.push({ ...w, isSystem, status, statusLabel });
       }
-
-      app.wallets = wallets;
-      app.gifts = gifts.reverse();
-      app.feed = feed.reverse();
+      app.totalBurned = totalBurned;
+      app.wallets = wallets; app.gifts = gifts.reverse(); app.feed = feed.reverse();
     }
 
     function renderKPIs() {
+      const liveSupply = Math.max(0, INITIAL_SUPPLY - app.totalBurned);
       const myW = app.wallets.find((w) => w.address === app.myWallet.toLowerCase());
-      const claimW = app.wallets.find((w) => w.address === app.claimVault.toLowerCase());
+      const giftW = app.wallets.find((w) => w.address === app.giftVault.toLowerCase());
+      const lpW = app.wallets.find((w) => w.address === (app.lpVault || "").toLowerCase());
       const vestW = app.wallets.find((w) => w.address === (app.vestingVault || "").toLowerCase());
 
       const myBal = myW ? myW.balance : 0;
-      const vaultBal = (claimW ? claimW.balance : 0) + (vestW ? vestW.balance : 0);
-
+      const vaultsBal = (giftW ? giftW.balance : 0) + (lpW ? lpW.balance : 0);
       const nonSys = app.wallets.filter((w) => !w.isSystem);
       const totalGifted = nonSys.reduce((s, w) => s + w.gifted, 0);
       const giftedDevs = nonSys.filter((w) => w.gifted > 0).length;
-
       const buyers = nonSys.filter((w) => w.status === "accumulated" || w.status === "external");
       const totalBought = buyers.reduce((s, w) => s + w.boughtAfter, 0);
-
       const sellers = nonSys.filter((w) => w.status === "sold");
       const totalSold = sellers.reduce((s, w) => s + w.soldOrOut, 0);
 
       $("kpiMyBal").textContent = `${fmt(myBal)} NTCH`;
-      $("kpiMyPct").textContent = `%${((myBal / TOTAL_SUPPLY) * 100).toFixed(2)} toplam arz`;
-
-      $("kpiVaultBal").textContent = `${fmt(vaultBal)} NTCH`;
-      $("kpiVaultSub").textContent = `StarClaim + Vesting kalan`;
-
+      $("kpiMyPct").textContent = `%${((myBal / liveSupply) * 100).toFixed(2)} güncel arz`;
+      $("kpiVaultBal").textContent = `${fmt(vaultsBal)} NTCH`;
+      $("kpiBurned").textContent = `-${fmt(app.totalBurned)} NTCH`;
+      $("kpiLiveSupply").textContent = `Kalan Arz: ${fmt(liveSupply)}`;
       $("kpiGifted").textContent = `${fmt(totalGifted)} NTCH`;
       $("kpiGiftedSub").textContent = `${giftedDevs} geliştiriciye gönderildi`;
-
       $("kpiBought").textContent = `+${fmt(totalBought)} NTCH`;
-      $("kpiBoughtSub").textContent = `${buyers.length} biriktiren / ekleyen cüzdan`;
-
+      $("kpiBoughtSub").textContent = `${buyers.length} biriktiren cüzdan`;
       $("kpiSold").textContent = `-${fmt(totalSold)} NTCH`;
-      $("kpiSoldSub").textContent = `${sellers.length} satan / çıkaran cüzdan`;
+      $("kpiSoldSub").textContent = `${sellers.length} satan cüzdan`;
 
-      // Distribution bar
       const communityHeld = nonSys.reduce((s, w) => s + w.balance, 0);
-      const activeHolders = app.wallets.filter((w) => w.balance > 0).length;
-      $("holderCountLabel").textContent = `${activeHolders} bakiyeli cüzdan`;
+      $("holderCountLabel").textContent = `${app.wallets.filter((w) => w.balance > 0).length} bakiyeli cüzdan`;
+      const pGift = ((giftW ? giftW.balance : 0) / INITIAL_SUPPLY) * 100;
+      const pLp = ((lpW ? lpW.balance : 0) / INITIAL_SUPPLY) * 100;
+      const pMy = (myBal / INITIAL_SUPPLY) * 100;
+      const pVest = ((vestW ? vestW.balance : 0) / INITIAL_SUPPLY) * 100;
+      const pComm = Math.max(0.6, (communityHeld / INITIAL_SUPPLY) * 100);
+      $("distTrack").innerHTML = `<div class="seg" style="width:${pGift}%;background:var(--sell)"></div><div class="seg" style="width:${pLp}%;background:var(--hold)"></div><div class="seg" style="width:${pMy}%;background:var(--ink)"></div><div class="seg" style="width:${pVest}%;background:#7c7063"></div><div class="seg" style="width:${pComm}%;background:var(--buy)"></div>`;
+      $("distLegend").innerHTML = `<span><i class="dot" style="background:var(--sell)"></i>Hediye Kasası (30%): <b>${fmt(giftW ? giftW.balance : 0)}</b></span><span><i class="dot" style="background:var(--hold)"></i>Kademeli LP Kasası (55%): <b>${fmt(lpW ? lpW.balance : 0)}</b></span><span><i class="dot" style="background:var(--ink)"></i>Benim Cüzdanım: <b>${fmt(myBal)}</b></span><span><i class="dot" style="background:#7c7063"></i>12 Ay Vesting: <b>${fmt(vestW ? vestW.balance : 0)}</b></span><span><i class="dot" style="background:var(--buy)"></i>Geliştiriciler &amp; Topluluk: <b>${fmt(communityHeld)}</b></span>`;
 
-      const pClaim = Math.max(0, ((claimW ? claimW.balance : 0) / TOTAL_SUPPLY) * 100);
-      const pMy = Math.max(0, (myBal / TOTAL_SUPPLY) * 100);
-      const pVest = Math.max(0, ((vestW ? vestW.balance : 0) / TOTAL_SUPPLY) * 100);
-      const pComm = Math.max(0.6, (communityHeld / TOTAL_SUPPLY) * 100);
-
-      $("distTrack").innerHTML = `
-        <div class="seg" style="width:${pClaim}%; background:var(--sell);" title="StarClaim Kasası"></div>
-        <div class="seg" style="width:${pMy}%; background:var(--ink);" title="Benim Cüzdanım"></div>
-        <div class="seg" style="width:${pVest}%; background:var(--hold);" title="12 Ay Vesting"></div>
-        <div class="seg" style="width:${pComm}%; background:var(--buy);" title="Geliştiriciler & Topluluk"></div>
-      `;
-
-      $("distLegend").innerHTML = `
-        <span><i class="dot" style="background:var(--sell)"></i>StarClaim Kasası: <b>${fmt(claimW ? claimW.balance : 0)}</b></span>
-        <span><i class="dot" style="background:var(--ink)"></i>Benim Cüzdanım: <b>${fmt(myBal)}</b></span>
-        <span><i class="dot" style="background:var(--hold)"></i>12 Ay Vesting: <b>${fmt(vestW ? vestW.balance : 0)}</b></span>
-        <span><i class="dot" style="background:var(--buy)"></i>Geliştirici &amp; Topluluk Cüzdanları: <b>${fmt(communityHeld)}</b></span>
-      `;
-
-      // Quick lists: Top Buyers & Top Sellers
       const topBuyers = [...buyers].sort((a, b) => b.boughtAfter - a.boughtAfter).slice(0, 5);
-      $("topBuyersList").innerHTML = topBuyers.length
-        ? topBuyers.map((w) => `
-          <div class="mini-row">
-            <span><b>${app.labels[w.address] || shortAddr(w.address)}</b><br/><small style="color:var(--ink-soft)">${shortAddr(w.address)} · Bakiye: ${fmt(w.balance)} NTCH</small></span>
-            <span class="pos">+${fmt(w.boughtAfter)} NTCH</span>
-          </div>`).join("")
-        : `<div class="mini-row" style="color:var(--ink-soft)">Henüz ekleme/alım yapan cüzdan yok.</div>`;
-
+      $("topBuyersList").innerHTML = topBuyers.length ? topBuyers.map((w) => `<div class="mini-row"><span><b>${app.labels[w.address] || shortAddr(w.address)}</b><br/><small style="color:var(--ink-soft)">${shortAddr(w.address)} · Bakiye: ${fmt(w.balance)} NTCH</small></span><span class="pos">+${fmt(w.boughtAfter)} NTCH</span></div>`).join("") : `<div class="mini-row" style="color:var(--ink-soft)">Henüz ekleme/alım yok.</div>`;
       const topSellers = [...sellers].sort((a, b) => b.soldOrOut - a.soldOrOut).slice(0, 5);
-      $("topSellersList").innerHTML = topSellers.length
-        ? topSellers.map((w) => `
-          <div class="mini-row">
-            <span><b>${app.labels[w.address] || shortAddr(w.address)}</b><br/><small style="color:var(--ink-soft)">Hediye: ${fmt(w.gifted)} → Kalan: ${fmt(w.balance)} NTCH</small></span>
-            <span class="neg">-${fmt(w.soldOrOut)} NTCH</span>
-          </div>`).join("")
-        : `<div class="mini-row" style="color:var(--ink-soft)">Henüz hediyesini satan cüzdan yok.</div>`;
+      $("topSellersList").innerHTML = topSellers.length ? topSellers.map((w) => `<div class="mini-row"><span><b>${app.labels[w.address] || shortAddr(w.address)}</b><br/><small style="color:var(--ink-soft)">Hediye: ${fmt(w.gifted)} → Kalan: ${fmt(w.balance)} NTCH</small></span><span class="neg">-${fmt(w.soldOrOut)} NTCH</span></div>`).join("") : `<div class="mini-row" style="color:var(--ink-soft)">Henüz satan yok.</div>`;
+    }
+
+    function renderBadgeTool() {
+      const repo = ($("badgeRepoIn").value || "owner/repo").trim();
+      const stars = Math.min(100, Math.max(5, Number($("badgeStarsIn").value) || 38));
+      const rightText = `NOTCHED AT ★${stars} · ${stars} $NTCH`;
+      const rightW = Math.max(176, rightText.length * 7.2 + 22), leftW = 74, totalW = Math.round(leftW + rightW);
+      $("panelBadgeSvg").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="28" viewBox="0 0 ${totalW} 28"><rect x="1" y="1" width="${totalW - 2}" height="26" fill="#F3EDE2" stroke="#191512" stroke-width="2"/><rect x="1" y="1" width="${leftW}" height="26" fill="#191512"/><polygon points="${leftW},10 ${leftW + 5},14 ${leftW},18" fill="#B3261E"/><text x="${leftW / 2}" y="18" fill="#F3EDE2" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1.2">NOTCH</text><text x="${leftW + rightW / 2 + 2}" y="18" fill="#B3261E" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.5">${rightText}</text></svg>`;
+      $("panelBadgeMd").textContent = `[![Notched at ★${stars}](https://notch-verifier.workers.dev/badge/${repo}.svg?stars=${stars})](https://github.com/haydarsahin0/notch)`;
     }
 
     function renderTable() {
-      const q = app.search.trim().toLowerCase();
+      const isBadge = app.tab === "badge";
+      $("tableBox").style.display = isBadge ? "none" : "block";
+      $("badgeStudio").style.display = isBadge ? "block" : "none";
+      $("searchSortBox").style.display = isBadge ? "none" : "flex";
       $("filterRow").style.display = app.tab === "wallets" ? "flex" : "none";
+      if (isBadge) { renderBadgeTool(); return; }
+
+      const q = app.search.trim().toLowerCase();
+      const liveSupply = Math.max(1, INITIAL_SUPPLY - app.totalBurned);
 
       if (app.tab === "wallets") {
-        $("tableHead").innerHTML = `
-          <tr>
-            <th>Cüzdan / Repo Etiketi</th>
-            <th>Durum</th>
-            <th class="num">Gönderilen Hediye</th>
-            <th class="num">Sonradan Aldı (+)</th>
-            <th class="num">Sattı / Çıkardı (-)</th>
-            <th class="num">Güncel Bakiye</th>
-            <th class="num">Arz Payı</th>
-          </tr>`;
-
+        $("tableHead").innerHTML = `<tr><th>Cüzdan / Repo Etiketi</th><th>Durum</th><th class="num">Gönderilen Hediye</th><th class="num">Sonradan Aldı (+)</th><th class="num">Sattı / Çıkardı (-)</th><th class="num">Güncel Bakiye</th><th class="num">Arz Payı</th></tr>`;
         let list = app.wallets.filter((w) => {
           if (app.filter === "accumulated" && w.status !== "accumulated" && w.status !== "external") return false;
           if (app.filter === "holding" && w.status !== "holding") return false;
           if (app.filter === "sold" && w.status !== "sold") return false;
           if (app.filter === "external" && w.status !== "external") return false;
-          if (q) {
-            const lbl = (app.labels[w.address] || "").toLowerCase();
-            if (!w.address.includes(q) && !lbl.includes(q)) return false;
-          }
+          if (q && !w.address.includes(q) && !(app.labels[w.address] || "").toLowerCase().includes(q)) return false;
           return true;
         });
-
-        list.sort((a, b) => {
-          if (app.sort === "bought") return b.boughtAfter - a.boughtAfter;
-          if (app.sort === "sold") return b.soldOrOut - a.soldOrOut;
-          if (app.sort === "gifted") return b.gifted - a.gifted;
-          return b.balance - a.balance;
-        });
-
+        list.sort((a, b) => app.sort === "bought" ? b.boughtAfter - a.boughtAfter : app.sort === "sold" ? b.soldOrOut - a.soldOrOut : app.sort === "gifted" ? b.gifted - a.gifted : b.balance - a.balance);
         const maxNonSys = Math.max(...list.filter((x) => !x.isSystem).map((x) => x.balance), 1);
-
         $("tableBody").innerHTML = list.map((w) => {
           const lbl = app.labels[w.address] || "";
           const tagClass = w.isSystem ? "tag-me" : (w.status === "accumulated" || w.status === "external") ? "tag-buy" : w.status === "sold" ? "tag-sell" : "tag-hold";
-          const pct = ((w.balance / TOTAL_SUPPLY) * 100).toFixed(w.balance > 10000 ? 2 : 4);
+          const pct = ((w.balance / liveSupply) * 100).toFixed(w.balance > 10000 ? 2 : 4);
           const barW = w.isSystem ? 100 : Math.min(100, Math.round((w.balance / maxNonSys) * 100));
           const fillCls = w.status === "sold" ? "sell" : (w.status === "accumulated" || w.status === "external") ? "buy" : "";
-          return `
-            <tr>
-              <td>
-                <div class="addr-main">
-                  ${lbl ? lbl : shortAddr(w.address)}
-                  <button class="edit-btn" onclick="promptLabel('${w.address}')">Etiket</button>
-                </div>
-                <div class="addr-sub">
-                  <a class="addr-link" href="https://basescan.org/address/${w.address}" target="_blank" rel="noreferrer">${w.address}</a>
-                </div>
-              </td>
-              <td><span class="tag ${tagClass}">${w.statusLabel}</span></td>
-              <td class="num">${w.gifted > 0 ? fmt(w.gifted) + " NTCH" : "<span class='zero'>-</span>"}</td>
-              <td class="num">${w.boughtAfter > 0 ? `<span class="pos">+${fmt(w.boughtAfter)}</span>` : "<span class='zero'>0</span>"}</td>
-              <td class="num">${w.soldOrOut > 0 ? `<span class="neg">-${fmt(w.soldOrOut)}</span>` : "<span class='zero'>0</span>"}</td>
-              <td class="num">
-                <b>${fmt(w.balance)} NTCH</b>
-                <span class="mini-bar"><span class="mini-fill ${fillCls}" style="width:${barW}%"></span></span>
-              </td>
-              <td class="num">%${pct}</td>
-            </tr>`;
-        }).join("") || `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--ink-soft);">Bu filtreye uyan cüzdan bulunamadı.</td></tr>`;
+          return `<tr><td><div class="addr-main">${lbl || shortAddr(w.address)}<button class="edit-btn" onclick="promptLabel('${w.address}')">Etiket</button></div><div class="addr-sub"><a class="addr-link" href="https://basescan.org/address/${w.address}" target="_blank" rel="noreferrer">${w.address}</a></div></td><td><span class="tag ${tagClass}">${w.statusLabel}</span></td><td class="num">${w.gifted > 0 ? fmt(w.gifted) + " NTCH" : "<span class='zero'>-</span>"}</td><td class="num">${w.boughtAfter > 0 ? `<span class="pos">+${fmt(w.boughtAfter)}</span>` : "<span class='zero'>0</span>"}</td><td class="num">${w.soldOrOut > 0 ? `<span class="neg">-${fmt(w.soldOrOut)}</span>` : "<span class='zero'>0</span>"}</td><td class="num"><b>${fmt(w.balance)} NTCH</b><span class="mini-bar"><span class="mini-fill ${fillCls}" style="width:${barW}%"></span></span></td><td class="num">%${pct}</td></tr>`;
+        }).join("") || `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink-soft)">Kayıt bulunamadı.</td></tr>`;
       } else if (app.tab === "gifts") {
-        $("tableHead").innerHTML = `
-          <tr>
-            <th>Tarih</th>
-            <th>Gönderilen Geliştirici / Adres</th>
-            <th>Kaynak</th>
-            <th class="num">Gönderilen Hediye</th>
-            <th class="num">Şu An Elindeki</th>
-            <th>Sonraki Davranış</th>
-          </tr>`;
-
-        const rows = app.gifts.filter((g) => {
-          if (!q) return true;
-          const lbl = (app.labels[g.to] || "").toLowerCase();
-          return g.to.includes(q) || lbl.includes(q) || (g.note || "").toLowerCase().includes(q);
-        });
-
+        $("tableHead").innerHTML = `<tr><th>Tarih</th><th>Gönderilen Geliştirici / Adres</th><th>Kaynak</th><th class="num">Gönderilen Hediye</th><th class="num">Şu An Elindeki</th><th>Sonraki Davranış</th></tr>`;
+        const rows = app.gifts.filter((g) => !q || g.to.includes(q) || (app.labels[g.to] || "").toLowerCase().includes(q));
         $("tableBody").innerHTML = rows.map((g) => {
           const w = app.wallets.find((x) => x.address === g.to);
-          const lbl = app.labels[g.to] || shortAddr(g.to);
           const tagClass = !w ? "tag-hold" : (w.status === "accumulated" || w.status === "external") ? "tag-buy" : w.status === "sold" ? "tag-sell" : "tag-hold";
-          const srcName = g.from === app.myWallet.toLowerCase() ? "Benim Cüzdanım" : "StarClaim Kasası";
-          return `
-            <tr>
-              <td>${g.ts}</td>
-              <td>
-                <div class="addr-main">${lbl}</div>
-                <div class="addr-sub">${shortAddr(g.to)} · ${g.note || ""}</div>
-              </td>
-              <td>${srcName}</td>
-              <td class="num"><b>${fmt(g.amount)} NTCH</b></td>
-              <td class="num"><b>${w ? fmt(w.balance) : 0} NTCH</b></td>
-              <td><span class="tag ${tagClass}">${w ? w.statusLabel : "-"}</span></td>
-            </tr>`;
-        }).join("") || `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--ink-soft);">Henüz gönderilmiş hediye kaydı yok.</td></tr>`;
+          return `<tr><td>${g.ts}</td><td><div class="addr-main">${app.labels[g.to] || shortAddr(g.to)}</div><div class="addr-sub">${shortAddr(g.to)} · ${g.note || ""}</div></td><td>${g.from === app.myWallet.toLowerCase() ? "Benim Cüzdanım" : "BuilderGiftVault"}</td><td class="num"><b>${fmt(g.amount)} NTCH</b></td><td class="num"><b>${w ? fmt(w.balance) : 0} NTCH</b></td><td><span class="tag ${tagClass}">${w ? w.statusLabel : "-"}</span></td></tr>`;
+        }).join("");
       } else {
-        $("tableHead").innerHTML = `
-          <tr>
-            <th>Tarih</th>
-            <th>Hareket Türü</th>
-            <th>Gönderen</th>
-            <th>Alan</th>
-            <th class="num">Miktar</th>
-            <th>Not / İşlem</th>
-          </tr>`;
-
-        const rows = (app.feed || []).filter((f) => {
-          if (!q) return true;
-          return f.from.includes(q) || f.to.includes(q) || (app.labels[f.from] || "").toLowerCase().includes(q) || (app.labels[f.to] || "").toLowerCase().includes(q);
-        });
-
+        $("tableHead").innerHTML = `<tr><th>Tarih</th><th>Hareket Türü</th><th>Gönderen</th><th>Alan</th><th class="num">Miktar</th><th>Not / İşlem</th></tr>`;
+        const rows = app.feed.filter((f) => !q || f.from.includes(q) || f.to.includes(q) || (app.labels[f.from] || "").toLowerCase().includes(q) || (app.labels[f.to] || "").toLowerCase().includes(q));
         $("tableBody").innerHTML = rows.map((f) => {
-          const badge = f.type === "buy" ? `<span class="tag tag-buy">ALIM / EKLEME</span>`
-            : f.type === "sell" ? `<span class="tag tag-sell">SATIŞ / ÇIKIŞ</span>`
-            : `<span class="tag tag-hold">HEDİYE GÖNDERİMİ</span>`;
-          const amtCls = f.type === "buy" ? "pos" : f.type === "sell" ? "neg" : "";
-          const sign = f.type === "buy" ? "+" : f.type === "sell" ? "-" : "";
-          return `
-            <tr>
-              <td>${f.ts}</td>
-              <td>${badge}</td>
-              <td>${app.labels[f.from] || shortAddr(f.from)}</td>
-              <td>${app.labels[f.to] || shortAddr(f.to)}</td>
-              <td class="num"><span class="${amtCls}">${sign}${fmt(f.amount)} NTCH</span></td>
-              <td>${f.note} · <a class="addr-link" href="https://basescan.org/tx/${f.tx}" target="_blank" rel="noreferrer">${f.tx.slice(0, 10)}</a></td>
-            </tr>`;
-        }).join("") || `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--ink-soft);">Hareket bulunamadı.</td></tr>`;
+          const badge = f.type === "burn" ? `<span class="tag tag-sell">🔥 %15 YAKIM</span>` : f.type === "buy" ? `<span class="tag tag-buy">ALIM / GELİR</span>` : f.type === "sell" ? `<span class="tag tag-sell">SATIŞ / ÇIKIŞ</span>` : `<span class="tag tag-hold">HEDİYE GÖNDERİMİ</span>`;
+          const cls = f.type === "buy" ? "pos" : (f.type === "sell" || f.type === "burn") ? "neg" : "";
+          const sign = f.type === "buy" ? "+" : (f.type === "sell" || f.type === "burn") ? "-" : "";
+          return `<tr><td>${f.ts}</td><td>${badge}</td><td>${app.labels[f.from] || shortAddr(f.from)}</td><td>${f.to === ZERO_ADDR ? "0x000...burn" : (app.labels[f.to] || shortAddr(f.to))}</td><td class="num"><span class="${cls}">${sign}${fmt(f.amount)} NTCH</span></td><td>${f.note}</td></tr>`;
+        }).join("");
       }
     }
 
-    window.promptLabel = function (addr) {
-      const current = app.labels[addr] || "";
-      const next = prompt(`Bu cüzdan için etiket/repo adı yaz (${shortAddr(addr)}):`, current);
-      if (next !== null) saveLabel(addr, next.trim());
-    };
-
-    function renderAll() {
-      renderKPIs();
-      renderTable();
-    }
-
+    window.promptLabel = function (addr) { const next = prompt(`Bu cüzdan için etiket/repo adı yaz (${shortAddr(addr)}):`, app.labels[addr] || ""); if (next !== null) saveLabel(addr, next.trim()); };
+    function renderAll() { renderKPIs(); renderTable(); }
     function loadDemo() {
-      app.isDemo = true;
-      app.myWallet = DEMO_CONFIG.myWallet;
-      app.claimVault = DEMO_CONFIG.claimVault;
-      app.vestingVault = DEMO_CONFIG.vestingVault;
-      $("modeBadge").textContent = "ÖRNEK VERİ MODU";
-      $("modeBadge").className = "mode-badge demo";
-      $("rpcMsg").className = "rpc-msg";
-      $("rpcMsg").innerHTML = `Örnek veri gösteriliyor. Kontratı Base Mainnet'e deploy edince <b>NotchToken</b> ve <b>Benim Cüzdanım</b> adreslerini yazıp <b>Base'den Canlı Çek</b>'e tıkla (0 TL).`;
-      analyzeTransfers(DEMO_TRANSFERS, app.myWallet, app.claimVault, app.vestingVault);
-      renderAll();
+      app.isDemo = true; app.myWallet = DEMO_CONFIG.myWallet; app.giftVault = DEMO_CONFIG.giftVault; app.lpVault = DEMO_CONFIG.lpVault; app.vestingVault = DEMO_CONFIG.vestingVault;
+      $("modeBadge").textContent = "ÖRNEK VERİ MODU"; $("modeBadge").className = "mode-badge demo";
+      analyzeTransfers(DEMO_TRANSFERS, app.myWallet, app.giftVault, app.lpVault, app.vestingVault); renderAll();
     }
-
     async function rpcCall(method, params) {
-      const res = await fetch(BASE_RPC, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
-      });
-      const data = await res.json();
-      if (data.error) throw new Error(data.error.message || "RPC hatası");
-      return data.result;
+      const res = await fetch(BASE_RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const data = await res.json(); if (data.error) throw new Error(data.error.message || "RPC hatası"); return data.result;
     }
-
     async function syncFromBase() {
-      const tokenAddr = $("tokenAddrInput").value.trim();
-      const myWallet = $("myWalletInput").value.trim();
-      const claimVault = $("claimVaultInput").value.trim();
-      const fromBlockNum = Number($("fromBlockInput").value);
-
-      if (!/^0x[a-fA-F0-9]{40}$/.test(tokenAddr)) {
-        $("rpcMsg").className = "rpc-msg err";
-        $("rpcMsg").textContent = "Geçerli bir NotchToken kontrat adresi (0x...) gir.";
-        return;
-      }
-      if (!/^0x[a-fA-F0-9]{40}$/.test(myWallet)) {
-        $("rpcMsg").className = "rpc-msg err";
-        $("rpcMsg").textContent = "Geçerli bir kendi cüzdan adresini (0x...) gir.";
-        return;
-      }
-
-      $("rpcMsg").className = "rpc-msg";
-      $("rpcMsg").textContent = "Base Mainnet RPC'den Transfer olayları okunuyor...";
-
+      const tokenAddr = $("tokenAddrInput").value.trim(), myWallet = $("myWalletInput").value.trim(), giftVault = $("giftVaultInput").value.trim(), fromBlockNum = Number($("fromBlockInput").value);
+      if (!/^0x[a-fA-F0-9]{40}$/.test(tokenAddr) || !/^0x[a-fA-F0-9]{40}$/.test(myWallet)) { $("rpcMsg").className = "rpc-msg err"; $("rpcMsg").textContent = "Geçerli NotchToken kontratı ve kendi cüzdan adresini (0x...) gir."; return; }
+      $("rpcMsg").className = "rpc-msg"; $("rpcMsg").textContent = "Base Mainnet RPC'den Transfer ve Burn olayları okunuyor...";
       try {
-        const latestHex = await rpcCall("eth_blockNumber", []);
-        const latest = parseInt(latestHex, 16);
+        const latest = parseInt(await rpcCall("eth_blockNumber", []), 16);
         const startBlock = fromBlockNum > 0 ? fromBlockNum : Math.max(0, latest - 50_000);
-        const step = 9_500;
         const allLogs = [];
-
-        for (let b = startBlock; b <= latest; b += step) {
-          const toB = Math.min(b + step - 1, latest);
-          const logs = await rpcCall("eth_getLogs", [{
-            address: tokenAddr,
-            topics: [TRANSFER_TOPIC],
-            fromBlock: "0x" + b.toString(16),
-            toBlock: "0x" + toB.toString(16)
-          }]);
-          allLogs.push(...logs);
+        for (let b = startBlock; b <= latest; b += 9_500) {
+          allLogs.push(...await rpcCall("eth_getLogs", [{ address: tokenAddr, topics: [TRANSFER_TOPIC], fromBlock: "0x" + b.toString(16), toBlock: "0x" + Math.min(b + 9_499, latest).toString(16) }]));
         }
-
-        const parsed = allLogs.map((log) => {
-          const from = "0x" + log.topics[1].slice(26).toLowerCase();
-          const to = "0x" + log.topics[2].slice(26).toLowerCase();
-          const raw = BigInt(log.data);
-          const amount = Number(raw / 10n ** 14n) / 10_000; // 4 decimals precision
-          return {
-            from,
-            to,
-            amount,
-            ts: `Blok #${parseInt(log.blockNumber, 16)}`,
-            tx: log.transactionHash,
-            note: "Base Mainnet Transfer"
-          };
-        });
-
-        app.isDemo = false;
-        app.myWallet = myWallet;
-        app.claimVault = claimVault;
-        app.vestingVault = "";
+        const parsed = allLogs.map((l) => ({ from: "0x" + l.topics[1].slice(26).toLowerCase(), to: "0x" + l.topics[2].slice(26).toLowerCase(), amount: Number(BigInt(l.data) / 10n ** 14n) / 10_000, ts: `Blok #${parseInt(l.blockNumber, 16)}`, tx: l.transactionHash, note: "Base Mainnet Transfer" }));
+        app.isDemo = false; app.myWallet = myWallet; app.giftVault = giftVault; app.lpVault = ""; app.vestingVault = "";
         app.labels[myWallet.toLowerCase()] = app.labels[myWallet.toLowerCase()] || "Benim Cüzdanım";
-        if (claimVault) app.labels[claimVault.toLowerCase()] = "StarClaim Kasası";
-
-        $("modeBadge").textContent = `CANLI BASE · ${parsed.length} TRANSFER`;
-        $("modeBadge").className = "mode-badge";
-        $("rpcMsg").className = "rpc-msg ok";
-        $("rpcMsg").textContent = `Başarılı: Base blok ${startBlock}–${latest} arasında ${parsed.length} adet $NTCH transferi analiz edildi.`;
-
-        analyzeTransfers(parsed, myWallet, claimVault, "");
-        renderAll();
-      } catch (err) {
-        $("rpcMsg").className = "rpc-msg err";
-        $("rpcMsg").textContent = `Base RPC hatası: ${err.message} (Başlangıç bloğunu deploy bloğuna yakın gir).`;
-      }
+        if (giftVault) app.labels[giftVault.toLowerCase()] = "BuilderGiftVault (3M)";
+        $("modeBadge").textContent = `CANLI BASE · ${parsed.length} TRANSFER`; $("modeBadge").className = "mode-badge";
+        $("rpcMsg").className = "rpc-msg ok"; $("rpcMsg").textContent = `Başarılı: ${parsed.length} adet $NTCH transferi ve yakımı Base Mainnet'ten analiz edildi.`;
+        analyzeTransfers(parsed, myWallet, giftVault, "", ""); renderAll();
+      } catch (e) { $("rpcMsg").className = "rpc-msg err"; $("rpcMsg").textContent = `Base RPC hatası: ${e.message}`; }
     }
-
     function exportCsv() {
-      const headers = ["Adres", "Etiket", "Durum", "Gonderilen_Hediye", "Sonradan_Aldi", "Satti_Cikardi", "Guncel_Bakiye"];
-      const lines = [headers.join(",")];
-      for (const w of app.wallets) {
-        const lbl = (app.labels[w.address] || "").replace(/,/g, " ");
-        lines.push([w.address, `"${lbl}"`, `"${w.statusLabel}"`, w.gifted, w.boughtAfter, w.soldOrOut, w.balance].join(","));
-      }
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `notch-holders-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const lines = ["Adres,Etiket,Durum,Gonderilen_Hediye,Sonradan_Aldi,Satti_Cikardi,Guncel_Bakiye"];
+      for (const w of app.wallets) lines.push([w.address, `"${(app.labels[w.address] || "").replace(/,/g, " ")}"`, `"${w.statusLabel}"`, w.gifted, w.boughtAfter, w.soldOrOut, w.balance].join(","));
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" })); a.download = `notch-holders-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
     }
-
-    document.querySelectorAll(".tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
-        btn.classList.add("active");
-        app.tab = btn.dataset.tab;
-        renderTable();
-      });
-    });
-
-    document.querySelectorAll(".chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
-        btn.classList.add("active");
-        app.filter = btn.dataset.filter;
-        renderTable();
-      });
-    });
-
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active")); b.classList.add("active"); app.tab = b.dataset.tab; renderTable(); }));
+    document.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".chip").forEach((x) => x.classList.remove("active")); b.classList.add("active"); app.filter = b.dataset.filter; renderTable(); }));
     $("searchInput").addEventListener("input", (e) => { app.search = e.target.value; renderTable(); });
     $("sortSelect").addEventListener("change", (e) => { app.sort = e.target.value; renderTable(); });
+    $("badgeRepoIn").addEventListener("input", renderBadgeTool);
+    $("badgeStarsIn").addEventListener("input", renderBadgeTool);
+    $("copyBadgePanelBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("panelBadgeMd").textContent); $("copyBadgePanelBtn").textContent = "Kopyalandı!"; setTimeout(() => { $("copyBadgePanelBtn").textContent = "Markdown Kopyala"; }, 1400); } catch (_) {} });
     $("syncBaseBtn").addEventListener("click", syncFromBase);
     $("loadDemoBtn").addEventListener("click", loadDemo);
     $("exportCsvBtn").addEventListener("click", exportCsv);
-
     loadDemo();
   </script>
 </body>

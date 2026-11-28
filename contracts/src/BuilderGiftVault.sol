@@ -9,16 +9,19 @@ import {Ownable2Step, Ownable} from "@openzeppelin/contracts/access/Ownable2Step
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-/// @title StarClaim — 1 Star = 1 NTCH genesis claim contract for indie GitHub repos (5–100 stars).
-/// @notice Verifies EIP-712 vouchers signed by the GitHub OAuth verifier backend and enforces
-///         star bounds, one-claim-per-repo, and per-user anti-sybil caps directly on-chain.
-contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
+/// @title BuilderGiftVault — Locked 3,000,000 NTCH vault exclusively for 5–100 star indie GitHub repos.
+/// @notice Supports two clean flows:
+///         1) Developer self-claim via EIP-712 GitHub OAuth voucher (`claim`).
+///         2) Direct founder gift from the tracking panel (`giftToBuilder`), strictly bounded by
+///            5–100 NTCH per repo, one gift per immutable repoId, daily global cap, and no self-withdrawals.
+contract BuilderGiftVault is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
     uint256 public constant MIN_STARS = 5;
     uint256 public constant MAX_STARS = 100;
     uint256 public constant TOKENS_PER_STAR = 1 ether;
     uint256 public constant MAX_REPOS_PER_USER = 3;
+    uint256 public constant DAILY_DISTRIBUTION_CAP = 5_000 ether;
 
     bytes32 public constant CLAIM_TYPEHASH = keccak256(
         "ClaimVoucher(address recipient,uint256 githubUserId,uint256 repoId,uint256 stars,uint256 deadline)"
@@ -28,10 +31,12 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
     address public verifier;
 
     uint256 public totalReposNotched;
-    uint256 public totalTokensClaimed;
+    uint256 public totalTokensGifted;
 
-    mapping(uint256 repoId => bool claimed) public repoClaimed;
+    mapping(uint256 repoId => bool claimed) public repoNotched;
+    mapping(uint256 repoId => uint256 stars) public repoNotchedStars;
     mapping(uint256 githubUserId => uint256 count) public userClaimCount;
+    mapping(uint256 dayIndex => uint256 amount) public dailyDistributed;
 
     event TokenSet(address indexed token);
     event VerifierUpdated(address indexed oldVerifier, address indexed newVerifier);
@@ -40,28 +45,30 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
         uint256 indexed githubUserId,
         uint256 indexed repoId,
         uint256 stars,
-        uint256 amount
+        uint256 amount,
+        bool directGift
     );
 
     error ZeroAddress();
     error TokenAlreadySet();
     error TokenNotSet();
+    error SelfTransferForbidden();
     error StarsOutOfRange(uint256 stars);
-    error RepoAlreadyClaimed(uint256 repoId);
+    error RepoAlreadyNotched(uint256 repoId);
     error UserClaimLimitReached(uint256 githubUserId);
+    error DailyCapExceeded(uint256 requested, uint256 remainingToday);
     error VoucherExpired(uint256 deadline);
     error InvalidSignature();
     error InsufficientVaultBalance();
 
     constructor(address initialOwner, address initialVerifier)
-        EIP712("NOTCH StarClaim", "1")
+        EIP712("NOTCH BuilderGiftVault", "1")
         Ownable(initialOwner)
     {
         if (initialVerifier == address(0)) revert ZeroAddress();
         verifier = initialVerifier;
     }
 
-    /// @notice One-time binding to the deployed NotchToken contract.
     function setToken(address tokenAddress) external onlyOwner {
         if (address(token) != address(0)) revert TokenAlreadySet();
         if (tokenAddress == address(0)) revert ZeroAddress();
@@ -69,7 +76,6 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
         emit TokenSet(tokenAddress);
     }
 
-    /// @notice Rotate the backend EIP-712 verifier key if needed.
     function setVerifier(address newVerifier) external onlyOwner {
         if (newVerifier == address(0)) revert ZeroAddress();
         emit VerifierUpdated(verifier, newVerifier);
@@ -84,7 +90,7 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
         _unpause();
     }
 
-    /// @notice Claim 1 NTCH per star for an eligible 5–100 star GitHub repository.
+    /// @notice Developer self-claim using an EIP-712 signed GitHub OAuth voucher.
     function claim(
         uint256 githubUserId,
         uint256 repoId,
@@ -92,13 +98,7 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
         uint256 deadline,
         bytes calldata signature
     ) external nonReentrant whenNotPaused {
-        if (address(token) == address(0)) revert TokenNotSet();
         if (block.timestamp > deadline) revert VoucherExpired(deadline);
-        if (stars < MIN_STARS || stars > MAX_STARS) revert StarsOutOfRange(stars);
-        if (repoClaimed[repoId]) revert RepoAlreadyClaimed(repoId);
-        if (userClaimCount[githubUserId] >= MAX_REPOS_PER_USER) {
-            revert UserClaimLimitReached(githubUserId);
-        }
 
         bytes32 structHash = keccak256(
             abi.encode(CLAIM_TYPEHASH, msg.sender, githubUserId, repoId, stars, deadline)
@@ -106,16 +106,57 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
         address recovered = ECDSA.recover(_hashTypedDataV4(structHash), signature);
         if (recovered != verifier) revert InvalidSignature();
 
+        _distribute(msg.sender, githubUserId, repoId, stars, false);
+    }
+
+    /// @notice Founder direct gift from the panel (enforces exact same 5–100 star & daily cap rules).
+    function giftToBuilder(
+        address recipient,
+        uint256 githubUserId,
+        uint256 repoId,
+        uint256 stars
+    ) external onlyOwner nonReentrant whenNotPaused {
+        _distribute(recipient, githubUserId, repoId, stars, true);
+    }
+
+    function _distribute(
+        address recipient,
+        uint256 githubUserId,
+        uint256 repoId,
+        uint256 stars,
+        bool directGift
+    ) internal {
+        if (address(token) == address(0)) revert TokenNotSet();
+        if (recipient == address(0)) revert ZeroAddress();
+        if (recipient == owner() || recipient == verifier) revert SelfTransferForbidden();
+        if (stars < MIN_STARS || stars > MAX_STARS) revert StarsOutOfRange(stars);
+        if (repoNotched[repoId]) revert RepoAlreadyNotched(repoId);
+        if (userClaimCount[githubUserId] >= MAX_REPOS_PER_USER) {
+            revert UserClaimLimitReached(githubUserId);
+        }
+
         uint256 amount = stars * TOKENS_PER_STAR;
+        uint256 today = block.timestamp / 1 days;
+        uint256 usedToday = dailyDistributed[today];
+        if (usedToday + amount > DAILY_DISTRIBUTION_CAP) {
+            revert DailyCapExceeded(amount, DAILY_DISTRIBUTION_CAP - usedToday);
+        }
         if (token.balanceOf(address(this)) < amount) revert InsufficientVaultBalance();
 
-        repoClaimed[repoId] = true;
+        repoNotched[repoId] = true;
+        repoNotchedStars[repoId] = stars;
         userClaimCount[githubUserId] += 1;
+        dailyDistributed[today] = usedToday + amount;
         totalReposNotched += 1;
-        totalTokensClaimed += amount;
+        totalTokensGifted += amount;
 
-        token.safeTransfer(msg.sender, amount);
-        emit RepoNotched(msg.sender, githubUserId, repoId, stars, amount);
+        token.safeTransfer(recipient, amount);
+        emit RepoNotched(recipient, githubUserId, repoId, stars, amount, directGift);
+    }
+
+    function remainingDailyAllowance() external view returns (uint256) {
+        uint256 used = dailyDistributed[block.timestamp / 1 days];
+        return used >= DAILY_DISTRIBUTION_CAP ? 0 : DAILY_DISTRIBUTION_CAP - used;
     }
 
     function domainSeparator() external view returns (bytes32) {
