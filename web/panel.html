@@ -701,7 +701,20 @@
         if (giftVault) app.labels[giftVault.toLowerCase()] = "BuilderGiftVault (3M · 5–100★)";
         if (lpVault) app.labels[lpVault.toLowerCase()] = "LiquidityTrancheVault (5M · 48s Kilit)";
         if (vestingVault) app.labels[vestingVault.toLowerCase()] = "FounderVesting (1M · 12 Ay)";
-        if (isOfficial) app.labels[LIVE_BASE.feeSplitter.toLowerCase()] = "NotchFeeSplitter (%15 Yakım / %85 Sen)";
+        if (isOfficial) {
+          app.labels[LIVE_BASE.feeSplitter.toLowerCase()] = "NotchFeeSplitter (%15 Yakım / %85 Sen)";
+          try {
+            // Base UniswapV3Factory.getPool(WETH, NTCH, 10000) selector = 0x1698ee82
+            const wethPad = "0000000000000000000000004200000000000000000000000000000000000006";
+            const ntchPad = "000000000000000000000000" + LIVE_BASE.token.slice(2).toLowerCase();
+            const feePad = (10000).toString(16).padStart(64, "0");
+            const poolHex = await rpcCall("eth_call", [{ to: "0x33128a8fC17869897dcE68Ed026d694621f6FDfD", data: "0x1698ee82" + wethPad + ntchPad + feePad }, "latest"]);
+            const poolAddr = poolHex && poolHex.length >= 42 ? ("0x" + poolHex.slice(-40)).toLowerCase() : "";
+            if (poolAddr && poolAddr !== ZERO_ADDR) {
+              app.labels[poolAddr] = "Uniswap v3 Pool (ETH/NTCH · 1% · LP #6699964)";
+            }
+          } catch (_) {}
+        }
 
         $("modeBadge").textContent = `CANLI BASE · ${parsed.length} TRANSFER`;
         $("modeBadge").className = "mode-badge";
