@@ -351,7 +351,7 @@
       const gift = (giftVault || "").toLowerCase();
       const lp = (lpVault || "").toLowerCase();
       const vest = (vestingVault || "").toLowerCase();
-      const splitter = DEMO_CONFIG.feeSplitter.toLowerCase();
+      const splitter = (app.isDemo ? DEMO_CONFIG.feeSplitter : LIVE_BASE.feeSplitter).toLowerCase();
       const dex = DEMO_CONFIG.dexPool.toLowerCase();
       const systemSet = new Set([my, gift, lp, vest, splitter].filter(Boolean));
       const giftSenders = new Set([gift, my].filter(Boolean));
@@ -522,25 +522,83 @@
       const res = await fetch(BASE_RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
       const data = await res.json(); if (data.error) throw new Error(data.error.message || "RPC hatası"); return data.result;
     }
+    const LIVE_BASE = {
+      token: "0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b",
+      giftVault: "0xa9af4c22e4ecdf6caee7be61aabd250c9d956314",
+      lpVault: "0x174499bc48828c84e22d4f04d58f592d5f09c772",
+      vestingVault: "0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb",
+      feeSplitter: "0xb3a193f72a7676224871627db081e569b8cd1534",
+      fromBlock: 63502522
+    };
+
     async function syncFromBase() {
-      const tokenAddr = $("tokenAddrInput").value.trim(), myWallet = $("myWalletInput").value.trim(), giftVault = $("giftVaultInput").value.trim(), fromBlockNum = Number($("fromBlockInput").value);
-      if (!/^0x[a-fA-F0-9]{40}$/.test(tokenAddr) || !/^0x[a-fA-F0-9]{40}$/.test(myWallet)) { $("rpcMsg").className = "rpc-msg err"; $("rpcMsg").textContent = "Geçerli NotchToken kontratı ve kendi cüzdan adresini (0x...) gir."; return; }
-      $("rpcMsg").className = "rpc-msg"; $("rpcMsg").textContent = "Base Mainnet RPC'den Transfer ve Burn olayları okunuyor...";
+      const tokenAddr = ($("tokenAddrInput").value.trim() || LIVE_BASE.token);
+      let myWallet = $("myWalletInput").value.trim();
+      const giftVault = ($("giftVaultInput").value.trim() || LIVE_BASE.giftVault);
+      const fromBlockNum = Number($("fromBlockInput").value) || LIVE_BASE.fromBlock;
+
+      if (!/^0x[a-fA-F0-9]{40}$/.test(tokenAddr)) {
+        $("rpcMsg").className = "rpc-msg err";
+        $("rpcMsg").textContent = "Geçerli bir NotchToken kontrat adresi (0x...) gir.";
+        return;
+      }
+      $("rpcMsg").className = "rpc-msg";
+      $("rpcMsg").textContent = "Base Mainnet RPC'den canlı Transfer ve Burn olayları okunuyor...";
       try {
         const latest = parseInt(await rpcCall("eth_blockNumber", []), 16);
         const startBlock = fromBlockNum > 0 ? fromBlockNum : Math.max(0, latest - 50_000);
         const allLogs = [];
         for (let b = startBlock; b <= latest; b += 9_500) {
-          allLogs.push(...await rpcCall("eth_getLogs", [{ address: tokenAddr, topics: [TRANSFER_TOPIC], fromBlock: "0x" + b.toString(16), toBlock: "0x" + Math.min(b + 9_499, latest).toString(16) }]));
+          allLogs.push(...await rpcCall("eth_getLogs", [{
+            address: tokenAddr,
+            topics: [TRANSFER_TOPIC],
+            fromBlock: "0x" + b.toString(16),
+            toBlock: "0x" + Math.min(b + 9_499, latest).toString(16)
+          }]));
         }
-        const parsed = allLogs.map((l) => ({ from: "0x" + l.topics[1].slice(26).toLowerCase(), to: "0x" + l.topics[2].slice(26).toLowerCase(), amount: Number(BigInt(l.data) / 10n ** 14n) / 10_000, ts: `Blok #${parseInt(l.blockNumber, 16)}`, tx: l.transactionHash, note: "Base Mainnet Transfer" }));
-        app.isDemo = false; app.myWallet = myWallet; app.giftVault = giftVault; app.lpVault = ""; app.vestingVault = "";
-        app.labels[myWallet.toLowerCase()] = app.labels[myWallet.toLowerCase()] || "Benim Cüzdanım";
-        if (giftVault) app.labels[giftVault.toLowerCase()] = "BuilderGiftVault (3M)";
-        $("modeBadge").textContent = `CANLI BASE · ${parsed.length} TRANSFER`; $("modeBadge").className = "mode-badge";
-        $("rpcMsg").className = "rpc-msg ok"; $("rpcMsg").textContent = `Başarılı: ${parsed.length} adet $NTCH transferi ve yakımı Base Mainnet'ten analiz edildi.`;
-        analyzeTransfers(parsed, myWallet, giftVault, "", ""); renderAll();
-      } catch (e) { $("rpcMsg").className = "rpc-msg err"; $("rpcMsg").textContent = `Base RPC hatası: ${e.message}`; }
+        const parsed = allLogs.map((l) => ({
+          from: "0x" + l.topics[1].slice(26).toLowerCase(),
+          to: "0x" + l.topics[2].slice(26).toLowerCase(),
+          amount: Number(BigInt(l.data) / 10n ** 14n) / 10_000,
+          ts: `Blok #${parseInt(l.blockNumber, 16)}`,
+          tx: l.transactionHash,
+          note: "Base Mainnet Transfer"
+        }));
+
+        // Auto-detect founder/dev wallet from the 500k genesis mint if input was left blank
+        if (!/^0x[a-fA-F0-9]{40}$/.test(myWallet)) {
+          const genesis500k = parsed.find((t) => t.from === ZERO_ADDR && Math.abs(t.amount - 500_000) < 1);
+          if (genesis500k) {
+            myWallet = genesis500k.to;
+            $("myWalletInput").value = myWallet;
+          }
+        }
+
+        const isOfficial = tokenAddr.toLowerCase() === LIVE_BASE.token.toLowerCase();
+        const lpVault = isOfficial ? LIVE_BASE.lpVault : "";
+        const vestingVault = isOfficial ? LIVE_BASE.vestingVault : "";
+
+        app.isDemo = false;
+        app.myWallet = myWallet || "";
+        app.giftVault = giftVault;
+        app.lpVault = lpVault;
+        app.vestingVault = vestingVault;
+        if (myWallet) app.labels[myWallet.toLowerCase()] = app.labels[myWallet.toLowerCase()] || "Benim Cüzdanım (%5 Dev + %5 LP)";
+        if (giftVault) app.labels[giftVault.toLowerCase()] = "BuilderGiftVault (3M · 5–100★)";
+        if (lpVault) app.labels[lpVault.toLowerCase()] = "LiquidityTrancheVault (5M · 48s Kilit)";
+        if (vestingVault) app.labels[vestingVault.toLowerCase()] = "FounderVesting (1M · 12 Ay)";
+        if (isOfficial) app.labels[LIVE_BASE.feeSplitter.toLowerCase()] = "NotchFeeSplitter (%15 Yakım / %85 Sen)";
+
+        $("modeBadge").textContent = `CANLI BASE · ${parsed.length} TRANSFER`;
+        $("modeBadge").className = "mode-badge";
+        $("rpcMsg").className = "rpc-msg ok";
+        $("rpcMsg").textContent = `Canlı Base Mainnet: Blok #${startBlock}–#${latest} arası ${parsed.length} adet $NTCH transferi analiz edildi.`;
+        analyzeTransfers(parsed, app.myWallet, giftVault, lpVault, vestingVault);
+        renderAll();
+      } catch (e) {
+        $("rpcMsg").className = "rpc-msg err";
+        $("rpcMsg").textContent = `Base RPC hatası: ${e.message}`;
+      }
     }
     function exportCsv() {
       const lines = ["Adres,Etiket,Durum,Gonderilen_Hediye,Sonradan_Aldi,Satti_Cikardi,Guncel_Bakiye"];
@@ -559,15 +617,11 @@
     $("exportCsvBtn").addEventListener("click", exportCsv);
 
     const qs = new URLSearchParams(location.search);
-    if (qs.get("token") && qs.get("my")) {
-      $("tokenAddrInput").value = qs.get("token");
-      $("myWalletInput").value = qs.get("my");
-      if (qs.get("gift")) $("giftVaultInput").value = qs.get("gift");
-      if (qs.get("block")) $("fromBlockInput").value = qs.get("block");
-      syncFromBase();
-    } else {
-      loadDemo();
-    }
+    $("tokenAddrInput").value = qs.get("token") || LIVE_BASE.token;
+    $("giftVaultInput").value = qs.get("gift") || LIVE_BASE.giftVault;
+    $("fromBlockInput").value = qs.get("block") || String(LIVE_BASE.fromBlock);
+    if (qs.get("my")) $("myWalletInput").value = qs.get("my");
+    syncFromBase();
   </script>
 </body>
 </html>

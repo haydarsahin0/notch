@@ -80,15 +80,16 @@ Every anti-rug and fairness guarantee is enforced directly in Solidity rather th
 
 ## Base Mainnet Contract Registry
 
-> Addresses will be published here immediately after genesis deployment via [`NotchGenesisFactory.sol`](contracts/src/NotchGenesisFactory.sol) and verified on BaseScan.
+> Deployed live on **Base Mainnet (`Chain ID: 8453`)** at Block **`#63502522`**.
 
 | Contract | Base Mainnet Address (`Chain ID: 8453`) | BaseScan |
 |---|---|---|
-| **NotchToken (`$NTCH`)** | `Pending genesis deploy` | — |
-| **BuilderGiftVault (3M)** | `Pending genesis deploy` | — |
-| **LiquidityTrancheVault (5M)** | `Pending genesis deploy` | — |
-| **FounderVesting (1M)** | `Pending genesis deploy` | — |
-| **NotchFeeSplitter (15% Burn)** | `Pending genesis deploy` | — |
+| **NotchToken (`$NTCH`)** | `0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b` | [View on BaseScan](https://basescan.org/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) |
+| **BuilderGiftVault (`3,000,000 NTCH`)** | `0xa9af4c22e4ecdf6caee7be61aabd250c9d956314` | [View on BaseScan](https://basescan.org/address/0xa9af4c22e4ecdf6caee7be61aabd250c9d956314) |
+| **LiquidityTrancheVault (`5,000,000 NTCH`)** | `0x174499bc48828c84e22d4f04d58f592d5f09c772` | [View on BaseScan](https://basescan.org/address/0x174499bc48828c84e22d4f04d58f592d5f09c772) |
+| **FounderVesting (`1,000,000 NTCH`)** | `0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb` | [View on BaseScan](https://basescan.org/address/0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb) |
+| **NotchFeeSplitter (`15% Burn / 85% Fee`)** | `0xb3a193f72a7676224871627db081e569b8cd1534` | [View on BaseScan](https://basescan.org/address/0xb3a193f72a7676224871627db081e569b8cd1534) |
+| **NotchGenesisFactory** | `0x24f7ecb835b8ef053ae8875555f49dc5682c877a` | [View on BaseScan](https://basescan.org/address/0x24f7ecb835b8ef053ae8875555f49dc5682c877a) |
 
 ---
 
