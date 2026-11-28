@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STAMP ($STMP) — Cüzdan, Dağıtım &amp; Alım-Satım Takip Paneli</title>
+  <title>NOTCH ($NTCH) — Cüzdan, Dağıtım &amp; Alım-Satım Takip Paneli</title>
   <style>
     :root {
       --paper: #f3ede2;
@@ -449,12 +449,12 @@
   <div class="wrap">
     <header class="head">
       <div class="head-meta">
-        <span>STAMP ($STMP) · BASE MAINNET (8453) · SABİT 10.000.000 ARZ</span>
+        <span>NOTCH ($NTCH) · BASE MAINNET (8453) · SABİT 10.000.000 ARZ</span>
         <span>STAKE YOK · DOĞRUDAN ZİNCİR ÜSTÜ TRANSFER TAKİBİ</span>
       </div>
       <div class="head-row">
         <div class="title-block">
-          <h1>STAMP <span>TAKİP PANELİ</span></h1>
+          <h1>NOTCH <span>TAKİP PANELİ</span></h1>
           <div class="title-sub">Benim cüzdanım · Gönderdiğimiz hediyeler · Tüm cüzdan bakiyeleri · Kim sattı / Kim daha çok aldı</div>
         </div>
         <div class="head-actions">
@@ -469,7 +469,7 @@
     <section class="rpc-bar">
       <div class="rpc-grid">
         <div class="field">
-          <label>StampToken Kontrat Adresi (Base)</label>
+          <label>NotchToken Kontrat Adresi (Base)</label>
           <input type="text" id="tokenAddrInput" placeholder="0x... (deploy sonrası yapıştır)" />
         </div>
         <div class="field">
@@ -490,7 +490,7 @@
         </div>
       </div>
       <div class="rpc-msg" id="rpcMsg">
-        Deploy ettiğinde <b>StampToken</b> ve <b>kendi cüzdan adresini</b> girip "Base'den Canlı Çek" dediğinde tüm Transfer kayıtlarını ücretsiz Base RPC'den (0 TL) anında çeker.
+        Deploy ettiğinde <b>NotchToken</b> ve <b>kendi cüzdan adresini</b> girip "Base'den Canlı Çek" dediğinde tüm Transfer kayıtlarını ücretsiz Base RPC'den (0 TL) anında çeker.
       </div>
     </section>
 
@@ -498,27 +498,27 @@
     <section class="kpi-rail">
       <div class="kpi">
         <div class="kpi-label">Benim Cüzdanım</div>
-        <div class="kpi-val" id="kpiMyBal">0 STMP</div>
+        <div class="kpi-val" id="kpiMyBal">0 NTCH</div>
         <div class="kpi-sub" id="kpiMyPct">%0,00 toplam arz</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Kasa + Vesting Kalan</div>
-        <div class="kpi-val" id="kpiVaultBal">0 STMP</div>
+        <div class="kpi-val" id="kpiVaultBal">0 NTCH</div>
         <div class="kpi-sub" id="kpiVaultSub">StarClaim + 12ay Vesting</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Gönderilen Hediyeler</div>
-        <div class="kpi-val hold" id="kpiGifted">0 STMP</div>
+        <div class="kpi-val hold" id="kpiGifted">0 NTCH</div>
         <div class="kpi-sub" id="kpiGiftedSub">0 geliştirici cüzdanı</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Daha Çok Alanlar (+)</div>
-        <div class="kpi-val buy" id="kpiBought">+0 STMP</div>
+        <div class="kpi-val buy" id="kpiBought">+0 NTCH</div>
         <div class="kpi-sub" id="kpiBoughtSub">0 biriktiren cüzdan</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Satanlar / Çıkaranlar (-)</div>
-        <div class="kpi-val sell" id="kpiSold">-0 STMP</div>
+        <div class="kpi-val sell" id="kpiSold">-0 NTCH</div>
         <div class="kpi-sub" id="kpiSoldSub">0 satan cüzdan</div>
       </div>
     </section>
@@ -526,7 +526,7 @@
     <!-- Supply & Distribution Visual Bar -->
     <section class="dist-bar-wrap">
       <div class="dist-head">
-        <span>10.000.000 $STMP GÜNCEL DAĞILIM HARİTASI</span>
+        <span>10.000.000 $NTCH GÜNCEL DAĞILIM HARİTASI</span>
         <span id="holderCountLabel">0 aktif cüzdan</span>
       </div>
       <div class="dist-track" id="distTrack"></div>
@@ -597,7 +597,7 @@
     const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
     const ZERO_ADDR = "0x0000000000000000000000000000000000000000";
     const BASE_RPC = "https://mainnet.base.org";
-    const LABEL_STORAGE_KEY = "stamp_wallet_labels_v1";
+    const LABEL_STORAGE_KEY = "notch_wallet_labels_v1";
 
     // Realistic demo dataset built from real 5-100 star repos so user can inspect every panel feature immediately
     const DEMO_CONFIG = {
@@ -630,7 +630,7 @@
       { from: ZERO_ADDR, to: DEMO_CONFIG.myWallet, amount: 2_500_000, ts: "2026-11-20 10:00", tx: "0xgen02", note: "Genesis Mint (Benim Cüzdanım)" },
       { from: ZERO_ADDR, to: DEMO_CONFIG.vestingVault, amount: 1_000_000, ts: "2026-11-20 10:00", tx: "0xgen03", note: "Genesis Mint (12 Ay Vesting)" },
 
-      // Gifts sent to 5-100 star indie developers (1 Star = 1 STMP)
+      // Gifts sent to 5-100 star indie developers (1 Star = 1 NTCH)
       { from: DEMO_CONFIG.claimVault, to: "0x1111000000000000000000000000000000000a01", amount: 38, ts: "2026-11-21 14:12", tx: "0xgft01", note: "★38 Hediye" },
       { from: DEMO_CONFIG.claimVault, to: "0x2222000000000000000000000000000000000b02", amount: 46, ts: "2026-11-21 16:40", tx: "0xgft02", note: "★46 Hediye" },
       { from: DEMO_CONFIG.myWallet,   to: "0x3333000000000000000000000000000000000c03", amount: 18, ts: "2026-11-22 09:20", tx: "0xgft03", note: "★18 Doğrudan Hediye" },
@@ -811,19 +811,19 @@
       const sellers = nonSys.filter((w) => w.status === "sold");
       const totalSold = sellers.reduce((s, w) => s + w.soldOrOut, 0);
 
-      $("kpiMyBal").textContent = `${fmt(myBal)} STMP`;
+      $("kpiMyBal").textContent = `${fmt(myBal)} NTCH`;
       $("kpiMyPct").textContent = `%${((myBal / TOTAL_SUPPLY) * 100).toFixed(2)} toplam arz`;
 
-      $("kpiVaultBal").textContent = `${fmt(vaultBal)} STMP`;
+      $("kpiVaultBal").textContent = `${fmt(vaultBal)} NTCH`;
       $("kpiVaultSub").textContent = `StarClaim + Vesting kalan`;
 
-      $("kpiGifted").textContent = `${fmt(totalGifted)} STMP`;
+      $("kpiGifted").textContent = `${fmt(totalGifted)} NTCH`;
       $("kpiGiftedSub").textContent = `${giftedDevs} geliştiriciye gönderildi`;
 
-      $("kpiBought").textContent = `+${fmt(totalBought)} STMP`;
+      $("kpiBought").textContent = `+${fmt(totalBought)} NTCH`;
       $("kpiBoughtSub").textContent = `${buyers.length} biriktiren / ekleyen cüzdan`;
 
-      $("kpiSold").textContent = `-${fmt(totalSold)} STMP`;
+      $("kpiSold").textContent = `-${fmt(totalSold)} NTCH`;
       $("kpiSoldSub").textContent = `${sellers.length} satan / çıkaran cüzdan`;
 
       // Distribution bar
@@ -855,8 +855,8 @@
       $("topBuyersList").innerHTML = topBuyers.length
         ? topBuyers.map((w) => `
           <div class="mini-row">
-            <span><b>${app.labels[w.address] || shortAddr(w.address)}</b><br/><small style="color:var(--ink-soft)">${shortAddr(w.address)} · Bakiye: ${fmt(w.balance)} STMP</small></span>
-            <span class="pos">+${fmt(w.boughtAfter)} STMP</span>
+            <span><b>${app.labels[w.address] || shortAddr(w.address)}</b><br/><small style="color:var(--ink-soft)">${shortAddr(w.address)} · Bakiye: ${fmt(w.balance)} NTCH</small></span>
+            <span class="pos">+${fmt(w.boughtAfter)} NTCH</span>
           </div>`).join("")
         : `<div class="mini-row" style="color:var(--ink-soft)">Henüz ekleme/alım yapan cüzdan yok.</div>`;
 
@@ -864,8 +864,8 @@
       $("topSellersList").innerHTML = topSellers.length
         ? topSellers.map((w) => `
           <div class="mini-row">
-            <span><b>${app.labels[w.address] || shortAddr(w.address)}</b><br/><small style="color:var(--ink-soft)">Hediye: ${fmt(w.gifted)} → Kalan: ${fmt(w.balance)} STMP</small></span>
-            <span class="neg">-${fmt(w.soldOrOut)} STMP</span>
+            <span><b>${app.labels[w.address] || shortAddr(w.address)}</b><br/><small style="color:var(--ink-soft)">Hediye: ${fmt(w.gifted)} → Kalan: ${fmt(w.balance)} NTCH</small></span>
+            <span class="neg">-${fmt(w.soldOrOut)} NTCH</span>
           </div>`).join("")
         : `<div class="mini-row" style="color:var(--ink-soft)">Henüz hediyesini satan cüzdan yok.</div>`;
     }
@@ -925,11 +925,11 @@
                 </div>
               </td>
               <td><span class="tag ${tagClass}">${w.statusLabel}</span></td>
-              <td class="num">${w.gifted > 0 ? fmt(w.gifted) + " STMP" : "<span class='zero'>-</span>"}</td>
+              <td class="num">${w.gifted > 0 ? fmt(w.gifted) + " NTCH" : "<span class='zero'>-</span>"}</td>
               <td class="num">${w.boughtAfter > 0 ? `<span class="pos">+${fmt(w.boughtAfter)}</span>` : "<span class='zero'>0</span>"}</td>
               <td class="num">${w.soldOrOut > 0 ? `<span class="neg">-${fmt(w.soldOrOut)}</span>` : "<span class='zero'>0</span>"}</td>
               <td class="num">
-                <b>${fmt(w.balance)} STMP</b>
+                <b>${fmt(w.balance)} NTCH</b>
                 <span class="mini-bar"><span class="mini-fill ${fillCls}" style="width:${barW}%"></span></span>
               </td>
               <td class="num">%${pct}</td>
@@ -965,8 +965,8 @@
                 <div class="addr-sub">${shortAddr(g.to)} · ${g.note || ""}</div>
               </td>
               <td>${srcName}</td>
-              <td class="num"><b>${fmt(g.amount)} STMP</b></td>
-              <td class="num"><b>${w ? fmt(w.balance) : 0} STMP</b></td>
+              <td class="num"><b>${fmt(g.amount)} NTCH</b></td>
+              <td class="num"><b>${w ? fmt(w.balance) : 0} NTCH</b></td>
               <td><span class="tag ${tagClass}">${w ? w.statusLabel : "-"}</span></td>
             </tr>`;
         }).join("") || `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--ink-soft);">Henüz gönderilmiş hediye kaydı yok.</td></tr>`;
@@ -998,7 +998,7 @@
               <td>${badge}</td>
               <td>${app.labels[f.from] || shortAddr(f.from)}</td>
               <td>${app.labels[f.to] || shortAddr(f.to)}</td>
-              <td class="num"><span class="${amtCls}">${sign}${fmt(f.amount)} STMP</span></td>
+              <td class="num"><span class="${amtCls}">${sign}${fmt(f.amount)} NTCH</span></td>
               <td>${f.note} · <a class="addr-link" href="https://basescan.org/tx/${f.tx}" target="_blank" rel="noreferrer">${f.tx.slice(0, 10)}</a></td>
             </tr>`;
         }).join("") || `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--ink-soft);">Hareket bulunamadı.</td></tr>`;
@@ -1024,7 +1024,7 @@
       $("modeBadge").textContent = "ÖRNEK VERİ MODU";
       $("modeBadge").className = "mode-badge demo";
       $("rpcMsg").className = "rpc-msg";
-      $("rpcMsg").innerHTML = `Örnek veri gösteriliyor. Kontratı Base Mainnet'e deploy edince <b>StampToken</b> ve <b>Benim Cüzdanım</b> adreslerini yazıp <b>Base'den Canlı Çek</b>'e tıkla (0 TL).`;
+      $("rpcMsg").innerHTML = `Örnek veri gösteriliyor. Kontratı Base Mainnet'e deploy edince <b>NotchToken</b> ve <b>Benim Cüzdanım</b> adreslerini yazıp <b>Base'den Canlı Çek</b>'e tıkla (0 TL).`;
       analyzeTransfers(DEMO_TRANSFERS, app.myWallet, app.claimVault, app.vestingVault);
       renderAll();
     }
@@ -1048,7 +1048,7 @@
 
       if (!/^0x[a-fA-F0-9]{40}$/.test(tokenAddr)) {
         $("rpcMsg").className = "rpc-msg err";
-        $("rpcMsg").textContent = "Geçerli bir StampToken kontrat adresi (0x...) gir.";
+        $("rpcMsg").textContent = "Geçerli bir NotchToken kontrat adresi (0x...) gir.";
         return;
       }
       if (!/^0x[a-fA-F0-9]{40}$/.test(myWallet)) {
@@ -1103,7 +1103,7 @@
         $("modeBadge").textContent = `CANLI BASE · ${parsed.length} TRANSFER`;
         $("modeBadge").className = "mode-badge";
         $("rpcMsg").className = "rpc-msg ok";
-        $("rpcMsg").textContent = `Başarılı: Base blok ${startBlock}–${latest} arasında ${parsed.length} adet $STMP transferi analiz edildi.`;
+        $("rpcMsg").textContent = `Başarılı: Base blok ${startBlock}–${latest} arasında ${parsed.length} adet $NTCH transferi analiz edildi.`;
 
         analyzeTransfers(parsed, myWallet, claimVault, "");
         renderAll();
@@ -1124,7 +1124,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `stamp-holders-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `notch-holders-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }

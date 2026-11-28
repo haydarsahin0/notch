@@ -1,5 +1,5 @@
 /**
- * STAMP ($STMP) — GitHub OAuth & EIP-712 Claim Voucher Worker (Cloudflare Workers, 0 TL free tier)
+ * NOTCH ($NTCH) — GitHub OAuth & EIP-712 Claim Voucher Worker (Cloudflare Workers, 0 TL free tier)
  *
  * Verifies:
  *  1. Caller authenticated with GitHub OAuth
@@ -51,7 +51,7 @@ async function githubFetch(path, accessToken) {
     headers: {
       Authorization: `Bearer ${accessToken}`,
       Accept: "application/vnd.github+json",
-      "User-Agent": "stamp-protocol-verifier/1.0",
+      "User-Agent": "notch-protocol-verifier/1.0",
     },
   });
   if (!res.ok) {
@@ -108,7 +108,7 @@ export default {
           full_name: r.full_name,
           description: r.description,
           stars: r.stargazers_count,
-          allocation_stmp: r.stargazers_count,
+          allocation_ntch: r.stargazers_count,
           html_url: r.html_url,
         }));
 
@@ -174,7 +174,7 @@ export default {
 
       const signature = await account.signTypedData({
         domain: {
-          name: "STAMP StarClaim",
+          name: "NOTCH StarClaim",
           version: "1",
           chainId,
           verifyingContract: env.STAR_CLAIM_ADDRESS,
@@ -194,7 +194,7 @@ export default {
             repoId: repo.id,
             repoFullName: repo.full_name,
             stars: repo.stargazers_count,
-            amountStmp: repo.stargazers_count,
+            amountNtch: repo.stargazers_count,
             deadline: Number(deadline),
             signature,
           },
@@ -204,6 +204,6 @@ export default {
       );
     }
 
-    return json({ name: "STAMP ($STMP) Verifier API", rule: "1 Star = 1 STMP (5–100 stars)" }, 200, corsOrigin);
+    return json({ name: "NOTCH ($NTCH) Verifier API", rule: "1 Star = 1 NTCH (5–100 stars)" }, 200, corsOrigin);
   },
 };

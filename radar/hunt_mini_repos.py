@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-hunt_mini_repos.py — 0 TL GitHub 5–100 star indie builder finder for STAMP ($STMP).
+hunt_mini_repos.py — 0 TL GitHub 5–100 star indie builder finder for NOTCH ($NTCH).
 
 Finds active, original repositories built by individual developers with 5 to 100 stars
-(pushed in the last 14 days), computes their exact 1 Star = 1 STMP gift allocation,
+(pushed in the last 14 days), computes their exact 1 Star = 1 NTCH gift allocation,
 and generates warm, personal (non-spam) outreach notes.
 
 Uses authenticated `gh` CLI (0 TL).
@@ -44,7 +44,7 @@ def gh_api(endpoint: str, params: dict[str, str] | None = None) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Find active 5–100 star solo GitHub repos for STAMP ($STMP).")
+    parser = argparse.ArgumentParser(description="Find active 5–100 star solo GitHub repos for NOTCH ($NTCH).")
     parser.add_argument("--min-stars", type=int, default=5)
     parser.add_argument("--max-stars", type=int, default=100)
     parser.add_argument("--pushed-days", type=int, default=14)
@@ -99,12 +99,12 @@ def main() -> int:
     out_file = OUT_DIR / f"mini-builders-{today.isoformat()}.md"
 
     lines = [
-        f"# STAMP ($STMP) — 5–100 Star Indie Builder Radar ({today.isoformat()})",
+        f"# NOTCH ($NTCH) — 5–100 Star Indie Builder Radar ({today.isoformat()})",
         "",
-        f"- **Rule:** `1 ★ = 1 $STMP` | Filter: `{args.min_stars}..{args.max_stars} stars`, solo `User`, active in last {args.pushed_days} days.",
+        f"- **Rule:** `1 ★ = 1 $NTCH` | Filter: `{args.min_stars}..{args.max_stars} stars`, solo `User`, active in last {args.pushed_days} days.",
         f"- **Found:** {len(enriched)} builders | **Cost:** 0 TL (`gh api`)",
         "",
-        "| # | Repo | Stars (= $STMP) | Lang | Repo ID | Builder Contact |",
+        "| # | Repo | Stars (= $NTCH) | Lang | Repo ID | Builder Contact |",
         "|---|---|---|---|---|---|",
     ]
 
@@ -120,7 +120,7 @@ def main() -> int:
             contacts.append(user["blog"].strip())
         contact_str = " / ".join(contacts) if contacts else f"github.com/{user.get('login', '-')}"
         lines.append(
-            f"| {idx} | [{repo['full_name']}]({repo['html_url']}) | **★{stars} → {stars} STMP** | {lang} | `{repo['id']}` | {contact_str} |"
+            f"| {idx} | [{repo['full_name']}]({repo['html_url']}) | **★{stars} → {stars} NTCH** | {lang} | `{repo['id']}` | {contact_str} |"
         )
 
     lines.append("")
@@ -133,7 +133,7 @@ def main() -> int:
         desc = (repo.get("description") or "").replace("\n", " ").strip()
         lines.extend(
             [
-                f"### {idx}. {repo['full_name']} — {stars} STMP",
+                f"### {idx}. {repo['full_name']} — {stars} NTCH",
                 f"- **What it is:** {desc}",
                 f"- **GitHub User ID:** `{repo['owner']['id']}` | **Repo ID:** `{repo['id']}`",
                 "```text",
@@ -141,10 +141,10 @@ def main() -> int:
                 "",
                 f"Been following {repo['full_name']} — really like what you're building ({desc[:90]}).",
                 "",
-                f"We started STAMP ($STMP), a small open-source builder community on Base exclusively for early indie GitHub repos (5–100 stars). Every eligible repo gets 1 STMP per star (so {stars} STMP is reserved for {repo['name']}) — no sale, no catch, just a way to recognize and connect small builders early.",
+                f"We started NOTCH ($NTCH), a small open-source builder community on Base exclusively for early indie GitHub repos (5–100 stars). Every eligible repo gets 1 NTCH per star (so {stars} NTCH is reserved for {repo['name']}) — no sale, no catch, just a way to recognize and connect small builders early.",
                 "",
-                "If you'd like to claim your stamp and hang out with other indie devs:",
-                "https://github.com/haydarsahin0/stamp",
+                "If you'd like to claim your notch and hang out with other indie devs:",
+                "https://github.com/haydarsahin0/notch",
                 "",
                 "Keep shipping!",
                 "```",

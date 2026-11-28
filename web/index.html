@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STAMP ($STMP) — Early GitHub Builder Passport on Base</title>
+  <title>NOTCH ($NTCH) — Early GitHub Builder Passport on Base</title>
   <style>
     :root {
       --paper: #f3ede2;
@@ -13,8 +13,8 @@
       --ink-soft: #5d5349;
       --rule: #c8bca8;
       --rule-strong: #1a1613;
-      --stamp: #b3261e;
-      --stamp-soft: rgba(179, 38, 30, 0.1);
+      --notch: #b3261e;
+      --notch-soft: rgba(179, 38, 30, 0.1);
       --olive: #2a4d3c;
       --olive-soft: rgba(42, 77, 60, 0.12);
       --saffron: #a66d0c;
@@ -47,10 +47,10 @@
     }
     .masthead-main { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
     .wordmark { margin: 0; font-family: var(--display); font-size: clamp(50px, 9vw, 96px); line-height: 0.86; letter-spacing: 0.06em; text-transform: uppercase; }
-    .wordmark span { color: var(--stamp); }
+    .wordmark span { color: var(--notch); }
     .rule-badge {
       display: inline-block; font-family: var(--mono); font-size: 13px; font-weight: 700;
-      padding: 5px 10px; border: 2px solid var(--stamp); color: var(--stamp); transform: rotate(-1.5deg);
+      padding: 5px 10px; border: 2px solid var(--notch); color: var(--notch); transform: rotate(-1.5deg);
     }
     .btn {
       font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase;
@@ -58,8 +58,8 @@
       background: var(--paper-3); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block;
     }
     .btn:hover { background: var(--paper-2); }
-    .btn-stamp { background: var(--stamp); border-color: var(--stamp); color: #fffaf5; }
-    .btn-stamp:hover { background: #961e18; }
+    .btn-notch { background: var(--notch); border-color: var(--notch); color: #fffaf5; }
+    .btn-notch:hover { background: #961e18; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .panel { background: var(--paper-3); border: 2px solid var(--rule-strong); padding: 22px; margin-bottom: 22px; }
     .kicker {
@@ -79,12 +79,12 @@
       padding: 18px; position: relative; overflow: hidden; margin-bottom: 16px; min-height: 148px;
     }
     .rubber-seal {
-      position: absolute; right: 16px; bottom: 14px; border: 3px solid var(--stamp); color: var(--stamp);
+      position: absolute; right: 16px; bottom: 14px; border: 3px solid var(--notch); color: var(--notch);
       padding: 6px 10px; font-family: var(--display); font-size: 13px; letter-spacing: 0.08em;
       text-transform: uppercase; text-align: center; transform: rotate(-11deg) scale(1.4); opacity: 0;
       transition: transform 0.22s ease, opacity 0.18s ease; background: rgba(243, 237, 226, 0.88);
     }
-    .rubber-seal.stamped { opacity: 0.92; transform: rotate(-9deg) scale(1); }
+    .rubber-seal.notched { opacity: 0.92; transform: rotate(-9deg) scale(1); }
     .rubber-seal small { display: block; font-family: var(--mono); font-size: 10px; margin-top: 2px; }
     .supply-bar { display: flex; height: 18px; border: 2px solid var(--ink); overflow: hidden; margin: 12px 0; }
     .supply-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-family: var(--mono); font-size: 12px; }
@@ -95,13 +95,13 @@
   <div class="sheet">
     <header class="masthead">
       <div class="masthead-top">
-        <span>STAMP ($STMP) · BASE MAINNET (8453) · FIXED 10,000,000 SUPPLY</span>
+        <span>NOTCH ($NTCH) · BASE MAINNET (8453) · FIXED 10,000,000 SUPPLY</span>
         <span>NO STAKING · NO MINT FUNCTION · OPEN SOURCE</span>
       </div>
       <div class="masthead-main">
-        <h1 class="wordmark">STAMP<span>.</span></h1>
+        <h1 class="wordmark">NOTCH<span>.</span></h1>
         <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
-          <div class="rule-badge">1 ★ = 1 $STMP · 5–100 ★ REPOS</div>
+          <div class="rule-badge">1 ★ = 1 $NTCH · 5–100 ★ REPOS</div>
           <div style="display:flex; gap:8px;">
             <a class="btn" href="./panel.html">Takip Paneli</a>
             <button class="btn" id="connectBtn">Connect Wallet</button>
@@ -115,7 +115,7 @@
         <span>BUILDER PASSPORT CLAIM</span>
         <span>MAX 3 REPOS / GITHUB USER</span>
       </div>
-      <h2 style="margin:0 0 6px;">Claim 1 $STMP for every star on your early repo</h2>
+      <h2 style="margin:0 0 6px;">Claim 1 $NTCH for every star on your early repo</h2>
       <p style="margin:0 0 16px; color:var(--ink-soft); font-size:14px;">
         Exclusively for solo GitHub developers with <strong>5 to 100 stars</strong>. No staking lockups, no presale — just a fixed-supply gift recognizing early builders.
       </p>
@@ -137,19 +137,19 @@
         <div style="font-size:13px; color:var(--ink-soft); margin:4px 0 12px; max-width:76%;" id="pDesc">Python optics &amp; lens simulation toolkit.</div>
         <div style="display:flex; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:12px;">
           <span>STARS: <b id="pStars">38 ★</b></span>
-          <span>GIFT: <b id="pAlloc">38 $STMP</b></span>
+          <span>GIFT: <b id="pAlloc">38 $NTCH</b></span>
           <span>STATUS: <b id="pStatus" style="color:var(--olive);">ELIGIBLE</b></span>
         </div>
-        <div class="rubber-seal" id="rubberSeal">STAMPED<small id="sealSub">38 $STMP · BASE</small></div>
+        <div class="rubber-seal" id="rubberSeal">NOTCHED<small id="sealSub">38 $NTCH · BASE</small></div>
       </div>
 
-      <button class="btn btn-stamp" id="claimBtn" style="width:100%; padding:12px;">Stamp Repo &amp; Claim 38 $STMP</button>
+      <button class="btn btn-notch" id="claimBtn" style="width:100%; padding:12px;">Notch Repo &amp; Claim 38 $NTCH</button>
     </section>
 
     <section class="panel">
-      <div class="kicker"><span>FIXED 10,000,000 $STMP GENESIS DISTRIBUTION</span><span>ZERO STAKING · ZERO INFLATION</span></div>
+      <div class="kicker"><span>FIXED 10,000,000 $NTCH GENESIS DISTRIBUTION</span><span>ZERO STAKING · ZERO INFLATION</span></div>
       <div class="supply-bar">
-        <div style="width:65%; background:var(--stamp);"></div>
+        <div style="width:65%; background:var(--notch);"></div>
         <div style="width:25%; background:var(--ink);"></div>
         <div style="width:10%; background:var(--saffron);"></div>
       </div>
@@ -170,12 +170,12 @@
       $("pRepo").textContent = cur.name;
       $("pDesc").textContent = cur.desc;
       $("pStars").textContent = `${cur.stars} ★`;
-      $("pAlloc").textContent = ok ? `${cur.stars} $STMP` : "0 $STMP";
-      $("pStatus").textContent = done ? "STAMPED" : ok ? "ELIGIBLE (5–100★)" : "OUT OF RANGE";
-      $("sealSub").textContent = `${cur.stars} $STMP · BASE`;
-      $("rubberSeal").classList.toggle("stamped", done);
+      $("pAlloc").textContent = ok ? `${cur.stars} $NTCH` : "0 $NTCH";
+      $("pStatus").textContent = done ? "NOTCHED" : ok ? "ELIGIBLE (5–100★)" : "OUT OF RANGE";
+      $("sealSub").textContent = `${cur.stars} $NTCH · BASE`;
+      $("rubberSeal").classList.toggle("notched", done);
       $("claimBtn").disabled = !ok || done;
-      $("claimBtn").textContent = done ? `Stamped (${cur.stars} $STMP Claimed)` : ok ? `Stamp Repo & Claim ${cur.stars} $STMP` : "Requires 5–100 Stars";
+      $("claimBtn").textContent = done ? `Notched (${cur.stars} $NTCH Claimed)` : ok ? `Notch Repo & Claim ${cur.stars} $NTCH` : "Requires 5–100 Stars";
     }
     document.querySelectorAll(".preset-chip").forEach((b) => b.addEventListener("click", () => {
       $("repoInput").value = b.dataset.repo;

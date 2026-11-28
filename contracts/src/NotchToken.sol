@@ -5,9 +5,9 @@ import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {ERC20Permit} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
 import {ERC20Burnable} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
 
-/// @title STAMP ($STMP) — Fixed-supply community token for early indie GitHub builders.
-/// @notice Hard-capped at 10,000,000 STMP minted once at deployment. No mint function exists.
-contract StampToken is ERC20, ERC20Permit, ERC20Burnable {
+/// @title NOTCH ($NTCH) — Fixed-supply community token for early indie GitHub builders.
+/// @notice Hard-capped at 10,000,000 NTCH minted once at deployment. No mint function exists.
+contract NotchToken is ERC20, ERC20Permit, ERC20Burnable {
     uint256 public constant TOTAL_SUPPLY = 10_000_000 ether;
 
     uint256 public constant STAR_CLAIM_ALLOCATION = 6_500_000 ether; // 65%
@@ -16,14 +16,14 @@ contract StampToken is ERC20, ERC20Permit, ERC20Burnable {
 
     error ZeroAddress();
 
-    /// @param starClaimVault Address receiving the 6,500,000 STMP pool for 5–100 star repo claims.
-    /// @param communityWallet Address receiving the 2,500,000 STMP pool for direct builder gifts & community treasury.
-    /// @param founderVesting Address of the 12-month linear vesting contract receiving 1,000,000 STMP.
+    /// @param starClaimVault Address receiving the 6,500,000 NTCH pool for 5–100 star repo claims.
+    /// @param communityWallet Address receiving the 2,500,000 NTCH pool for direct builder gifts & community treasury.
+    /// @param founderVesting Address of the 12-month linear vesting contract receiving 1,000,000 NTCH.
     constructor(
         address starClaimVault,
         address communityWallet,
         address founderVesting
-    ) ERC20("STAMP", "STMP") ERC20Permit("STAMP") {
+    ) ERC20("NOTCH", "NTCH") ERC20Permit("NOTCH") {
         if (
             starClaimVault == address(0) ||
             communityWallet == address(0) ||

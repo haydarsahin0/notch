@@ -2,12 +2,12 @@
 pragma solidity ^0.8.24;
 
 import {Test} from "forge-std/Test.sol";
-import {StampToken} from "../src/StampToken.sol";
+import {NotchToken} from "../src/NotchToken.sol";
 import {StarClaim} from "../src/StarClaim.sol";
 import {FounderVesting} from "../src/FounderVesting.sol";
 
-contract StampProtocolTest is Test {
-    StampToken public token;
+contract NotchProtocolTest is Test {
+    NotchToken public token;
     StarClaim public claim;
     FounderVesting public vesting;
 
@@ -27,7 +27,7 @@ contract StampProtocolTest is Test {
         claim = new StarClaim(owner, verifier);
         vesting = new FounderVesting(founder, uint64(block.timestamp));
 
-        token = new StampToken(
+        token = new NotchToken(
             address(claim),
             communityWallet,
             address(vesting)
@@ -62,6 +62,8 @@ contract StampProtocolTest is Test {
     }
 
     function test_FixedSupplyAndGenesisSplit() public view {
+        assertEq(token.name(), "NOTCH");
+        assertEq(token.symbol(), "NTCH");
         assertEq(token.totalSupply(), 10_000_000 ether);
         assertEq(token.balanceOf(address(claim)), 6_500_000 ether);
         assertEq(token.balanceOf(communityWallet), 2_500_000 ether);
@@ -78,7 +80,7 @@ contract StampProtocolTest is Test {
         assertEq(token.balanceOf(alice), 42 ether);
         assertTrue(claim.repoClaimed(55001));
         assertEq(claim.userClaimCount(1001), 1);
-        assertEq(claim.totalReposStamped(), 1);
+        assertEq(claim.totalReposNotched(), 1);
         assertEq(claim.totalTokensClaimed(), 42 ether);
     }
 

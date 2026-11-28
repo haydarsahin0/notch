@@ -1,34 +1,34 @@
-# STAMP (`$STMP`)
+# NOTCH (`$NTCH`)
 
 **An open-source Base community token built for early indie GitHub builders (5–100 stars).**
 
-- **Fixed Supply:** `10,000,000 STMP` minted once at deployment. No `mint()` function exists. No staking complexity.
-- **Gift Rule:** `1 ★ = 1 $STMP` for original, public, solo-developer GitHub repositories with **5 to 100 stars** (max 3 repos per GitHub user, once per immutable `repoId`).
+- **Fixed Supply:** `10,000,000 NTCH` minted once at deployment. No `mint()` function exists. No staking complexity.
+- **Gift Rule:** `1 ★ = 1 $NTCH` for original, public, solo-developer GitHub repositories with **5 to 100 stars** (max 3 repos per GitHub user, once per immutable `repoId`).
 - **On-Chain Holder & Buy/Sell Panel:** [`web/panel.html`](web/panel.html) reads Base Mainnet `Transfer` events directly via public RPC (0 cost) to track your wallet balance, every gifted developer address, all current holders, who accumulated more (`+`), and who sold (`-`).
 
 ---
 
-## Tokenomics (Fixed 10,000,000 STMP)
+## Tokenomics (Fixed 10,000,000 NTCH)
 
 | Allocation | Amount | Share | Contract / Purpose |
 |---|---:|---:|---|
-| **Star Claim Vault** | `6,500,000 STMP` | 65% | [`StarClaim.sol`](contracts/src/StarClaim.sol) — `1 ★ = 1 STMP` for 5–100★ repos |
-| **Community & Direct Gifts Wallet** | `2,500,000 STMP` | 25% | Direct gifts to builders & community treasury |
-| **Founder Allocation** | `1,000,000 STMP` | 10% | [`FounderVesting.sol`](contracts/src/FounderVesting.sol) — 12-month linear on-chain vesting |
+| **Star Claim Vault** | `6,500,000 NTCH` | 65% | [`StarClaim.sol`](contracts/src/StarClaim.sol) — `1 ★ = 1 NTCH` for 5–100★ repos |
+| **Community & Direct Gifts Wallet** | `2,500,000 NTCH` | 25% | Direct gifts to builders & community treasury |
+| **Founder Allocation** | `1,000,000 NTCH` | 10% | [`FounderVesting.sol`](contracts/src/FounderVesting.sol) — 12-month linear on-chain vesting |
 
 ---
 
 ## Repository Layout
 
 ```text
-stamp/
+notch/
 ├── contracts/
 │   ├── src/
-│   │   ├── StampToken.sol       # Fixed 10M ERC-20 + Permit + Burnable (no mint)
-│   │   ├── StarClaim.sol        # EIP-712 claim: 5–100 stars, 1★=1 STMP, anti-sybil cap
+│   │   ├── NotchToken.sol       # Fixed 10M ERC-20 + Permit + Burnable (no mint)
+│   │   ├── StarClaim.sol        # EIP-712 claim: 5–100 stars, 1★=1 NTCH, anti-sybil cap
 │   │   └── FounderVesting.sol   # OpenZeppelin 12-month linear vesting wallet
 │   ├── script/DeployBase.s.sol  # One-command Base Mainnet / Base Sepolia deploy
-│   └── test/StampProtocol.t.sol # Full Foundry test suite
+│   └── test/NotchProtocol.t.sol # Full Foundry test suite
 ├── api/
 │   └── voucher-worker.mjs       # Free Cloudflare Worker for GitHub OAuth + EIP-712 signing
 ├── web/
@@ -57,8 +57,8 @@ export BASE_RPC_URL="https://mainnet.base.org"
 export BASESCAN_API_KEY="your_basescan_key"
 export DEPLOYER_PRIVATE_KEY="0x..."
 export VERIFIER_ADDRESS="0x..."
-export TREASURY_ADDRESS="0x..."      # Your community/direct-gift wallet (2.5M STMP)
-export FOUNDER_BENEFICIARY="0x..."   # 12-month linear vesting recipient (1M STMP)
+export TREASURY_ADDRESS="0x..."      # Your community/direct-gift wallet (2.5M NTCH)
+export FOUNDER_BENEFICIARY="0x..."   # 12-month linear vesting recipient (1M NTCH)
 
 cd contracts
 forge script script/DeployBase.s.sol --rpc-url base --broadcast --verify
@@ -66,7 +66,7 @@ forge script script/DeployBase.s.sol --rpc-url base --broadcast --verify
 
 ### 3. Open the Tracking Panel
 
-Open `web/panel.html` (or deploy `web/` to GitHub Pages), paste your deployed `StampToken` contract address and your wallet address, and click **"Base'den Canlı Çek"** to inspect all holders, gifted addresses, buyers, and sellers live on Base.
+Open `web/panel.html` (or deploy `web/` to GitHub Pages), paste your deployed `NotchToken` contract address and your wallet address, and click **"Base'den Canlı Çek"** to inspect all holders, gifted addresses, buyers, and sellers live on Base.
 
 ### 4. Find Active 5–100 Star Indie Builders (0 Cost)
 

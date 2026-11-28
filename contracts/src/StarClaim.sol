@@ -9,7 +9,7 @@ import {Ownable2Step, Ownable} from "@openzeppelin/contracts/access/Ownable2Step
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-/// @title StarClaim — 1 Star = 1 STMP genesis claim contract for indie GitHub repos (5–100 stars).
+/// @title StarClaim — 1 Star = 1 NTCH genesis claim contract for indie GitHub repos (5–100 stars).
 /// @notice Verifies EIP-712 vouchers signed by the GitHub OAuth verifier backend and enforces
 ///         star bounds, one-claim-per-repo, and per-user anti-sybil caps directly on-chain.
 contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
@@ -27,7 +27,7 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
     IERC20 public token;
     address public verifier;
 
-    uint256 public totalReposStamped;
+    uint256 public totalReposNotched;
     uint256 public totalTokensClaimed;
 
     mapping(uint256 repoId => bool claimed) public repoClaimed;
@@ -35,7 +35,7 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
 
     event TokenSet(address indexed token);
     event VerifierUpdated(address indexed oldVerifier, address indexed newVerifier);
-    event RepoStamped(
+    event RepoNotched(
         address indexed recipient,
         uint256 indexed githubUserId,
         uint256 indexed repoId,
@@ -54,14 +54,14 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
     error InsufficientVaultBalance();
 
     constructor(address initialOwner, address initialVerifier)
-        EIP712("STAMP StarClaim", "1")
+        EIP712("NOTCH StarClaim", "1")
         Ownable(initialOwner)
     {
         if (initialVerifier == address(0)) revert ZeroAddress();
         verifier = initialVerifier;
     }
 
-    /// @notice One-time binding to the deployed StampToken contract.
+    /// @notice One-time binding to the deployed NotchToken contract.
     function setToken(address tokenAddress) external onlyOwner {
         if (address(token) != address(0)) revert TokenAlreadySet();
         if (tokenAddress == address(0)) revert ZeroAddress();
@@ -84,7 +84,7 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
         _unpause();
     }
 
-    /// @notice Claim 1 STMP per star for an eligible 5–100 star GitHub repository.
+    /// @notice Claim 1 NTCH per star for an eligible 5–100 star GitHub repository.
     function claim(
         uint256 githubUserId,
         uint256 repoId,
@@ -111,11 +111,11 @@ contract StarClaim is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
 
         repoClaimed[repoId] = true;
         userClaimCount[githubUserId] += 1;
-        totalReposStamped += 1;
+        totalReposNotched += 1;
         totalTokensClaimed += amount;
 
         token.safeTransfer(msg.sender, amount);
-        emit RepoStamped(msg.sender, githubUserId, repoId, stars, amount);
+        emit RepoNotched(msg.sender, githubUserId, repoId, stars, amount);
     }
 
     function domainSeparator() external view returns (bytes32) {
