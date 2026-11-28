@@ -24,30 +24,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Foundry
-        uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: nightly
-
-      - name: Compile NotchGenesisFactory Bytecode
-        working-directory: contracts
-        run: |
-          forge install foundry-rs/forge-std --no-git
-          forge install OpenZeppelin/openzeppelin-contracts@v5.1.0 --no-git
-          forge build
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          art = json.loads(Path("out/NotchGenesisFactory.sol/NotchGenesisFactory.json").read_text())
-          bytecode = art["bytecode"]["object"]
-          if not bytecode.startswith("0x"):
-              bytecode = "0x" + bytecode
-          byte_len = (len(bytecode) - 2) // 2
-          print(f"NotchGenesisFactory initcode size: {byte_len} bytes (EIP-3860 limit: 49152)")
-          assert byte_len < 49152, f"Initcode exceeds EIP-3860 limit: {byte_len}"
-          Path("../web/factory-artifact.json").write_text(json.dumps({"bytecode": bytecode}))
-          PY
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

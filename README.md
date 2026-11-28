@@ -14,7 +14,7 @@
 [![Network: Base](https://img.shields.io/badge/Network-Base%20Mainnet%20(8453)-264C3A?style=flat-square)](https://base.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-B3261E?style=flat-square)](LICENSE)
 
-[**Live App & README Badge**](https://haydarsahin0.github.io/notch/) · [**On-Chain Holder & Burn Panel**](https://haydarsahin0.github.io/notch/panel.html) · [**1-Click Base Deployer**](https://haydarsahin0.github.io/notch/deploy.html)
+[**Live Site & README Badge**](https://haydarsahin0.github.io/notch/) · [**Base Blockscout**](https://base.blockscout.com/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**BaseScan**](https://basescan.org/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b)
 
 </div>
 
@@ -93,14 +93,14 @@ Every anti-rug and fairness guarantee is enforced directly in Solidity rather th
 
 ---
 
-## Live Tools Included in This Repo
+## What's Inside This Repo
 
-1. **Builder Passport & Live README Badge** ([`web/index.html`](web/index.html) → [Live](https://haydarsahin0.github.io/notch/))
-   - Check any `5–100 ★` repository, stamp it, and copy a bespoke archival SVG badge (`NOTCHED AT ★38 · 38 $NTCH`) served via [`api/voucher-worker.mjs`](api/voucher-worker.mjs).
-2. **Zero-Cost On-Chain Holder, Burn & Buy/Sell Panel** ([`web/panel.html`](web/panel.html) → [Live](https://haydarsahin0.github.io/notch/panel.html))
-   - Connects directly to Base Blockscout v2 REST API (with automatic multi-RPC fallback) with zero paid API keys to track every holder, gifted address, permanent burns (`0x000...000`), net accumulators (`+`), and sellers (`-`), plus CSV export and custom repo labels.
-3. **1-Click Browser / Mobile Deployer** ([`web/deploy.html`](web/deploy.html) → [Live](https://haydarsahin0.github.io/notch/deploy.html))
-   - Compiles [`NotchGenesisFactory.sol`](contracts/src/NotchGenesisFactory.sol) in GitHub Actions and lets you deploy all 5 contracts in a single Coinbase Wallet / Rabby / MetaMask transaction on Base.
+1. **Public Site, Tokenomics & Live README Badge** ([`web/index.html`](web/index.html) → [Live](https://haydarsahin0.github.io/notch/))
+   - Manifesto, immutable `10,000,000 $NTCH` tokenomics, Solidity security proofs, live Base Mainnet registry, 1-click wallet import, and archival SVG badge generator (`NOTCHED AT ★38 · 38 $NTCH`).
+2. **Auditable Solidity Smart Contracts & Foundry Suite** ([`contracts/src/`](contracts/src/))
+   - All 5 protocol contracts + [`NotchGenesisFactory.sol`](contracts/src/NotchGenesisFactory.sol) compiled and tested on every commit in GitHub Actions with OpenZeppelin v5.1.0.
+3. **Live SVG Badge & EIP-712 Verifier Worker** ([`api/voucher-worker.mjs`](api/voucher-worker.mjs))
+   - Zero-cost Cloudflare Worker serving dynamic archival SVG badges and GitHub OAuth EIP-712 claim vouchers.
 4. **0-Cost `5–100 ★` Indie Builder Radar** ([`radar/hunt_mini_repos.py`](radar/hunt_mini_repos.py))
    - Uses authenticated `gh api` to discover active solo-developer repositories (5–100 stars, original non-forks) and draft respectful 1-on-1 outreach messages.
 

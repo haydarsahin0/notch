@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOTCH ($NTCH) — Cüzdan, Yakım, Dağıtım &amp; Alım-Satım Takip Paneli</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>NOTCH ($NTCH) — Admin Takip Paneli</title>
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <style>
     :root {
@@ -139,27 +140,72 @@
     @media (max-width: 640px) {
       .kpi-rail { grid-template-columns: repeat(2, 1fr); }
     }
+    .admin-gate {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .gate-card {
+      max-width: 520px; width: 100%; background: var(--paper-3); border: 3px solid var(--rule-strong); padding: 28px;
+    }
+    .gate-kicker {
+      font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--notch); border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 16px;
+    }
+    .gate-card h2 { margin: 0 0 8px; font-family: var(--display); font-size: 26px; letter-spacing: 0.02em; }
+    .gate-card p { margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); }
+    .gate-meta {
+      font-family: var(--mono); font-size: 11px; background: var(--paper); border: 1px solid var(--rule-strong);
+      padding: 10px 12px; margin-bottom: 16px; word-break: break-all; color: var(--ink);
+    }
+    .gate-status { font-family: var(--mono); font-size: 12px; margin-top: 12px; min-height: 18px; color: var(--ink-soft); }
+    .gate-status.err { color: var(--notch); font-weight: 700; }
+    .gate-status.ok { color: var(--buy); font-weight: 700; }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div id="adminGate" class="admin-gate">
+    <div class="gate-card">
+      <div class="gate-kicker">NOTCH ($NTCH) · SADECE ADMİN ERİŞİMİ</div>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <img src="./logo.svg" alt="NOTCH Logo" width="52" height="52" style="border:2px solid var(--ink); display:block;" />
+        <h2>Admin Takip Paneli</h2>
+      </div>
+      <p>
+        Bu panel yalnızca <strong>Base Mainnet</strong> üzerindeki <code>BuilderGiftVault</code> kontrat sahibi (<strong>owner</strong>) cüzdanı ile açılır. Giriş için ücretsiz bir sahiplik imzası istenir (0 TL, gas yok).
+      </p>
+      <div class="gate-meta">
+        DOĞRULAMA KONTRATI: 0xa9af4c22e4ecdf6caee7be61aabd250c9d956314<br/>
+        AĞ: Base Mainnet (Chain ID: 8453)
+      </div>
+      <button class="btn btn-primary" id="adminUnlockBtn" style="width:100%; padding:12px;">
+        Kontrat Sahibi Cüzdanı Bağla &amp; İmzala
+      </button>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <a href="./index.html" class="btn" style="font-size:11px; padding:6px 10px;">← Ana Sayfaya Dön</a>
+        <span style="font-family:var(--mono); font-size:10px; color:var(--ink-soft);">Coinbase Wallet / Rabby / MetaMask</span>
+      </div>
+      <div class="gate-status" id="gateStatus"></div>
+    </div>
+  </div>
+
+  <div class="wrap" id="adminShell" style="display:none;">
     <header class="head">
       <div class="head-meta">
-        <span>NOTCH ($NTCH) · BASE MAINNET (8453) · 30% HEDİYE / 60% LİKİDİTE / 10% VESTING</span>
-        <span>UNISWAP v3 %1 ÜCRET: %15 KALICI YAKIM · %85 CÜZDANIN</span>
+        <span>NOTCH ($NTCH) · BASE MAINNET (8453) · ADMİN OTURUMU DOĞRULANDI</span>
+        <span>UNISWAP %1 ÜCRET: %15 KALICI YAKIM · %85 CÜZDANIN</span>
       </div>
       <div class="head-row">
         <div class="title-block" style="display:flex; align-items:center; gap:14px;">
           <img src="./logo.svg" alt="NOTCH Logo" width="58" height="58" style="border:2px solid var(--ink); display:block;" />
           <div>
-            <h1>NOTCH <span>TAKİP PANELİ</span></h1>
+            <h1>NOTCH <span>ADMİN PANELİ</span></h1>
             <div class="title-sub">Benim cüzdanım · Canlı yakım sayacı · Gönderilen hediyeler · Kim sattı / Kim daha çok aldı · README rozeti</div>
           </div>
         </div>
         <div class="head-actions">
-          <span class="mode-badge demo" id="modeBadge">ÖRNEK VERİ MODU</span>
+          <span class="mode-badge demo" id="modeBadge">CANLI HAZIR</span>
           <button class="btn" id="exportCsvBtn">CSV İndir</button>
-          <a href="./index.html" class="btn">Claim &amp; Rozet</a>
+          <a href="./index.html" class="btn">Ana Sayfa</a>
+          <button class="btn btn-primary" id="lockAdminBtn">Kilitle</button>
         </div>
       </div>
     </header>
@@ -684,12 +730,97 @@
     $("loadDemoBtn").addEventListener("click", loadDemo);
     $("exportCsvBtn").addEventListener("click", exportCsv);
 
-    const qs = new URLSearchParams(location.search);
-    $("tokenAddrInput").value = qs.get("token") || LIVE_BASE.token;
-    $("giftVaultInput").value = qs.get("gift") || LIVE_BASE.giftVault;
-    $("fromBlockInput").value = qs.get("block") || String(LIVE_BASE.fromBlock);
-    if (qs.get("my")) $("myWalletInput").value = qs.get("my");
-    syncFromBase();
+    const ADMIN_SESSION_KEY = "notch_admin_owner_verified_v1";
+
+    function toHexUtf8(str) {
+      return "0x" + Array.from(new TextEncoder().encode(str), (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function fetchOnChainOwner() {
+      // owner() selector = 0x8da5cb5b on BuilderGiftVault (Base Mainnet)
+      const raw = await rpcCall("eth_call", [{ to: LIVE_BASE.giftVault, data: "0x8da5cb5b" }, "latest"]);
+      if (!raw || raw.length < 42) throw new Error("Kontrat sahibi zincirden okunamadı");
+      return ("0x" + raw.slice(-40)).toLowerCase();
+    }
+
+    function unlockAdminPanel(ownerAddr) {
+      $("adminGate").style.display = "none";
+      $("adminShell").style.display = "block";
+      const qs = new URLSearchParams(location.search);
+      $("tokenAddrInput").value = qs.get("token") || LIVE_BASE.token;
+      $("giftVaultInput").value = qs.get("gift") || LIVE_BASE.giftVault;
+      $("fromBlockInput").value = qs.get("block") || String(LIVE_BASE.fromBlock);
+      $("myWalletInput").value = qs.get("my") || ownerAddr;
+      syncFromBase();
+    }
+
+    function lockAdminPanel() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      $("adminShell").style.display = "none";
+      $("adminGate").style.display = "flex";
+      $("gateStatus").className = "gate-status";
+      $("gateStatus").textContent = "Oturum kilitlendi.";
+    }
+
+    async function authenticateAdmin() {
+      const st = $("gateStatus");
+      if (!window.ethereum) {
+        st.className = "gate-status err";
+        st.textContent = "Web3 cüzdan bulunamadı. iPhone Coinbase Wallet tarayıcısından veya masaüstü Coinbase Wallet eklentisinden aç.";
+        return;
+      }
+      st.className = "gate-status";
+      st.textContent = "Cüzdan bağlanıyor ve Base Mainnet kontrat sahibi doğrulanıyor...";
+      try {
+        const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+        const connected = (accounts && accounts[0] || "").toLowerCase();
+        if (!/^0x[a-f0-9]{40}$/.test(connected)) throw new Error("Geçerli cüzdan adresi alınamadı");
+
+        const onChainOwner = await fetchOnChainOwner();
+        if (connected !== onChainOwner) {
+          st.className = "gate-status err";
+          st.textContent = `Erişim Reddedildi: Bağlı cüzdan (${shortAddr(connected)}) BuilderGiftVault sahibi değil.`;
+          return;
+        }
+
+        st.textContent = "Kontrat sahibi doğrulandı! Ücretsiz admin oturum imzasını onayla...";
+        const nonce = Math.random().toString(36).slice(2, 10);
+        const msg = `NOTCH Admin Panel Oturumu\nOwner: ${connected}\nVault: ${LIVE_BASE.giftVault}\nNonce: ${nonce}`;
+        const sig = await window.ethereum.request({
+          method: "personal_sign",
+          params: [toHexUtf8(msg), connected]
+        });
+        if (!sig || typeof sig !== "string" || !sig.startsWith("0x")) {
+          throw new Error("İmza doğrulaması tamamlanmadı");
+        }
+
+        sessionStorage.setItem(ADMIN_SESSION_KEY, connected);
+        st.className = "gate-status ok";
+        st.textContent = "Admin doğrulandı, panel açılıyor...";
+        unlockAdminPanel(connected);
+      } catch (err) {
+        st.className = "gate-status err";
+        st.textContent = `Giriş başarısız: ${err.message || err}`;
+      }
+    }
+
+    $("adminUnlockBtn").addEventListener("click", authenticateAdmin);
+    $("lockAdminBtn").addEventListener("click", lockAdminPanel);
+
+    // Auto-resume verified admin session only if the same owner wallet is still connected
+    (async () => {
+      const saved = sessionStorage.getItem(ADMIN_SESSION_KEY);
+      if (!saved || !window.ethereum) return;
+      try {
+        const accs = await window.ethereum.request({ method: "eth_accounts" });
+        const active = (accs && accs[0] || "").toLowerCase();
+        if (active && active === saved) {
+          const onChainOwner = await fetchOnChainOwner();
+          if (active === onChainOwner) unlockAdminPanel(active);
+          else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        }
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>
