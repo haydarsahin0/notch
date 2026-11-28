@@ -273,7 +273,6 @@
     const INITIAL_SUPPLY = 10_000_000;
     const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
     const ZERO_ADDR = "0x0000000000000000000000000000000000000000";
-    const BASE_RPC = "https://mainnet.base.org";
     const LABEL_STORAGE_KEY = "notch_wallet_labels_v2";
 
     const DEMO_CONFIG = {
@@ -489,7 +488,7 @@
           const pct = ((w.balance / liveSupply) * 100).toFixed(w.balance > 10000 ? 2 : 4);
           const barW = w.isSystem ? 100 : Math.min(100, Math.round((w.balance / maxNonSys) * 100));
           const fillCls = w.status === "sold" ? "sell" : (w.status === "accumulated" || w.status === "external") ? "buy" : "";
-          return `<tr><td><div class="addr-main">${lbl || shortAddr(w.address)}<button class="edit-btn" onclick="promptLabel('${w.address}')">Etiket</button></div><div class="addr-sub"><a class="addr-link" href="https://basescan.org/address/${w.address}" target="_blank" rel="noreferrer">${w.address}</a></div></td><td><span class="tag ${tagClass}">${w.statusLabel}</span></td><td class="num">${w.gifted > 0 ? fmt(w.gifted) + " NTCH" : "<span class='zero'>-</span>"}</td><td class="num">${w.boughtAfter > 0 ? `<span class="pos">+${fmt(w.boughtAfter)}</span>` : "<span class='zero'>0</span>"}</td><td class="num">${w.soldOrOut > 0 ? `<span class="neg">-${fmt(w.soldOrOut)}</span>` : "<span class='zero'>0</span>"}</td><td class="num"><b>${fmt(w.balance)} NTCH</b><span class="mini-bar"><span class="mini-fill ${fillCls}" style="width:${barW}%"></span></span></td><td class="num">%${pct}</td></tr>`;
+          return `<tr><td><div class="addr-main">${lbl || shortAddr(w.address)}<button class="edit-btn" onclick="promptLabel('${w.address}')">Etiket</button></div><div class="addr-sub"><a class="addr-link" href="https://base.blockscout.com/address/${w.address}" target="_blank" rel="noreferrer">${w.address}</a> · <a class="addr-link" href="https://basescan.org/address/${w.address}" target="_blank" rel="noreferrer">BaseScan</a></div></td><td><span class="tag ${tagClass}">${w.statusLabel}</span></td><td class="num">${w.gifted > 0 ? fmt(w.gifted) + " NTCH" : "<span class='zero'>-</span>"}</td><td class="num">${w.boughtAfter > 0 ? `<span class="pos">+${fmt(w.boughtAfter)}</span>` : "<span class='zero'>0</span>"}</td><td class="num">${w.soldOrOut > 0 ? `<span class="neg">-${fmt(w.soldOrOut)}</span>` : "<span class='zero'>0</span>"}</td><td class="num"><b>${fmt(w.balance)} NTCH</b><span class="mini-bar"><span class="mini-fill ${fillCls}" style="width:${barW}%"></span></span></td><td class="num">%${pct}</td></tr>`;
         }).join("") || `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink-soft)">Kayıt bulunamadı.</td></tr>`;
       } else if (app.tab === "gifts") {
         $("tableHead").innerHTML = `<tr><th>Tarih</th><th>Gönderilen Geliştirici / Adres</th><th>Kaynak</th><th class="num">Gönderilen Hediye</th><th class="num">Şu An Elindeki</th><th>Sonraki Davranış</th></tr>`;
@@ -518,10 +517,71 @@
       $("modeBadge").textContent = "ÖRNEK VERİ MODU"; $("modeBadge").className = "mode-badge demo";
       analyzeTransfers(DEMO_TRANSFERS, app.myWallet, app.giftVault, app.lpVault, app.vestingVault); renderAll();
     }
+    const BASE_RPCS = [
+      "https://base-rpc.publicnode.com",
+      "https://base.api.onfinality.io/public",
+      "https://8453.rpc.thirdweb.com",
+      "https://base.llamarpc.com"
+    ];
+
     async function rpcCall(method, params) {
-      const res = await fetch(BASE_RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-      const data = await res.json(); if (data.error) throw new Error(data.error.message || "RPC hatası"); return data.result;
+      let lastErr = null;
+      for (const rpc of BASE_RPCS) {
+        try {
+          const res = await fetch(rpc, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data.error) throw new Error(data.error.message || "RPC hatası");
+          return data.result;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("Tüm Base RPC uçları yanıt vermedi");
     }
+
+    async function fetchTransfersFromBlockscout(tokenAddr) {
+      const transfers = [];
+      let nextUrl = `https://base.blockscout.com/api/v2/tokens/${tokenAddr}/transfers`;
+      for (let page = 0; page < 10 && nextUrl; page++) {
+        const res = await fetch(nextUrl, { headers: { accept: "application/json" } });
+        if (!res.ok) throw new Error(`Blockscout HTTP ${res.status}`);
+        const data = await res.json();
+        for (const item of data.items || []) {
+          const from = (item.from?.hash || ZERO_ADDR).toLowerCase();
+          const to = (item.to?.hash || ZERO_ADDR).toLowerCase();
+          const decimals = Number(item.total?.decimals ?? item.token?.decimals ?? 18);
+          const rawVal = BigInt(item.total?.value || "0");
+          const scale = 10n ** BigInt(Math.max(0, decimals - 4));
+          const amount = scale > 0n ? Number(rawVal / scale) / 10_000 : Number(rawVal);
+          const ts = item.timestamp ? item.timestamp.replace("T", " ").slice(0, 16) : `Blok #${item.block_number || "-"}`;
+          transfers.push({
+            from,
+            to,
+            amount,
+            ts,
+            tx: item.transaction_hash || item.tx_hash || "",
+            note: from === ZERO_ADDR ? "Genesis Mint" : to === ZERO_ADDR ? "Kalıcı Yakım (Burn)" : "Base Mainnet Transfer"
+          });
+        }
+        if (data.next_page_params) {
+          const entries = Object.entries(data.next_page_params).filter(([, v]) => v !== null && v !== undefined);
+          nextUrl = entries.length
+            ? `https://base.blockscout.com/api/v2/tokens/${tokenAddr}/transfers?${new URLSearchParams(entries).toString()}`
+            : null;
+        } else {
+          nextUrl = null;
+        }
+      }
+      if (!transfers.length) throw new Error("Blockscout henüz transfer indekslemedi");
+      // Blockscout returns newest-first; reverse to chronological order for accurate balance replay
+      return transfers.reverse();
+    }
+
     const LIVE_BASE = {
       token: "0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b",
       giftVault: "0xa9af4c22e4ecdf6caee7be61aabd250c9d956314",
@@ -543,27 +603,35 @@
         return;
       }
       $("rpcMsg").className = "rpc-msg";
-      $("rpcMsg").textContent = "Base Mainnet RPC'den canlı Transfer ve Burn olayları okunuyor...";
+      $("rpcMsg").textContent = "Base Mainnet verileri canlı çekiliyor (Blockscout + RPC)...";
       try {
-        const latest = parseInt(await rpcCall("eth_blockNumber", []), 16);
-        const startBlock = fromBlockNum > 0 ? fromBlockNum : Math.max(0, latest - 50_000);
-        const allLogs = [];
-        for (let b = startBlock; b <= latest; b += 9_500) {
-          allLogs.push(...await rpcCall("eth_getLogs", [{
-            address: tokenAddr,
-            topics: [TRANSFER_TOPIC],
-            fromBlock: "0x" + b.toString(16),
-            toBlock: "0x" + Math.min(b + 9_499, latest).toString(16)
-          }]));
+        let parsed = [];
+        let sourceLabel = "Base Blockscout";
+        try {
+          parsed = await fetchTransfersFromBlockscout(tokenAddr);
+        } catch (bsErr) {
+          sourceLabel = "Base RPC";
+          const latest = parseInt(await rpcCall("eth_blockNumber", []), 16);
+          const requestedStart = fromBlockNum > 0 ? fromBlockNum : Math.max(0, latest - 10_000);
+          const startBlock = latest - requestedStart > 135_000 ? Math.max(0, latest - 135_000) : requestedStart;
+          const allLogs = [];
+          for (let b = startBlock; b <= latest; b += 4_500) {
+            allLogs.push(...await rpcCall("eth_getLogs", [{
+              address: tokenAddr,
+              topics: [TRANSFER_TOPIC],
+              fromBlock: "0x" + b.toString(16),
+              toBlock: "0x" + Math.min(b + 4_499, latest).toString(16)
+            }]));
+          }
+          parsed = allLogs.map((l) => ({
+            from: "0x" + l.topics[1].slice(26).toLowerCase(),
+            to: "0x" + l.topics[2].slice(26).toLowerCase(),
+            amount: Number(BigInt(l.data) / 10n ** 14n) / 10_000,
+            ts: `Blok #${parseInt(l.blockNumber, 16)}`,
+            tx: l.transactionHash,
+            note: "Base Mainnet Transfer"
+          }));
         }
-        const parsed = allLogs.map((l) => ({
-          from: "0x" + l.topics[1].slice(26).toLowerCase(),
-          to: "0x" + l.topics[2].slice(26).toLowerCase(),
-          amount: Number(BigInt(l.data) / 10n ** 14n) / 10_000,
-          ts: `Blok #${parseInt(l.blockNumber, 16)}`,
-          tx: l.transactionHash,
-          note: "Base Mainnet Transfer"
-        }));
 
         // Auto-detect founder/dev wallet from the 500k genesis mint if input was left blank
         if (!/^0x[a-fA-F0-9]{40}$/.test(myWallet)) {
@@ -592,12 +660,12 @@
         $("modeBadge").textContent = `CANLI BASE · ${parsed.length} TRANSFER`;
         $("modeBadge").className = "mode-badge";
         $("rpcMsg").className = "rpc-msg ok";
-        $("rpcMsg").textContent = `Canlı Base Mainnet: Blok #${startBlock}–#${latest} arası ${parsed.length} adet $NTCH transferi analiz edildi.`;
+        $("rpcMsg").textContent = `Canlı Base Mainnet (${sourceLabel}): ${parsed.length} adet $NTCH transferi başarıyla çekildi.`;
         analyzeTransfers(parsed, app.myWallet, giftVault, lpVault, vestingVault);
         renderAll();
       } catch (e) {
         $("rpcMsg").className = "rpc-msg err";
-        $("rpcMsg").textContent = `Base RPC hatası: ${e.message}`;
+        $("rpcMsg").textContent = `Base veri hatası: ${e.message}`;
       }
     }
     function exportCsv() {
