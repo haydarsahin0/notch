@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://notchprotocol.org">
-  <img src="web/banner-1500x500.png" alt="NOTCH ($NTCH) — On-Chain Recognition Protocol for Early GitHub Builders" width="100%" />
+  <img src="web/hero-banner.png" alt="NOTCH ($NTCH) — On-Chain Recognition Protocol for Early GitHub Builders" width="100%" />
 </a>
 
 <br/>
