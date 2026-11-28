@@ -1,0 +1,30 @@
+name: Nominate a 5–100 ★ Repo
+description: Nominate an active solo open-source repository (5–100 GitHub stars) for NOTCH ($NTCH) recognition.
+title: "[Nomination] owner/repo"
+labels: ["nomination", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NOTCH recognizes active solo open-source repositories between **5 and 100 stars** (`1 Star = 1 $NTCH`) whose maintainer has no repository above 1,000 stars.
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does this project stand out?
+      placeholder: Share a concrete technical detail you like about this repository.
+    validations:
+      required: true
+  - type: input
+    id: wallet
+    attributes:
+      label: Maintainer Base Address (optional — only if you are the maintainer)
+      placeholder: "0x..."
+    validations:
+      required: false

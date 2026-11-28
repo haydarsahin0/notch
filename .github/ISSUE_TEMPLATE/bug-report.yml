@@ -1,0 +1,23 @@
+name: Bug Report
+description: Report a bug in the Solidity contracts, badge worker, radar script, or web interface.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Smart Contracts (contracts/)
+        - Website (web/)
+        - Badge & Verifier Worker (api/)
+        - Indie Builder Radar (radar/)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Describe the issue and steps to reproduce.
+    validations:
+      required: true

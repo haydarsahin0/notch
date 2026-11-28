@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Official Website (notchprotocol.org)
+    url: https://notchprotocol.org
+    about: Tokenomics, live Base vault balances, architecture diagram, and README badge preview.
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/haydarsahin0/notch/blob/init/notch-v1/SECURITY.md
+    about: Please do not open public issues for smart contract security findings.

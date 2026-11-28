@@ -1,20 +1,18 @@
 <div align="center">
 
-<img src="web/logo.svg" alt="NOTCH ($NTCH)" width="112" height="112" />
+<a href="https://notchprotocol.org">
+  <img src="web/banner-1500x500.png" alt="NOTCH ($NTCH) — On-Chain Recognition Protocol for Early GitHub Builders" width="100%" />
+</a>
 
-# NOTCH (`$NTCH`)
-
-**An open-source Base community token built exclusively for early indie GitHub builders (`5–100 ★`).**
-
-`1 Star = 1 $NTCH` · Fixed `10,000,000` Supply · `0%` Transfer Tax · `15%` Fee Burn · Zero Presale
+<br/>
 
 [![Contracts CI](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml)
 [![Solidity 0.8.24](https://img.shields.io/badge/Solidity-0.8.24-191512?style=flat-square)](contracts/foundry.toml)
-[![Network: Base](https://img.shields.io/badge/Network-Base%20Mainnet%20(8453)-264C3A?style=flat-square)](https://base.org)
+[![Network: Base](https://img.shields.io/badge/Network-Base%20Mainnet%20(8453)-0052FF?style=flat-square)](https://base.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-B3261E?style=flat-square)](LICENSE)
 
-[**🌐 notchprotocol.org**](https://notchprotocol.org) · [**Buy `$NTCH` on Uniswap**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**GeckoTerminal**](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee) · [**Blockscout**](https://base.blockscout.com/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**BaseScan**](https://basescan.org/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b)
+[**🌐 notchprotocol.org**](https://notchprotocol.org) · [**Buy `$NTCH` on Uniswap**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**GeckoTerminal**](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee) · [**Nominate a 5–100 ★ Repo**](https://github.com/haydarsahin0/notch/issues/new?template=nominate-repo.yml)
 
 </div>
 
@@ -127,10 +125,20 @@ wrangler deploy
 
 ---
 
+## Roadmap & Open Contributions
+
+We build NOTCH in the open with the community. Want to help? Check our [`good first issue`](https://github.com/haydarsahin0/notch/labels/good%20first%20issue) list or [nominate a 5–100 ★ repo](https://github.com/haydarsahin0/notch/issues/new?template=nominate-repo.yml).
+
+- [x] Immutable 10,000,000 `$NTCH` ERC-20 + 5 Solidity vault contracts deployed & verified on Base Mainnet (`Block #63502522`)
+- [x] Live Uniswap v3 Full Range `1%` pool (`LP #6699964`) + `notchprotocol.org` HTTPS launch
+- [ ] First 50 solo GitHub builders (`5–100 ★`, maintainer `< 1,000 ★` max repo) onboarded & badged
+- [ ] Live GitHub OAuth EIP-712 self-claim worker (`api/voucher-worker.mjs`) + dark/light README SVG badge themes
+- [ ] Community-triggered first `NotchFeeSplitter` 15% permanent on-chain burn event
+
 ## Security & Contributing
 
 - Found a bug or contract vulnerability? See [SECURITY.md](SECURITY.md).
-- Want to improve the contracts, tracking panel, or badge engine? See [CONTRIBUTING.md](CONTRIBUTING.md).
+- Want to improve the contracts, badge engine, or indie radar? See [CONTRIBUTING.md](CONTRIBUTING.md) and open issues.
 
 ## Star History
 
