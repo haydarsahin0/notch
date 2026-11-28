@@ -141,7 +141,7 @@ def main() -> int:
                 "",
                 f"Been following {repo['full_name']} — really like what you're building ({desc[:90]}).",
                 "",
-                f"We started STAMP ($STMP), a small open-source builder community on Base exclusively for early indie GitHub repos (5–100 stars). Every eligible repo gets 1 STMP per star (so {stars} STMP is reserved for {repo['name']}) — no sale, no catch, just a way for small builders to discover, test, and spotlight each other's repos via staking.",
+                f"We started STAMP ($STMP), a small open-source builder community on Base exclusively for early indie GitHub repos (5–100 stars). Every eligible repo gets 1 STMP per star (so {stars} STMP is reserved for {repo['name']}) — no sale, no catch, just a way to recognize and connect small builders early.",
                 "",
                 "If you'd like to claim your stamp and hang out with other indie devs:",
                 "https://github.com/haydarsahin0/stamp",

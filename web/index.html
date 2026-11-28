@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STAMP ($STMP) — Early GitHub Builder Ledger on Base</title>
+  <title>STAMP ($STMP) — Early GitHub Builder Passport on Base</title>
   <style>
     :root {
       --paper: #f3ede2;
@@ -18,848 +18,185 @@
       --olive: #2a4d3c;
       --olive-soft: rgba(42, 77, 60, 0.12);
       --saffron: #a66d0c;
-      --saffron-soft: rgba(166, 109, 12, 0.12);
       --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
       --display: "Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       background-color: var(--paper);
-      background-image:
-        radial-gradient(rgba(26, 22, 19, 0.045) 1px, transparent 0),
-        linear-gradient(to bottom, rgba(26, 22, 19, 0.025) 1px, transparent 1px);
-      background-size: 24px 24px, 100% 32px;
+      background-image: linear-gradient(to bottom, rgba(26, 22, 19, 0.025) 1px, transparent 1px);
+      background-size: 100% 32px;
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
     }
-
-    .sheet {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 20px 64px;
-    }
-
-    /* Masthead — wide poster typography from subject */
+    .sheet { max-width: 960px; margin: 0 auto; padding: 20px 20px 64px; }
     .masthead {
       border-top: 3px solid var(--rule-strong);
       border-bottom: 3px solid var(--rule-strong);
       padding: 16px 0 14px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
-
     .masthead-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 10px;
+      font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--ink-soft);
     }
-
-    .masthead-main {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 20px;
-    }
-
-    .wordmark {
-      margin: 0;
-      font-family: var(--display);
-      font-size: clamp(52px, 10vw, 112px);
-      line-height: 0.86;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .wordmark span {
-      color: var(--stamp);
-    }
-
-    .masthead-right {
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
+    .masthead-main { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .wordmark { margin: 0; font-family: var(--display); font-size: clamp(50px, 9vw, 96px); line-height: 0.86; letter-spacing: 0.06em; text-transform: uppercase; }
+    .wordmark span { color: var(--stamp); }
     .rule-badge {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border: 2px solid var(--stamp);
-      color: var(--stamp);
-      transform: rotate(-1.5deg);
-      letter-spacing: 0.05em;
+      display: inline-block; font-family: var(--mono); font-size: 13px; font-weight: 700;
+      padding: 5px 10px; border: 2px solid var(--stamp); color: var(--stamp); transform: rotate(-1.5deg);
     }
-
-    .wallet-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
     .btn {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 9px 14px;
-      border: 2px solid var(--ink);
-      background: var(--paper-3);
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform 0.08s ease, background 0.12s ease;
+      font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 9px 14px; border: 2px solid var(--ink);
+      background: var(--paper-3); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block;
     }
-
     .btn:hover { background: var(--paper-2); }
-    .btn:active { transform: translate(1px, 1px); }
-
-    .btn-stamp {
-      background: var(--stamp);
-      border-color: var(--stamp);
-      color: #fffaf5;
+    .btn-stamp { background: var(--stamp); border-color: var(--stamp); color: #fffaf5; }
+    .btn-stamp:hover { background: #961e18; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .panel { background: var(--paper-3); border: 2px solid var(--rule-strong); padding: 22px; margin-bottom: 22px; }
+    .kicker {
+      font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--ink-soft); border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between;
     }
-    .btn-stamp:hover { background: #961e18; border-color: #961e18; }
-
-    .btn-olive {
-      background: var(--olive);
-      border-color: var(--olive);
-      color: #f6f4ee;
+    .field-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    input[type="text"] {
+      font-family: var(--mono); font-size: 13px; padding: 10px 12px;
+      border: 2px solid var(--ink); background: var(--paper); color: var(--ink); width: 100%;
     }
-    .btn-olive:hover { background: #213d30; border-color: #213d30; }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Ledger telemetry rail */
-    .telemetry {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-bottom: 2px solid var(--rule-strong);
-      margin-bottom: 26px;
-    }
-
-    .tel-cell {
-      padding: 12px 14px;
-      border-right: 1px solid var(--rule);
-    }
-    .tel-cell:last-child { border-right: none; }
-
-    .tel-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-    }
-
-    .tel-val {
-      font-family: var(--mono);
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Asymmetric main ledger desk */
-    .desk {
-      display: grid;
-      grid-template-columns: 1.05fr 1.25fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--paper-3);
-      border: 2px solid var(--rule-strong);
-      padding: 20px;
-      position: relative;
-    }
-
-    .panel-kicker {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-soft);
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .panel h2 {
-      margin: 0 0 8px;
-      font-size: 22px;
-      letter-spacing: -0.02em;
-    }
-
-    .muted {
-      color: var(--ink-soft);
-      font-size: 14px;
-      margin: 0 0 16px;
-    }
-
-    .field-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    input[type="text"], input[type="number"], select {
-      font-family: var(--mono);
-      font-size: 13px;
-      padding: 10px 12px;
-      border: 2px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      width: 100%;
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      background: #ffffff;
-    }
-
-    .presets {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .preset-chip {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 4px 8px;
-      border: 1px solid var(--rule-strong);
-      background: var(--paper);
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .preset-chip:hover { background: var(--paper-2); }
-
-    /* Passport Stamp Certificate Card */
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .preset-chip { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; }
     .passport-box {
-      border: 1px dashed var(--rule-strong);
-      background: var(--paper);
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 16px;
-      min-height: 158px;
+      border: 1px dashed var(--rule-strong); background: var(--paper);
+      padding: 18px; position: relative; overflow: hidden; margin-bottom: 16px; min-height: 148px;
     }
-
-    .passport-repo {
-      font-family: var(--mono);
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .passport-desc {
-      font-size: 13px;
-      color: var(--ink-soft);
-      margin-bottom: 12px;
-      max-width: 78%;
-    }
-
-    .passport-meta {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-
-    .passport-meta b { color: var(--ink); }
-
     .rubber-seal {
-      position: absolute;
-      right: 14px;
-      bottom: 12px;
-      border: 3px solid var(--stamp);
-      color: var(--stamp);
-      padding: 6px 10px;
-      font-family: var(--display);
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-align: center;
-      transform: rotate(-11deg) scale(1.4);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.18s ease;
-      background: rgba(243, 237, 226, 0.85);
+      position: absolute; right: 16px; bottom: 14px; border: 3px solid var(--stamp); color: var(--stamp);
+      padding: 6px 10px; font-family: var(--display); font-size: 13px; letter-spacing: 0.08em;
+      text-transform: uppercase; text-align: center; transform: rotate(-11deg) scale(1.4); opacity: 0;
+      transition: transform 0.22s ease, opacity 0.18s ease; background: rgba(243, 237, 226, 0.88);
     }
-
-    .rubber-seal.stamped {
-      opacity: 0.92;
-      transform: rotate(-9deg) scale(1);
-    }
-
-    .rubber-seal small {
-      display: block;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      margin-top: 2px;
-    }
-
-    .status-note {
-      font-family: var(--mono);
-      font-size: 12px;
-      padding: 8px 10px;
-      border-left: 3px solid var(--olive);
-      background: var(--olive-soft);
-      margin-top: 12px;
-      display: none;
-    }
-    .status-note.err {
-      border-left-color: var(--stamp);
-      background: var(--stamp-soft);
-      color: var(--stamp);
-    }
-
-    /* Staking Ledger Table */
-    .stake-controls {
-      display: grid;
-      grid-template-columns: 1.2fr 0.7fr auto;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .my-stake-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--saffron-soft);
-      border: 1px solid var(--saffron);
-      font-family: var(--mono);
-      font-size: 12px;
-      margin-bottom: 16px;
-    }
-
-    .ledger-list {
-      border-top: 2px solid var(--rule-strong);
-    }
-
-    .ledger-row {
-      display: grid;
-      grid-template-columns: 28px 1fr auto;
-      gap: 10px;
-      align-items: center;
-      padding: 11px 4px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .ledger-rank {
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--ink-soft);
-    }
-
-    .ledger-name {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .ledger-sub {
-      font-size: 12px;
-      color: var(--ink-soft);
-      margin-top: 2px;
-    }
-
-    .bar-track {
-      height: 5px;
-      background: var(--paper-2);
-      margin-top: 6px;
-      width: 100%;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--olive);
-    }
-
-    .ledger-amt {
-      text-align: right;
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .ledger-amt small {
-      display: block;
-      font-weight: 400;
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
-
-    /* Supply allocation footer strip */
-    .supply-strip {
-      margin-top: 28px;
-      border: 2px solid var(--rule-strong);
-      background: var(--paper-3);
-      padding: 18px 20px;
-    }
-
-    .supply-bar {
-      display: flex;
-      height: 18px;
-      border: 2px solid var(--ink);
-      overflow: hidden;
-      margin: 12px 0 14px;
-    }
-    .seg-claim { width: 50%; background: var(--stamp); }
-    .seg-stake { width: 25%; background: var(--olive); }
-    .seg-treasury { width: 15%; background: var(--saffron); }
-    .seg-founder { width: 10%; background: var(--ink); }
-
-    .supply-legend {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-
-    .swatch {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-
-    .mode-pill {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 3px 7px;
-      border: 1px solid var(--olive);
-      color: var(--olive);
-      background: var(--olive-soft);
-    }
-
-    @media (max-width: 860px) {
-      .masthead-main, .desk { grid-template-columns: 1fr; }
-      .masthead-right { align-items: flex-start; text-align: left; }
-      .telemetry, .supply-legend { grid-template-columns: repeat(2, 1fr); }
-      .stake-controls { grid-template-columns: 1fr; }
-    }
+    .rubber-seal.stamped { opacity: 0.92; transform: rotate(-9deg) scale(1); }
+    .rubber-seal small { display: block; font-family: var(--mono); font-size: 10px; margin-top: 2px; }
+    .supply-bar { display: flex; height: 18px; border: 2px solid var(--ink); overflow: hidden; margin: 12px 0; }
+    .supply-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-family: var(--mono); font-size: 12px; }
+    @media (max-width: 720px) { .supply-legend { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="sheet">
     <header class="masthead">
       <div class="masthead-top">
-        <span>ISSUE NO. 01 · BASE MAINNET (CHAIN 8453) · FIXED 10,000,000 SUPPLY</span>
-        <span>NO PRESALE · NO MINT FUNCTION · OPEN SOURCE</span>
+        <span>STAMP ($STMP) · BASE MAINNET (8453) · FIXED 10,000,000 SUPPLY</span>
+        <span>NO STAKING · NO MINT FUNCTION · OPEN SOURCE</span>
       </div>
       <div class="masthead-main">
         <h1 class="wordmark">STAMP<span>.</span></h1>
-        <div class="masthead-right">
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
           <div class="rule-badge">1 ★ = 1 $STMP · 5–100 ★ REPOS</div>
-          <div class="wallet-bar">
-            <span class="mode-pill" id="modePill">SANDBOX PREVIEW</span>
+          <div style="display:flex; gap:8px;">
+            <a class="btn" href="./panel.html">Takip Paneli</a>
             <button class="btn" id="connectBtn">Connect Wallet</button>
           </div>
         </div>
       </div>
     </header>
 
-    <section class="telemetry">
-      <div class="tel-cell">
-        <div class="tel-label">Fixed Supply</div>
-        <div class="tel-val">10,000,000</div>
+    <section class="panel">
+      <div class="kicker">
+        <span>BUILDER PASSPORT CLAIM</span>
+        <span>MAX 3 REPOS / GITHUB USER</span>
       </div>
-      <div class="tel-cell">
-        <div class="tel-label">Your $STMP Balance</div>
-        <div class="tel-val" id="userBalance">0 STMP</div>
+      <h2 style="margin:0 0 6px;">Claim 1 $STMP for every star on your early repo</h2>
+      <p style="margin:0 0 16px; color:var(--ink-soft); font-size:14px;">
+        Exclusively for solo GitHub developers with <strong>5 to 100 stars</strong>. No staking lockups, no presale — just a fixed-supply gift recognizing early builders.
+      </p>
+
+      <div class="field-row">
+        <input type="text" id="repoInput" value="JunLin615/os-optics" placeholder="owner/repo" />
+        <button class="btn" id="checkBtn">Check</button>
       </div>
-      <div class="tel-cell">
-        <div class="tel-label">Your Active Stake</div>
-        <div class="tel-val" id="userStaked">0 STMP</div>
+
+      <div class="presets">
+        <button class="preset-chip" data-repo="Eas00000n/claude-code-clawd-theme" data-stars="15" data-desc="Custom theme toolkit for Claude Code">★15 claude-code-clawd-theme</button>
+        <button class="preset-chip" data-repo="JunLin615/os-optics" data-stars="38" data-desc="Python optics &amp; lens simulation toolkit">★38 os-optics</button>
+        <button class="preset-chip" data-repo="JohnWangggg/magpie-muse-web" data-stars="46" data-desc="Indie web workspace for creative drafting">★46 magpie-muse-web</button>
+        <button class="preset-chip" data-repo="Liggi/lattice-app" data-stars="18" data-desc="TypeScript local-first lattice canvas">★18 lattice-app</button>
       </div>
-      <div class="tel-cell">
-        <div class="tel-label">Accrued Staking Yield</div>
-        <div class="tel-val" id="userYield">0.000 STMP</div>
+
+      <div class="passport-box">
+        <div style="font-family:var(--mono); font-size:15px; font-weight:700;" id="pRepo">JunLin615/os-optics</div>
+        <div style="font-size:13px; color:var(--ink-soft); margin:4px 0 12px; max-width:76%;" id="pDesc">Python optics &amp; lens simulation toolkit.</div>
+        <div style="display:flex; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:12px;">
+          <span>STARS: <b id="pStars">38 ★</b></span>
+          <span>GIFT: <b id="pAlloc">38 $STMP</b></span>
+          <span>STATUS: <b id="pStatus" style="color:var(--olive);">ELIGIBLE</b></span>
+        </div>
+        <div class="rubber-seal" id="rubberSeal">STAMPED<small id="sealSub">38 $STMP · BASE</small></div>
       </div>
+
+      <button class="btn btn-stamp" id="claimBtn" style="width:100%; padding:12px;">Stamp Repo &amp; Claim 38 $STMP</button>
     </section>
 
-    <main class="desk">
-      <!-- LEFT: CLAIM DESK -->
-      <section class="panel">
-        <div class="panel-kicker">
-          <span>01 / BUILDER PASSPORT CLAIM</span>
-          <span>MAX 3 REPOS / USER</span>
-        </div>
-        <h2>Claim 1 $STMP for every star</h2>
-        <p class="muted">
-          Built for early indie GitHub developers with <strong>5 to 100 stars</strong>.
-          Verify your repository to receive its exact star count in $STMP — then stake to spotlight other small builders.
-        </p>
-
-        <div class="field-row">
-          <input type="text" id="repoInput" placeholder="owner/repo (e.g. JunLin615/os-optics)" value="JunLin615/os-optics" />
-          <button class="btn" id="checkBtn">Check</button>
-        </div>
-
-        <div class="presets">
-          <button class="preset-chip" data-repo="Eas00000n/claude-code-clawd-theme" data-stars="15" data-desc="Custom theme toolkit for Claude Code">★15 claude-code-clawd-theme</button>
-          <button class="preset-chip" data-repo="JunLin615/os-optics" data-stars="38" data-desc="Python optics & lens simulation toolkit">★38 os-optics</button>
-          <button class="preset-chip" data-repo="JohnWangggg/magpie-muse-web" data-stars="46" data-desc="Indie web workspace for creative drafting">★46 magpie-muse-web</button>
-          <button class="preset-chip" data-repo="Liggi/lattice-app" data-stars="18" data-desc="TypeScript local-first lattice canvas">★18 lattice-app</button>
-        </div>
-
-        <div class="passport-box" id="passportBox">
-          <div class="passport-repo" id="pRepo">JunLin615/os-optics</div>
-          <div class="passport-desc" id="pDesc">Python optics &amp; lens simulation toolkit — active solo builder repo.</div>
-          <div class="passport-meta">
-            <span>STARS: <b id="pStars">38 ★</b></span>
-            <span>ALLOCATION: <b id="pAlloc">38 $STMP</b></span>
-            <span>STATUS: <b id="pEligible" style="color: var(--olive)">ELIGIBLE</b></span>
-          </div>
-          <div class="rubber-seal" id="rubberSeal">
-            STAMPED
-            <small id="sealSub">38 $STMP · BASE</small>
-          </div>
-        </div>
-
-        <button class="btn btn-stamp" id="claimBtn" style="width: 100%; padding: 12px;">
-          Stamp Repo &amp; Claim 38 $STMP
-        </button>
-        <div class="status-note" id="claimStatus"></div>
-      </section>
-
-      <!-- RIGHT: REPO SPOTLIGHT STAKING -->
-      <section class="panel">
-        <div class="panel-kicker">
-          <span>02 / REPO SPOTLIGHT STAKING</span>
-          <span>0 LOCKUP · 2.5M REWARD POOL</span>
-        </div>
-        <h2>Stake $STMP to spotlight an indie repo</h2>
-        <p class="muted">
-          Stake your $STMP behind any small builder's repo you want the community to discover.
-          You earn pro-rata pool rewards while boosting them on the weekly ledger, and you can unstake anytime.
-        </p>
-
-        <div class="stake-controls">
-          <select id="stakeTarget"></select>
-          <input type="number" id="stakeAmount" min="1" step="1" placeholder="STMP" value="15" />
-          <button class="btn btn-olive" id="stakeBtn">Stake</button>
-        </div>
-
-        <div class="my-stake-strip">
-          <span id="stakeSummary">No active stake yet. Claim a repo first to try staking.</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn" id="harvestBtn" style="padding:5px 9px;">Harvest</button>
-            <button class="btn" id="unstakeBtn" style="padding:5px 9px;">Unstake All</button>
-          </div>
-        </div>
-
-        <div class="ledger-list" id="ledgerList"></div>
-      </section>
-    </main>
-
-    <section class="supply-strip">
-      <div class="panel-kicker" style="margin-bottom:6px;">
-        <span>03 / FIXED 10,000,000 $STMP GENESIS LEDGER</span>
-        <span>CONTRACT MINT FUNCTION: NONE</span>
-      </div>
-      <div class="supply-bar" aria-label="10M STMP Supply Allocation">
-        <div class="seg-claim" title="50% Star Claim Vault (5,000,000 STMP)"></div>
-        <div class="seg-stake" title="25% Staking & Spotlight Pool (2,500,000 STMP)"></div>
-        <div class="seg-treasury" title="15% Community Treasury (1,500,000 STMP)"></div>
-        <div class="seg-founder" title="10% 12-Month Linear Founder Vesting (1,000,000 STMP)"></div>
+    <section class="panel">
+      <div class="kicker"><span>FIXED 10,000,000 $STMP GENESIS DISTRIBUTION</span><span>ZERO STAKING · ZERO INFLATION</span></div>
+      <div class="supply-bar">
+        <div style="width:65%; background:var(--stamp);"></div>
+        <div style="width:25%; background:var(--ink);"></div>
+        <div style="width:10%; background:var(--saffron);"></div>
       </div>
       <div class="supply-legend">
-        <div><span class="swatch" style="background:var(--stamp)"></span><b>5,000,000 (50%)</b><br/>Star Claim Vault (5–100★)</div>
-        <div><span class="swatch" style="background:var(--olive)"></span><b>2,500,000 (25%)</b><br/>Staking &amp; Spotlight Pool</div>
-        <div><span class="swatch" style="background:var(--saffron)"></span><b>1,500,000 (15%)</b><br/>Community Treasury</div>
-        <div><span class="swatch" style="background:var(--ink)"></span><b>1,000,000 (10%)</b><br/>12-Month Founder Vesting</div>
+        <div><b>6,500,000 (65%)</b><br/>StarClaim Vault (5–100★)</div>
+        <div><b>2,500,000 (25%)</b><br/>Community &amp; Direct Gifts Wallet</div>
+        <div><b>1,000,000 (10%)</b><br/>12-Month Linear Founder Vesting</div>
       </div>
     </section>
   </div>
-
   <script>
-    // Populate after running `forge script script/DeployBase.s.sol --rpc-url base --broadcast`
-    const CONFIG = {
-      CHAIN_ID_HEX: "0x2105", // Base Mainnet (8453)
-      STAR_CLAIM_ADDRESS: "",
-      REPO_STAKING_ADDRESS: "",
-      VERIFIER_API_URL: ""
-    };
-
-    const state = {
-      wallet: null,
-      balance: 0,
-      staked: 0,
-      stakedRepoId: null,
-      accruedYield: 0,
-      claimedRepos: new Set(),
-      selectedRepo: {
-        repoId: 1416884951,
-        name: "JunLin615/os-optics",
-        stars: 38,
-        desc: "Python optics & lens simulation toolkit — active solo builder repo."
-      },
-      spotlightRepos: [
-        { repoId: 1416728848, name: "JohnWangggg/magpie-muse-web", stars: 46, staked: 420, desc: "Indie web workspace for creative drafting" },
-        { repoId: 1416884951, name: "JunLin615/os-optics", stars: 38, staked: 315, desc: "Python optics & lens simulation toolkit" },
-        { repoId: 1389756422, name: "Liggi/lattice-app", stars: 18, staked: 210, desc: "TypeScript local-first lattice canvas" },
-        { repoId: 1471452881, name: "Eas00000n/claude-code-clawd-theme", stars: 15, staked: 165, desc: "Custom theme toolkit for Claude Code" },
-        { repoId: 1360200543, name: "figueiredoluiz/cuke-dedup", stars: 7, staked: 94, desc: "Rust deduplication utility for Cucumber specs" }
-      ]
-    };
-
+    const claimed = new Set();
+    let cur = { name: "JunLin615/os-optics", stars: 38, desc: "Python optics & lens simulation toolkit." };
     const $ = (id) => document.getElementById(id);
-
     function render() {
-      $("userBalance").textContent = `${state.balance.toFixed(state.balance % 1 ? 2 : 0)} STMP`;
-      $("userStaked").textContent = `${state.staked} STMP`;
-      $("userYield").textContent = `${state.accruedYield.toFixed(3)} STMP`;
-
-      const r = state.selectedRepo;
-      const eligible = r.stars >= 5 && r.stars <= 100;
-      const already = state.claimedRepos.has(r.name);
-
-      $("pRepo").textContent = r.name;
-      $("pDesc").textContent = r.desc;
-      $("pStars").textContent = `${r.stars} ★`;
-      $("pAlloc").textContent = eligible ? `${r.stars} $STMP` : "0 $STMP";
-      $("pEligible").textContent = already ? "ALREADY STAMPED" : eligible ? "ELIGIBLE (5–100 ★)" : "OUT OF RANGE";
-      $("pEligible").style.color = already ? "var(--saffron)" : eligible ? "var(--olive)" : "var(--stamp)";
-      $("sealSub").textContent = `${r.stars} $STMP · BASE`;
-      $("rubberSeal").classList.toggle("stamped", already);
-
-      $("claimBtn").disabled = !eligible || already;
-      $("claimBtn").textContent = already
-        ? `Stamped (${r.stars} $STMP Claimed)`
-        : eligible
-          ? `Stamp Repo & Claim ${r.stars} $STMP`
-          : `Requires 5–100 Stars (Current: ${r.stars} ★)`;
-
-      // Populate stake dropdown
-      const sel = $("stakeTarget");
-      const currentVal = sel.value;
-      sel.innerHTML = state.spotlightRepos
-        .map((x) => `<option value="${x.repoId}">${x.name} (★${x.stars})</option>`)
-        .join("");
-      if (currentVal) sel.value = currentVal;
-
-      if (state.staked > 0) {
-        const target = state.spotlightRepos.find((x) => x.repoId === state.stakedRepoId);
-        $("stakeSummary").textContent = `Staking ${state.staked} STMP on ${target ? target.name : "pool"} · 0 lockup`;
-      } else {
-        $("stakeSummary").textContent = state.balance > 0
-          ? `You have ${Math.floor(state.balance)} STMP ready to stake on an indie repo.`
-          : "No active stake yet. Claim a repo first to try staking.";
-      }
-
-      // Render sorted spotlight ledger
-      const sorted = [...state.spotlightRepos].sort((a, b) => b.staked - a.staked);
-      const maxStake = Math.max(...sorted.map((x) => x.staked), 1);
-      $("ledgerList").innerHTML = sorted
-        .map((item, i) => {
-          const pct = Math.round((item.staked / maxStake) * 100);
-          const mine = state.stakedRepoId === item.repoId && state.staked > 0 ? " · YOUR SPOTLIGHT" : "";
-          return `
-            <div class="ledger-row">
-              <div class="ledger-rank">#${i + 1}</div>
-              <div>
-                <div class="ledger-name">${item.name}${mine}</div>
-                <div class="ledger-sub">${item.desc}</div>
-                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-              </div>
-              <div class="ledger-amt">
-                ${item.staked} STMP
-                <small>★${item.stars} repo</small>
-              </div>
-            </div>`;
-        })
-        .join("");
+      const ok = cur.stars >= 5 && cur.stars <= 100;
+      const done = claimed.has(cur.name);
+      $("pRepo").textContent = cur.name;
+      $("pDesc").textContent = cur.desc;
+      $("pStars").textContent = `${cur.stars} ★`;
+      $("pAlloc").textContent = ok ? `${cur.stars} $STMP` : "0 $STMP";
+      $("pStatus").textContent = done ? "STAMPED" : ok ? "ELIGIBLE (5–100★)" : "OUT OF RANGE";
+      $("sealSub").textContent = `${cur.stars} $STMP · BASE`;
+      $("rubberSeal").classList.toggle("stamped", done);
+      $("claimBtn").disabled = !ok || done;
+      $("claimBtn").textContent = done ? `Stamped (${cur.stars} $STMP Claimed)` : ok ? `Stamp Repo & Claim ${cur.stars} $STMP` : "Requires 5–100 Stars";
     }
-
-    function showNote(text, isErr = false) {
-      const el = $("claimStatus");
-      el.textContent = text;
-      el.className = "status-note" + (isErr ? " err" : "");
-      el.style.display = "block";
-    }
-
-    async function checkLiveRepo(fullName) {
-      const clean = fullName.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/$/, "");
-      if (!/^[^/]+\/[^/]+$/.test(clean)) {
-        showNote("Enter a valid owner/repo (e.g. JunLin615/os-optics).", true);
-        return;
-      }
-      // Check presets first for instant offline/sandbox behavior
-      const found = state.spotlightRepos.find((x) => x.name.toLowerCase() === clean.toLowerCase());
+    document.querySelectorAll(".preset-chip").forEach((b) => b.addEventListener("click", () => {
+      $("repoInput").value = b.dataset.repo;
+      cur = { name: b.dataset.repo, stars: Number(b.dataset.stars), desc: b.dataset.desc };
+      render();
+    }));
+    $("checkBtn").addEventListener("click", async () => {
+      const clean = $("repoInput").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/$/, "");
       try {
         const res = await fetch(`https://api.github.com/repos/${clean}`);
-        if (res.ok) {
-          const data = await res.json();
-          state.selectedRepo = {
-            repoId: data.id,
-            name: data.full_name,
-            stars: data.stargazers_count,
-            desc: data.description || "Public GitHub repository"
-          };
-          showNote(`Live GitHub check: ${data.full_name} has ${data.stargazers_count} stars.`);
-          render();
-          return;
-        }
+        if (res.ok) { const d = await res.json(); cur = { name: d.full_name, stars: d.stargazers_count, desc: d.description || "GitHub repo" }; render(); return; }
       } catch (_) {}
-
-      if (found) {
-        state.selectedRepo = { ...found };
-        showNote(`Loaded snapshot for ${found.name} (${found.stars} stars).`);
-      } else {
-        const hashStars = 7 + (clean.length * 7) % 85;
-        state.selectedRepo = {
-          repoId: Date.now() % 100000000,
-          name: clean,
-          stars: hashStars,
-          desc: "Sandbox preview lookup (connect GitHub OAuth verifier in production)."
-        };
-        showNote(`Sandbox preview: simulated ${hashStars} stars for ${clean}.`);
-      }
-      render();
-    }
-
-    $("checkBtn").addEventListener("click", () => checkLiveRepo($("repoInput").value));
-    $("repoInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") checkLiveRepo($("repoInput").value);
-    });
-
-    document.querySelectorAll(".preset-chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        $("repoInput").value = btn.dataset.repo;
-        state.selectedRepo = {
-          repoId: Math.floor(Math.random() * 1e9),
-          name: btn.dataset.repo,
-          stars: Number(btn.dataset.stars),
-          desc: btn.dataset.desc
-        };
-        $("claimStatus").style.display = "none";
-        render();
-      });
-    });
-
-    $("claimBtn").addEventListener("click", () => {
-      const r = state.selectedRepo;
-      if (r.stars < 5 || r.stars > 100 || state.claimedRepos.has(r.name)) return;
-      state.claimedRepos.add(r.name);
-      state.balance += r.stars;
-      if (!state.spotlightRepos.some((x) => x.name === r.name)) {
-        state.spotlightRepos.push({ repoId: r.repoId, name: r.name, stars: r.stars, staked: 0, desc: r.desc });
-      }
-      $("stakeAmount").value = Math.max(1, Math.floor(state.balance));
-      showNote(`Stamped ${r.name}! +${r.stars} $STMP credited (1 ★ = 1 $STMP).`);
+      cur = { name: clean, stars: 7 + (clean.length * 7) % 85, desc: "Preview lookup" };
       render();
     });
-
-    $("stakeBtn").addEventListener("click", () => {
-      const amt = Math.floor(Number($("stakeAmount").value));
-      const targetId = Number($("stakeTarget").value);
-      if (!amt || amt <= 0 || amt > state.balance) {
-        showNote("Claim a repo first or enter an amount within your $STMP balance.", true);
-        return;
-      }
-      if (state.staked > 0 && state.stakedRepoId !== targetId) {
-        const old = state.spotlightRepos.find((x) => x.repoId === state.stakedRepoId);
-        const next = state.spotlightRepos.find((x) => x.repoId === targetId);
-        if (old) old.staked -= state.staked;
-        if (next) next.staked += state.staked;
-      }
-      state.balance -= amt;
-      state.staked += amt;
-      state.stakedRepoId = targetId;
-      const target = state.spotlightRepos.find((x) => x.repoId === targetId);
-      if (target) target.staked += amt;
-      showNote(`Staked ${amt} $STMP spotlighting ${target ? target.name : "repo"}.`);
-      render();
-    });
-
-    $("harvestBtn").addEventListener("click", () => {
-      if (state.accruedYield <= 0) return;
-      state.balance += state.accruedYield;
-      showNote(`Harvested +${state.accruedYield.toFixed(3)} $STMP staking rewards.`);
-      state.accruedYield = 0;
-      render();
-    });
-
-    $("unstakeBtn").addEventListener("click", () => {
-      if (state.staked <= 0) return;
-      const target = state.spotlightRepos.find((x) => x.repoId === state.stakedRepoId);
-      if (target) target.staked = Math.max(0, target.staked - state.staked);
-      state.balance += state.staked;
-      showNote(`Unstaked ${state.staked} $STMP immediately (0 lockup).`);
-      state.staked = 0;
-      state.stakedRepoId = null;
-      render();
-    });
-
+    $("claimBtn").addEventListener("click", () => { claimed.add(cur.name); render(); });
     $("connectBtn").addEventListener("click", async () => {
-      if (!window.ethereum) {
-        showNote("No browser wallet detected — running in interactive Sandbox Preview mode.");
-        return;
-      }
-      try {
-        const [addr] = await window.ethereum.request({ method: "eth_requestAccounts" });
-        state.wallet = addr;
-        $("connectBtn").textContent = `${addr.slice(0, 6)}...${addr.slice(-4)}`;
-        try {
-          await window.ethereum.request({
-            method: "wallet_switchEthereumChain",
-            params: [{ chainId: CONFIG.CHAIN_ID_HEX }]
-          });
-        } catch (_) {}
-        $("modePill").textContent = CONFIG.STAR_CLAIM_ADDRESS ? "BASE MAINNET" : "WALLET READY · PRE-DEPLOY";
-      } catch (err) {
-        showNote(`Wallet connection cancelled.`, true);
-      }
+      if (!window.ethereum) return;
+      const [a] = await window.ethereum.request({ method: "eth_requestAccounts" });
+      $("connectBtn").textContent = `${a.slice(0, 6)}...${a.slice(-4)}`;
     });
-
-    // Live simulated epoch yield tick when staked in sandbox mode
-    setInterval(() => {
-      if (state.staked > 0) {
-        state.accruedYield += state.staked * 0.00025;
-        $("userYield").textContent = `${state.accruedYield.toFixed(3)} STMP`;
-      }
-    }, 1000);
-
     render();
   </script>
 </body>

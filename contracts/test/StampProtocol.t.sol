@@ -4,17 +4,15 @@ pragma solidity ^0.8.24;
 import {Test} from "forge-std/Test.sol";
 import {StampToken} from "../src/StampToken.sol";
 import {StarClaim} from "../src/StarClaim.sol";
-import {RepoStaking} from "../src/RepoStaking.sol";
 import {FounderVesting} from "../src/FounderVesting.sol";
 
 contract StampProtocolTest is Test {
     StampToken public token;
     StarClaim public claim;
-    RepoStaking public staking;
     FounderVesting public vesting;
 
     address public owner = makeAddr("owner");
-    address public treasury = makeAddr("treasury");
+    address public communityWallet = makeAddr("communityWallet");
     address public founder = makeAddr("founder");
     address public alice = makeAddr("alice");
     address public bob = makeAddr("bob");
@@ -27,19 +25,15 @@ contract StampProtocolTest is Test {
 
         vm.startPrank(owner);
         claim = new StarClaim(owner, verifier);
-        staking = new RepoStaking(owner);
         vesting = new FounderVesting(founder, uint64(block.timestamp));
 
         token = new StampToken(
             address(claim),
-            address(staking),
-            treasury,
+            communityWallet,
             address(vesting)
         );
 
         claim.setToken(address(token));
-        staking.setToken(address(token));
-        staking.startRewardEpoch(625_000 ether, 90 days);
         vm.stopPrank();
     }
 
@@ -69,9 +63,8 @@ contract StampProtocolTest is Test {
 
     function test_FixedSupplyAndGenesisSplit() public view {
         assertEq(token.totalSupply(), 10_000_000 ether);
-        assertEq(token.balanceOf(address(claim)), 5_000_000 ether);
-        assertEq(token.balanceOf(address(staking)), 2_500_000 ether);
-        assertEq(token.balanceOf(treasury), 1_500_000 ether);
+        assertEq(token.balanceOf(address(claim)), 6_500_000 ether);
+        assertEq(token.balanceOf(communityWallet), 2_500_000 ether);
         assertEq(token.balanceOf(address(vesting)), 1_000_000 ether);
     }
 
@@ -113,49 +106,23 @@ contract StampProtocolTest is Test {
         }
         assertEq(token.balanceOf(alice), 30 ether);
 
-        // Duplicate repoId reverts
         bytes memory dupSig = _signVoucher(bob, 2002, 60001, 10, deadline);
         vm.prank(bob);
         vm.expectRevert(abi.encodeWithSelector(StarClaim.RepoAlreadyClaimed.selector, 60001));
         claim.claim(2002, 60001, 10, deadline, dupSig);
 
-        // 4th repo by same GitHub user reverts
         bytes memory fourthSig = _signVoucher(alice, 1001, 60004, 10, deadline);
         vm.prank(alice);
         vm.expectRevert(abi.encodeWithSelector(StarClaim.UserClaimLimitReached.selector, 1001));
         claim.claim(1001, 60004, 10, deadline, fourthSig);
     }
 
-    function test_StakeSpotlightSwitchAndEarnRewards() public {
-        uint256 deadline = block.timestamp + 1 hours;
-        bytes memory sig = _signVoucher(alice, 1001, 70001, 100, deadline);
-        vm.prank(alice);
-        claim.claim(1001, 70001, 100, deadline, sig);
+    function test_DirectGiftTransferFromCommunityWallet() public {
+        vm.prank(communityWallet);
+        token.transfer(bob, 38 ether);
 
-        // Alice stakes 100 STMP spotlighting Bob's indie repo (70002)
-        vm.startPrank(alice);
-        token.approve(address(staking), 100 ether);
-        staking.stake(100 ether, 70002);
-        assertEq(staking.repoSpotlightStake(70002), 100 ether);
-
-        // Switch spotlight to repo 70003
-        staking.switchSpotlight(70003);
-        assertEq(staking.repoSpotlightStake(70002), 0);
-        assertEq(staking.repoSpotlightStake(70003), 100 ether);
-
-        // Advance 1 day and claim staking rewards
-        vm.warp(block.timestamp + 1 days);
-        uint256 pending = staking.earned(alice);
-        assertGt(pending, 0);
-
-        staking.claimRewards();
-        assertEq(token.balanceOf(alice), pending);
-
-        // Instant unstake (zero lockup)
-        staking.unstake(100 ether);
-        assertEq(staking.repoSpotlightStake(70003), 0);
-        assertEq(token.balanceOf(alice), pending + 100 ether);
-        vm.stopPrank();
+        assertEq(token.balanceOf(bob), 38 ether);
+        assertEq(token.balanceOf(communityWallet), 2_500_000 ether - 38 ether);
     }
 
     function test_FounderVestingUnlocksLinearlyOverOneYear() public {
