@@ -191,17 +191,26 @@ export default {
     // 1. Public Config & Health
     if (url.pathname === "/api/config" && request.method === "GET") {
       let verifierAddress = null;
-      try {
-        if (verifierPk) {
-          verifierAddress = privateKeyToAccount(verifierPk).address;
+      let verifierStatus = "missing_VERIFIER_PRIVATE_KEY_secret";
+      if (verifierPk) {
+        if (!/^0x[0-9a-fA-F]{64}$/.test(verifierPk)) {
+          verifierStatus = `invalid_key_length_${verifierPk.length}_expected_66`;
+        } else {
+          try {
+            verifierAddress = privateKeyToAccount(verifierPk).address;
+            verifierStatus = "ok";
+          } catch (err) {
+            verifierStatus = `signer_error_${err?.name || "unknown"}`;
+          }
         }
-      } catch (_) {}
+      }
       return json(
         {
           ready: Boolean(ghClientId && ghClientSecret && verifierAddress),
           githubClientId: ghClientId || null,
           vaultAddress,
           verifierAddress,
+          verifierStatus,
           chainId,
           rules: {
             minStars: MIN_STARS,
