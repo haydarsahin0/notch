@@ -131,6 +131,16 @@ wrangler deploy
 - Found a bug or contract vulnerability? See [SECURITY.md](SECURITY.md).
 - Want to improve the contracts, tracking panel, or badge engine? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Star History
+
+<a href="https://star-history.com/#haydarsahin0/notch&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date" />
+ </picture>
+</a>
+
 ## License
 
 Released under the [MIT License](LICENSE).
