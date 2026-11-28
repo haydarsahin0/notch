@@ -14,7 +14,7 @@
 [![Network: Base](https://img.shields.io/badge/Network-Base%20Mainnet%20(8453)-264C3A?style=flat-square)](https://base.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-B3261E?style=flat-square)](LICENSE)
 
-[**Live Site & README Badge**](https://haydarsahin0.github.io/notch/) · [**Buy `$NTCH` on Uniswap**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**Blockscout**](https://base.blockscout.com/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**BaseScan**](https://basescan.org/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b)
+[**Live Site & README Badge**](https://notchprotocol.org/) · [**Buy `$NTCH` on Uniswap**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**Blockscout**](https://base.blockscout.com/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**BaseScan**](https://basescan.org/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b)
 
 </div>
 
@@ -96,7 +96,7 @@ Every anti-rug and fairness guarantee is enforced directly in Solidity rather th
 
 ## What's Inside This Repo
 
-1. **Public Site, Tokenomics & Live README Badge** ([`web/index.html`](web/index.html) → [Live](https://haydarsahin0.github.io/notch/))
+1. **Public Site, Tokenomics & Live README Badge** ([`web/index.html`](web/index.html) → [Live](https://notchprotocol.org/))
    - Manifesto, immutable `10,000,000 $NTCH` tokenomics, Solidity security proofs, live Base Mainnet registry, 1-click wallet import, and archival SVG badge generator (`NOTCHED AT ★38 · 38 $NTCH`).
 2. **Auditable Solidity Smart Contracts & Foundry Suite** ([`contracts/src/`](contracts/src/))
    - All 5 protocol contracts + [`NotchGenesisFactory.sol`](contracts/src/NotchGenesisFactory.sol) compiled and tested on every commit in GitHub Actions with OpenZeppelin v5.1.0.
