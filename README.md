@@ -6,13 +6,15 @@
 
 <br/>
 
+[![NOTCH Live Badge](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?theme=dark)](https://notchprotocol.org/#passport)
+
 [![Contracts CI](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml)
 [![Solidity 0.8.24](https://img.shields.io/badge/Solidity-0.8.24-191512?style=flat-square)](contracts/foundry.toml)
 [![Network: Base](https://img.shields.io/badge/Network-Base%20Mainnet%20(8453)-0052FF?style=flat-square)](https://base.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-B3261E?style=flat-square)](LICENSE)
 
-[**🌐 notchprotocol.org**](https://notchprotocol.org) · [**Buy `$NTCH` on Uniswap**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**GeckoTerminal**](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee) · [**Nominate a 5–100 ★ Repo**](https://github.com/haydarsahin0/notch/issues/new?template=nominate-repo.yml)
+[**🌐 notchprotocol.org**](https://notchprotocol.org) · [**Claim Your 5–100 ★ `$NTCH`**](https://notchprotocol.org/#passport) · [**Buy `$NTCH` on Uniswap**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**GeckoTerminal**](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee)
 
 </div>
 
@@ -125,14 +127,25 @@ wrangler deploy
 
 ---
 
+## Archival README SVG Badge
+
+Every notched repository gets a live archival SVG badge hosted on `api.notchprotocol.org` (supports both `?theme=light` and `?theme=dark`):
+
+| Theme | Live Preview | Markdown |
+|---|---|---|
+| **Archival Paper (Light)** | [![NOTCH Light](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=light)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38)](https://notchprotocol.org)`` |
+| **Obsidian (Dark)** | [![NOTCH Dark](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=dark)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38&theme=dark)](https://notchprotocol.org)`` |
+
+---
+
 ## Roadmap & Open Contributions
 
-We build NOTCH in the open with the community. Want to help? Check our [`good first issue`](https://github.com/haydarsahin0/notch/labels/good%20first%20issue) list or [nominate a 5–100 ★ repo](https://github.com/haydarsahin0/notch/issues/new?template=nominate-repo.yml).
+We build NOTCH in the open with the community. Want to help? Check our [`good first issue`](https://github.com/haydarsahin0/notch/labels/good%20first%20issue) list or [claim your 5–100 ★ repo live](https://notchprotocol.org/#passport).
 
 - [x] Immutable 10,000,000 `$NTCH` ERC-20 + 5 Solidity vault contracts deployed & verified on Base Mainnet (`Block #63502522`)
 - [x] Live Uniswap v3 Full Range `1%` pool (`LP #6699964`) + `notchprotocol.org` HTTPS launch
+- [x] Live GitHub OAuth EIP-712 self-claim worker (`api.notchprotocol.org`) + dark/light README SVG badge themes
 - [ ] First 50 solo GitHub builders (`5–100 ★`, maintainer `< 1,000 ★` max repo) onboarded & badged
-- [ ] Live GitHub OAuth EIP-712 self-claim worker (`api/voucher-worker.mjs`) + dark/light README SVG badge themes
 - [ ] Community-triggered first `NotchFeeSplitter` 15% permanent on-chain burn event
 
 ## Security & Contributing
