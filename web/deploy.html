@@ -444,6 +444,18 @@
       } catch (_) {}
     };
 
+    const CREATE2_DEPLOYER = "0x4e59b44847b379578588920cA78FbF26c0B4956C";
+
+    function padAddress32(addr) {
+      return addr.replace(/^0x/i, "").toLowerCase().padStart(64, "0");
+    }
+
+    function randomSalt32() {
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
     async function deployNow() {
       const provider = getProvider();
       const net = NETWORKS[selectedNet];
@@ -452,15 +464,17 @@
       try {
         await ensureChain(provider, net);
         $("deployBtn").disabled = true;
-        setStatus("deployStatus", "Coinbase Wallet onay penceresi açılıyor... İşlemi onayla (~1–2 $ gas).", "warn");
+        setStatus("deployStatus", "Coinbase Wallet onay penceresi açılıyor (Base CREATE2)... İşlemi onayla (~1–2 $ gas).", "warn");
 
-        // 4 address(0) constructor args -> all default to connected Coinbase Wallet address
-        const zeroArgs = "0".repeat(64 * 4);
-        const deployData = factoryBytecode + zeroArgs;
+        // Constructor args: (initialOwner = connectedAccount, 0, 0, 0, 0)
+        // Sent via Base's canonical CREATE2 deployer so Coinbase Smart Wallet & EOA both work 100%!
+        const encodedArgs = padAddress32(connectedAccount) + "0".repeat(64 * 4);
+        const saltHex = randomSalt32();
+        const calldata = "0x" + saltHex + factoryBytecode.replace(/^0x/i, "") + encodedArgs;
 
         const txHash = await provider.request({
           method: "eth_sendTransaction",
-          params: [{ from: connectedAccount, data: deployData }]
+          params: [{ from: connectedAccount, to: CREATE2_DEPLOYER, data: calldata }]
         });
 
         setStatus(

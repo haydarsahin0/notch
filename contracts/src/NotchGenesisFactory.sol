@@ -7,14 +7,11 @@ import {LiquidityTrancheVault} from "./LiquidityTrancheVault.sol";
 import {NotchFeeSplitter} from "./NotchFeeSplitter.sol";
 import {FounderVesting} from "./FounderVesting.sol";
 
-/// @title NotchGenesisFactory — One-click mobile/browser wallet deployer for the entire NOTCH ($NTCH) suite.
-/// @notice Deployable directly from Coinbase Wallet / Rabby / MetaMask in ONE transaction (~$1–2 gas on Base):
-///           - NotchToken (10,000,000 fixed supply)
-///           - BuilderGiftVault (3,000,000 NTCH — 30%)
-///           - LiquidityTrancheVault (5,000,000 NTCH — 50%, 10 x 500k tranches, 48h timelock + 30d cooldown)
-///           - FounderVesting (1,000,000 NTCH — 10%, 12-month linear vesting)
-///           - NotchFeeSplitter (15% permanent NTCH burn / 85% fee wallet)
-///           - Sends 500,000 NTCH (5% Genesis LP) + 500,000 NTCH (5% Dev Wallet) = 1,000,000 NTCH to deployer wallet.
+/// @title NotchGenesisFactory — One-click EOA + Smart Wallet (CREATE2) deployer for NOTCH ($NTCH).
+/// @notice Compatible with BOTH standard EOA wallets AND ERC-4337 Smart Wallets (Coinbase Smart Wallet)
+///         via Base's canonical CREATE2 deployer (0x4e59b44847b379578588920cA78FbF26c0B4956C).
+///         Pass `initialOwner` explicitly when deploying via CREATE2 so ownership and the 1,000,000 NTCH
+///         initial allocation (5% Genesis LP + 5% Dev Wallet) go straight to your wallet.
 contract NotchGenesisFactory {
     NotchToken public immutable token;
     BuilderGiftVault public immutable giftVault;
@@ -30,14 +27,16 @@ contract NotchGenesisFactory {
         address feeSplitter
     );
 
-    /// @notice Pass `address(0)` for any address to default it to `msg.sender`.
+    /// @notice Pass `initialOwner` (required when deploying via CREATE2 proxy; defaults to msg.sender if 0).
+    ///         Pass `address(0)` for any other role to default it to `owner`.
     constructor(
+        address initialOwner,
         address verifierAddress,
         address genesisLpWallet,
         address feeRecipient,
         address buybackReserve
     ) {
-        address owner = msg.sender;
+        address owner = initialOwner == address(0) ? msg.sender : initialOwner;
         address verifier = verifierAddress == address(0) ? owner : verifierAddress;
         address lpWallet = genesisLpWallet == address(0) ? owner : genesisLpWallet;
         address feeWallet = feeRecipient == address(0) ? owner : feeRecipient;

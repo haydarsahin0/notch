@@ -181,6 +181,7 @@ contract NotchProtocolTest is Test {
         address coinbaseUser = makeAddr("coinbaseUser");
         vm.prank(coinbaseUser);
         NotchGenesisFactory factory = new NotchGenesisFactory(
+            coinbaseUser,
             address(0),
             address(0),
             address(0),
@@ -198,5 +199,32 @@ contract NotchProtocolTest is Test {
         vm.prank(coinbaseUser);
         gv.giftToBuilder(bob, 3003, 99001, 25);
         assertEq(factory.token().balanceOf(bob), 25 ether);
+    }
+
+    function test_SmartWalletCreate2ProxyDeploy() public {
+        address smartWallet = makeAddr("coinbaseSmartWallet");
+        address create2Proxy = 0x4e59b44847b379578588920cA78FbF26c0B4956C;
+
+        bytes32 salt = keccak256("notch-test-salt-1");
+        bytes memory initcode = abi.encodePacked(
+            type(NotchGenesisFactory).creationCode,
+            abi.encode(smartWallet, address(0), address(0), address(0), address(0))
+        );
+
+        vm.prank(smartWallet);
+        (bool ok, bytes memory ret) = create2Proxy.call(abi.encodePacked(salt, initcode));
+        assertTrue(ok);
+        assertEq(ret.length, 20);
+
+        address deployedFactoryAddr;
+        assembly {
+            deployedFactoryAddr := shr(96, mload(add(ret, 32)))
+        }
+        NotchGenesisFactory factory = NotchGenesisFactory(deployedFactoryAddr);
+
+        assertEq(factory.token().balanceOf(smartWallet), 1_000_000 ether);
+        assertEq(factory.giftVault().owner(), smartWallet);
+        assertEq(factory.lpVault().owner(), smartWallet);
+        assertEq(factory.feeSplitter().owner(), smartWallet);
     }
 }
