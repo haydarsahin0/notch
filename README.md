@@ -1,90 +1,135 @@
+<div align="center">
+
+<img src="web/logo.svg" alt="NOTCH ($NTCH)" width="112" height="112" />
+
 # NOTCH (`$NTCH`)
 
-**An open-source Base community token built for early indie GitHub builders (5–100 stars).**
+**An open-source Base community token built exclusively for early indie GitHub builders (`5–100 ★`).**
 
-- **Fixed Initial Supply:** `10,000,000 NTCH` minted once at deployment. Zero `mint()` function, zero transfer tax (100% Uniswap v3 safe), `ERC20Burnable`.
-- **Builder Gift Rule (`30%`):** `1 ★ = 1 $NTCH` for original, public, solo-developer GitHub repositories with **5 to 100 stars** (max 3 repos per GitHub user, once per immutable `repoId`, daily vault cap `5,000 NTCH`, founder self-withdrawal blocked on-chain).
-- **Democratic Liquidity (`60%`):** `5%` opens the initial Uniswap v3 `1%` fee pool; `55%` is locked in `LiquidityTrancheVault` (max `500k NTCH` per 30 days, mandatory **48-hour public timelock**, strictly to the whitelisted LP manager — never dumped into spot bids).
-- **15% Fee Burn / 85% Fee Wallet (`NotchFeeSplitter`):** `15%` of collected Uniswap v3 `$NTCH` pool fees are permanently burned on-chain; `85%` go to the configured fee wallet.
-- **Live GitHub README Badge:** Every notched repository gets an archival SVG badge (`NOTCHED AT ★38 · 38 $NTCH`) served from `/badge/:owner/:repo.svg`.
-- **On-Chain Holder & Buy/Sell Panel:** [`web/panel.html`](web/panel.html) reads Base Mainnet `Transfer` events via public RPC (0 cost) to track your wallet, every gifted repo, live burns, who accumulated more (`+`), and who sold (`-`).
+`1 Star = 1 $NTCH` · Fixed `10,000,000` Supply · `0%` Transfer Tax · `15%` Fee Burn · Zero Presale
 
----
+[![Contracts CI](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml)
+[![Solidity 0.8.24](https://img.shields.io/badge/Solidity-0.8.24-191512?style=flat-square)](contracts/foundry.toml)
+[![Network: Base](https://img.shields.io/badge/Network-Base%20Mainnet%20(8453)-264C3A?style=flat-square)](https://base.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-B3261E?style=flat-square)](LICENSE)
 
-## Tokenomics (10,000,000 NTCH Fixed Supply, Deflationary via 15% Fee Burn)
+[**Live App & README Badge**](https://haydarsahin0.github.io/notch/) · [**On-Chain Holder & Burn Panel**](https://haydarsahin0.github.io/notch/panel.html) · [**1-Click Base Deployer**](https://haydarsahin0.github.io/notch/deploy.html)
 
-| Allocation | Amount | Share | Contract / Rule |
-|---|---:|---:|---|
-| **Builder Gift Vault** | `3,000,000 NTCH` | 30% | [`BuilderGiftVault.sol`](contracts/src/BuilderGiftVault.sol) — `1 ★ = 1 NTCH` (5–100★), daily cap `5,000 NTCH`, no self-withdrawal |
-| **Genesis Liquidity (Uniswap v3 1%)** | `500,000 NTCH` | 5% | Initial active pool + single-sided upper liquidity band |
-| **Liquidity Tranche Vault** | `5,500,000 NTCH` | 55% | [`LiquidityTrancheVault.sol`](contracts/src/LiquidityTrancheVault.sol) — 11 × `500k` tranches, 30-day cooldown + 48h public timelock |
-| **Founder Allocation** | `1,000,000 NTCH` | 10% | [`FounderVesting.sol`](contracts/src/FounderVesting.sol) — 12-month linear on-chain vesting |
+</div>
 
 ---
 
-## Repository Layout
+## Why NOTCH Exists
 
-```text
-notch/
-├── contracts/
-│   ├── src/
-│   │   ├── NotchToken.sol             # Pure 10M ERC-20 + Permit + Burnable (no mint, no tax)
-│   │   ├── BuilderGiftVault.sol       # 3M vault: GitHub EIP-712 claim + founder direct gift (5–100★)
-│   │   ├── LiquidityTrancheVault.sol  # 5.5M vault: 500k cap, 30d cooldown, 48h timelock -> LP only
-│   │   ├── NotchFeeSplitter.sol       # Permissionless 15% permanent NTCH burn / 85% fee wallet
-│   │   └── FounderVesting.sol         # OpenZeppelin 12-month linear vesting wallet (1M NTCH)
-│   ├── script/DeployBase.s.sol        # One-command Base Mainnet / Base Sepolia deploy
-│   └── test/NotchProtocol.t.sol       # Full Foundry test suite (CI verified)
-├── api/
-│   └── voucher-worker.mjs             # Free Cloudflare Worker: GitHub OAuth + EIP-712 + live SVG badge
-├── web/
-│   ├── index.html                     # Builder Passport Claim + Live README Badge Generator
-│   └── panel.html                     # Live Base Mainnet Holder, Burn, Gift & Buy/Sell Panel
-└── radar/
-    └── hunt_mini_repos.py             # 0-cost `gh api` radar for active 5–100 star indie builders
+Most open-source funding and crypto incentives only notice repositories after they pass 5,000 stars or raise venture capital. **NOTCH (`$NTCH`)** is built for the earliest stage — solo developers shipping real tools with **5 to 100 stars**.
+
+- **Simple rule:** Every eligible original repository receives **`1 $NTCH` per GitHub star** (`5–100 $NTCH`) plus a live archival **`Notched at ★XX`** SVG badge for its `README.md`.
+- **No PR spam:** We never open automated pull requests on developer repos. Builders verify ownership voluntarily via GitHub OAuth or receive direct gifts from the locked vault.
+- **No black boxes:** Every vault, timelock, vesting schedule, and fee-burn contract is open-source Solidity (`0.8.24`) built on OpenZeppelin v5 and tested automatically on every commit via Foundry CI.
+
+---
+
+## Architecture & Token Flow
+
+```mermaid
+flowchart LR
+    MINT["NotchToken.sol\n10,000,000 $NTCH\n(Fixed Supply · No Mint · 0% Tax)"]
+
+    MINT -->|"30% · 3,000,000"| GIFT["BuilderGiftVault.sol\n5–100★ Repos (1★ = 1 NTCH)\nDaily Cap 5k · No Self-Withdraw"]
+    MINT -->|"5% · 500,000"| LP0["Genesis Uniswap Pool\n1% Fee Tier (Base Mainnet)"]
+    MINT -->|"5% · 500,000"| DEV["Dev / Ops Wallet\nImmediate Builder Share"]
+    MINT -->|"50% · 5,000,000"| LPV["LiquidityTrancheVault.sol\n10 × 500k Tranches\n30-Day Cooldown + 48h Timelock"]
+    MINT -->|"10% · 1,000,000"| VEST["FounderVesting.sol\n12-Month Linear Vesting"]
+
+    GIFT -->|"5–100 $NTCH"| BUILDERS["Indie GitHub Builders\n+ Live README SVG Badge"]
+    LPV -->|"48h Public Notice\nLP Destination Only"| LP0
+    LP0 -->|"1% Swap Fees"| SPLIT["NotchFeeSplitter.sol\nPermissionless Split"]
+    SPLIT -->|"15% Permanent Burn"| BURN["0x000...000\nDeflationary Supply"]
+    SPLIT -->|"85% Protocol Fees"| FEE["Fee Recipient Wallet"]
 ```
 
 ---
 
-## Quickstart
+## Tokenomics (`10,000,000` Fixed Initial Supply)
 
-### 1. Run Smart Contract Tests (Foundry)
+| Allocation | Amount | Share | Smart Contract | Enforced On-Chain Rule |
+|---|---:|---:|---|---|
+| **Builder Gift Vault** | `3,000,000 NTCH` | 30% | [`BuilderGiftVault.sol`](contracts/src/BuilderGiftVault.sol) | `5–100 ★` bounds, 1 claim per `repoId`, max 3 repos/user, `5,000 NTCH/day` cap, founder self-transfer blocked |
+| **Liquidity Tranche Vault** | `5,000,000 NTCH` | 50% | [`LiquidityTrancheVault.sol`](contracts/src/LiquidityTrancheVault.sol) | Max `500,000 NTCH` per tranche, `30-day` cooldown, mandatory `48-hour` public timelock, whitelisted LP destination only |
+| **Founder Vesting** | `1,000,000 NTCH` | 10% | [`FounderVesting.sol`](contracts/src/FounderVesting.sol) | Audited OpenZeppelin `VestingWallet` unlocking linearly over 365 days |
+| **Genesis Liquidity** | `500,000 NTCH` | 5% | Uniswap (`1%` fee tier) | Initial active liquidity + single-sided upper price band on Base |
+| **Dev / Ops Wallet** | `500,000 NTCH` | 5% | Deployer EOA | Immediate builder/operations reserve |
+
+---
+
+## Don't Trust — Verify (Security Proofs)
+
+Every anti-rug and fairness guarantee is enforced directly in Solidity rather than promised in prose:
+
+| Guarantee | Proof in Code |
+|---|---|
+| **No hidden minting** | [`NotchToken.sol`](contracts/src/NotchToken.sol) mints `10_000_000 ether` once in the constructor; no `mint()` function exists anywhere. |
+| **Zero transfer tax / Uniswap v3 & v4 safe** | Pure OpenZeppelin `ERC20` + `ERC20Permit` + `ERC20Burnable` — no custom transfer hooks, no blacklists, no honeypot logic. |
+| **Founder cannot drain the 3M Builder Gift Vault** | [`BuilderGiftVault.sol`](contracts/src/BuilderGiftVault.sol) reverts with `SelfTransferForbidden()` if `recipient == owner()` or `verifier`, enforces `5 <= stars <= 100`, and caps daily outflow at `5,000 NTCH`. |
+| **No surprise liquidity dumps** | [`LiquidityTrancheVault.sol`](contracts/src/LiquidityTrancheVault.sol) enforces a `30-day` cooldown, `500k` cap, and `48-hour` public `TrancheQueued` timelock before any LP top-up. |
+| **Verifiable 15% permanent fee burn** | [`NotchFeeSplitter.sol`](contracts/src/NotchFeeSplitter.sol) lets *anyone* call `distributeNtch()` to burn `15%` (`1500 bps`) permanently via `burn()` and route `85%` to `feeRecipient`. |
+| **Automated CI tests on every commit** | [`NotchProtocol.t.sol`](contracts/test/NotchProtocol.t.sol) runs via [Contracts CI](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml) using Foundry + OpenZeppelin v5.1.0. |
+
+---
+
+## Base Mainnet Contract Registry
+
+> Addresses will be published here immediately after genesis deployment via [`NotchGenesisFactory.sol`](contracts/src/NotchGenesisFactory.sol) and verified on BaseScan.
+
+| Contract | Base Mainnet Address (`Chain ID: 8453`) | BaseScan |
+|---|---|---|
+| **NotchToken (`$NTCH`)** | `Pending genesis deploy` | — |
+| **BuilderGiftVault (3M)** | `Pending genesis deploy` | — |
+| **LiquidityTrancheVault (5M)** | `Pending genesis deploy` | — |
+| **FounderVesting (1M)** | `Pending genesis deploy` | — |
+| **NotchFeeSplitter (15% Burn)** | `Pending genesis deploy` | — |
+
+---
+
+## Live Tools Included in This Repo
+
+1. **Builder Passport & Live README Badge** ([`web/index.html`](web/index.html) → [Live](https://haydarsahin0.github.io/notch/))
+   - Check any `5–100 ★` repository, stamp it, and copy a bespoke archival SVG badge (`NOTCHED AT ★38 · 38 $NTCH`) served via [`api/voucher-worker.mjs`](api/voucher-worker.mjs).
+2. **Zero-Cost On-Chain Holder, Burn & Buy/Sell Panel** ([`web/panel.html`](web/panel.html) → [Live](https://haydarsahin0.github.io/notch/panel.html))
+   - Connects directly to public Base Mainnet JSON-RPC (`eth_getLogs`) with zero paid API keys to track every holder, gifted address, permanent burns (`0x000...000`), net accumulators (`+`), and sellers (`-`), plus CSV export and custom repo labels.
+3. **1-Click Browser / Mobile Deployer** ([`web/deploy.html`](web/deploy.html) → [Live](https://haydarsahin0.github.io/notch/deploy.html))
+   - Compiles [`NotchGenesisFactory.sol`](contracts/src/NotchGenesisFactory.sol) in GitHub Actions and lets you deploy all 5 contracts in a single Coinbase Wallet / Rabby / MetaMask transaction on Base.
+4. **0-Cost `5–100 ★` Indie Builder Radar** ([`radar/hunt_mini_repos.py`](radar/hunt_mini_repos.py))
+   - Uses authenticated `gh api` to discover active solo-developer repositories (5–100 stars, original non-forks) and draft respectful 1-on-1 outreach messages.
+
+---
+
+## Local Development & Verification
 
 ```bash
+# 1. Build and run the full Foundry smart contract test suite
 cd contracts
 forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts@v5.1.0 --no-git
 forge test -vvv
-```
 
-### 2. Deploy to Base Mainnet (~$5 ETH gas)
+# 2. Run the 0-cost 5–100 star indie builder radar
+cd ..
+python3 radar/hunt_mini_repos.py --min-stars 5 --max-stars 100 --limit 15
 
-Fill `.env` from `.env.example`, then:
-
-```bash
-cd contracts
-forge script script/DeployBase.s.sol --rpc-url base --broadcast --verify
-```
-
-### 3. Deploy the Free Verifier & Badge Worker (Cloudflare Workers)
-
-```bash
+# 3. Deploy the free Cloudflare Worker verifier & live SVG badge API
 cd api
 npm install
-wrangler secret put GITHUB_CLIENT_ID
-wrangler secret put GITHUB_CLIENT_SECRET
-wrangler secret put VERIFIER_PRIVATE_KEY
-wrangler secret put BUILDER_GIFT_VAULT_ADDRESS
 wrangler deploy
-```
-
-### 4. Find Active 5–100 Star Indie Builders (0 Cost)
-
-```bash
-python3 radar/hunt_mini_repos.py --min-stars 5 --max-stars 100 --limit 15
 ```
 
 ---
 
+## Security & Contributing
+
+- Found a bug or contract vulnerability? See [SECURITY.md](SECURITY.md).
+- Want to improve the contracts, tracking panel, or badge engine? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
-MIT
+Released under the [MIT License](LICENSE).
