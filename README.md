@@ -6,7 +6,7 @@
 
 <br/>
 
-[![NOTCH Live Badge](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?theme=dark)](https://notchprotocol.org/#passport)
+[![NOTCH Live Badge](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?theme=dark&v=2)](https://notchprotocol.org/#passport)
 
 [![Contracts CI](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml)
@@ -133,8 +133,8 @@ Every notched repository gets a live archival SVG badge hosted on `api.notchprot
 
 | Theme | Live Preview | Markdown |
 |---|---|---|
-| **Archival Paper (Light)** | [![NOTCH Light](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=light)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38)](https://notchprotocol.org)`` |
-| **Obsidian (Dark)** | [![NOTCH Dark](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=dark)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38&theme=dark)](https://notchprotocol.org)`` |
+| **Archival Paper (Light)** | [![NOTCH Light](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=light&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38)](https://notchprotocol.org)`` |
+| **Obsidian (Dark)** | [![NOTCH Dark](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=dark&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38&theme=dark)](https://notchprotocol.org)`` |
 
 ---
 

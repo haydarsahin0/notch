@@ -894,16 +894,18 @@
     });
 
     function makeBadgeSvg(stars) {
-      const rightText = `NOTCHED AT ★${stars} · ${stars} $NTCH`;
-      const rightWidth = Math.max(176, rightText.length * 7.2 + 22);
-      const leftWidth = 74;
-      const totalWidth = Math.round(leftWidth + rightWidth);
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="28" viewBox="0 0 ${totalWidth} 28">
-        <rect x="1" y="1" width="${totalWidth - 2}" height="26" fill="#F3EDE2" stroke="#191512" stroke-width="2"/>
-        <rect x="1" y="1" width="${leftWidth}" height="26" fill="#191512"/>
-        <polygon points="${leftWidth},10 ${leftWidth + 5},14 ${leftWidth},18" fill="#B3261E"/>
-        <text x="${leftWidth / 2}" y="18" fill="#F3EDE2" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1.2">NOTCH</text>
-        <text x="${leftWidth + rightWidth / 2 + 2}" y="18" fill="#B3261E" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.5">${rightText}</text>
+      const s = String(stars);
+      const isNum = /^\d+$/.test(s);
+      const subVal = isNum ? `${s} $NTCH` : "$NTCH";
+      const bigSize = s.length >= 3 ? 40 : 48;
+      const subSize = subVal.length >= 9 ? 16 : 18;
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="28 28 200 200" role="img" aria-label="NOTCH ★${s}">
+        <rect x="30" y="30" width="196" height="196" rx="14" fill="#F3EDE2" stroke="#D6CCBC" stroke-width="3"/>
+        <path d="M52 52 H204 V104 L168 128 L204 152 V170 H170 V204 H52 Z" fill="#191512"/>
+        <rect x="178" y="178" width="26" height="26" fill="#B3261E"/>
+        <text x="112" y="88" fill="#B8B0A4" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="3">NOTCH</text>
+        <text x="110" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="${bigSize}" font-weight="900" text-anchor="middle" letter-spacing="-1.5">${isNum ? `<tspan fill="#E0473D">★</tspan><tspan fill="#F3EDE2">${s}</tspan>` : `<tspan fill="#F3EDE2">${s}</tspan>`}</text>
+        <text x="112" y="176" fill="#F3EDE2" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="${subSize}" font-weight="800" text-anchor="middle" letter-spacing="0.6">${subVal}</text>
       </svg>`;
     }
 

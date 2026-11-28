@@ -163,24 +163,29 @@ async function isRepoNotched(vaultAddr, repoId) {
 
 function renderNotchBadgeSvg(starsLabel, theme = "light") {
   const dark = theme === "dark";
-  const rightText = `NOTCHED AT ★${escapeXml(starsLabel)} · ${escapeXml(starsLabel)} $NTCH`;
-  const rightWidth = Math.max(176, rightText.length * 7.2 + 22);
-  const leftWidth = 74;
-  const totalWidth = Math.round(leftWidth + rightWidth);
+  const s = escapeXml(String(starsLabel));
+  const isNum = /^\d+$/.test(s);
+  const subVal = isNum ? `${s} $NTCH` : "$NTCH";
 
-  const bgRight = dark ? "#171614" : "#F3EDE2";
-  const bgLeft = dark ? "#F3EDE2" : "#191512";
-  const stroke = dark ? "#3D3A34" : "#191512";
-  const leftTxt = dark ? "#191512" : "#F3EDE2";
-  const rightTxt = dark ? "#F0655C" : "#B3261E";
+  const frameBg = dark ? "#141311" : "#F3EDE2";
+  const frameStroke = dark ? "#38342E" : "#D6CCBC";
+  const monoFill = dark ? "#F3EDE2" : "#191512";
+  const textMain = dark ? "#191512" : "#F3EDE2";
+  const textMuted = dark ? "#685E54" : "#B8B0A4";
+  const accent = dark ? "#C92F26" : "#B3261E";
+  const starAccent = dark ? "#C92F26" : "#E0473D";
+
+  const bigSize = s.length >= 3 ? 40 : 48;
+  const subSize = subVal.length >= 9 ? 16 : 18;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="28" viewBox="0 0 ${totalWidth} 28" role="img" aria-label="NOTCH ${rightText}">
-  <rect x="1" y="1" width="${totalWidth - 2}" height="26" fill="${bgRight}" stroke="${stroke}" stroke-width="2"/>
-  <rect x="1" y="1" width="${leftWidth}" height="26" fill="${bgLeft}"/>
-  <polygon points="${leftWidth},10 ${leftWidth + 5},14 ${leftWidth},18" fill="#B3261E"/>
-  <text x="${leftWidth / 2}" y="18" fill="${leftTxt}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1.2">NOTCH</text>
-  <text x="${leftWidth + rightWidth / 2 + 2}" y="18" fill="${rightTxt}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.5">${rightText}</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="28 28 200 200" role="img" aria-label="NOTCH ★${s} · ${subVal}">
+  <rect x="30" y="30" width="196" height="196" rx="14" fill="${frameBg}" stroke="${frameStroke}" stroke-width="3"/>
+  <path d="M52 52 H204 V104 L168 128 L204 152 V170 H170 V204 H52 Z" fill="${monoFill}"/>
+  <rect x="178" y="178" width="26" height="26" fill="${accent}"/>
+  <text x="112" y="88" fill="${textMuted}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="3">NOTCH</text>
+  <text x="110" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="${bigSize}" font-weight="900" text-anchor="middle" letter-spacing="-1.5">${isNum ? `<tspan fill="${starAccent}">★</tspan><tspan fill="${textMain}">${s}</tspan>` : `<tspan fill="${textMain}">${s}</tspan>`}</text>
+  <text x="112" y="176" fill="${textMain}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="${subSize}" font-weight="800" text-anchor="middle" letter-spacing="0.6">${subVal}</text>
 </svg>`;
 }
 
