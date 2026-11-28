@@ -1140,6 +1140,7 @@
       if (code) {
         window.history.replaceState({}, document.title, window.location.pathname + "#passport");
         setPassportMode("claim");
+        $("passport").scrollIntoView({ behavior: "smooth" });
         setClaimStatus("Verifying your GitHub account and scanning eligible 5–100★ repos...");
         try {
           const res = await fetch(`${API_BASE}/api/github/exchange`, {

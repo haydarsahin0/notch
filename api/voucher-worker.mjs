@@ -46,14 +46,22 @@ const CLAIM_TYPES = {
   ],
 };
 
+function corsHeaders(corsOrigin) {
+  return {
+    "access-control-allow-origin": corsOrigin,
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "content-type, authorization",
+    "access-control-max-age": "86400",
+    vary: "Origin",
+  };
+}
+
 function json(data, status = 200, corsOrigin = "*") {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "access-control-allow-origin": corsOrigin,
-      "access-control-allow-methods": "GET, POST, OPTIONS",
-      "access-control-allow-headers": "content-type, authorization",
+      ...corsHeaders(corsOrigin),
     },
   });
 }
@@ -151,8 +159,19 @@ async function githubFetch(path, accessToken) {
 
 export default {
   async fetch(request, env) {
-    const corsOrigin = env.CORS_ORIGIN || "*";
-    if (request.method === "OPTIONS") return json({ ok: true }, 204, corsOrigin);
+    const reqOrigin = request.headers.get("origin") || "";
+    const allowedOrigins = new Set([
+      (env.CORS_ORIGIN || DEFAULT_SITE_URL).replace(/\/$/, ""),
+      "https://notchprotocol.org",
+      "https://www.notchprotocol.org",
+    ]);
+    const corsOrigin = allowedOrigins.has(reqOrigin)
+      ? reqOrigin
+      : (env.CORS_ORIGIN || "*");
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders(corsOrigin) });
+    }
 
     const url = new URL(request.url);
     const vaultAddress = (env.BUILDER_GIFT_VAULT_ADDRESS || DEFAULT_VAULT).toLowerCase();
