@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+api/node_modules/
+radar/out/*.md
+.DS_Store
