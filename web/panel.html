@@ -16,6 +16,7 @@
       --rule: #c8bca8;
       --rule-strong: #191512;
       --sell: #b3261e;
+      --notch: #b3261e;
       --sell-bg: rgba(179, 38, 30, 0.10);
       --buy: #264c3a;
       --buy-bg: rgba(38, 76, 58, 0.12);
@@ -54,13 +55,18 @@
     .btn:hover { background: var(--paper-2); }
     .btn-buy { background: var(--buy); border-color: var(--buy); color: #f6f4ee; }
     .btn-buy:hover { background: #1e3d2f; }
+    .btn-primary { background: var(--notch); border-color: var(--notch); color: #f6f4ee; }
+    .btn-primary:hover { background: #8f1d17; }
 
     .rpc-bar { background: var(--paper-3); border: 2px solid var(--rule-strong); padding: 14px 16px; margin-bottom: 18px; }
     .rpc-grid { display: grid; grid-template-columns: 1.25fr 1.25fr 1.15fr 0.7fr auto; gap: 10px; align-items: end; }
+    .verifier-grid { display: grid; grid-template-columns: 1.15fr 1.15fr auto; gap: 10px; align-items: end; }
+    .verifier-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .field { min-width: 0; }
     .field label { display: block; font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-bottom: 4px; }
-    input[type="text"], input[type="number"], select { width: 100%; font-family: var(--mono); font-size: 12px; padding: 8px 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
+    input[type="text"], input[type="password"], input[type="number"], select { width: 100%; font-family: var(--mono); font-size: 12px; padding: 8px 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
     input:focus, select:focus { outline: none; background: #fff; }
-    .rpc-msg { margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
+    .rpc-msg { margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); word-break: break-word; }
     .rpc-msg.err { color: var(--sell); font-weight: 700; }
     .rpc-msg.ok { color: var(--buy); font-weight: 700; }
 
@@ -134,11 +140,14 @@
 
     @media (max-width: 1040px) {
       .rpc-grid { grid-template-columns: 1fr 1fr; }
+      .verifier-grid { grid-template-columns: 1fr; }
       .kpi-rail { grid-template-columns: repeat(3, 1fr); }
       .split-cards { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
+      .rpc-grid { grid-template-columns: 1fr; }
       .kpi-rail { grid-template-columns: repeat(2, 1fr); }
+      .verifier-actions .btn { flex: 1 1 auto; text-align: center; }
     }
     .admin-gate {
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
@@ -235,6 +244,36 @@
       </div>
       <div class="rpc-msg" id="rpcMsg">
         Deploy sonrası <b>NotchToken</b> ve <b>kendi cüzdan adresini</b> girip "Base'den Canlı Çek" dediğinde tüm transferleri ve <code>0x000...000</code> yakımlarını ücretsiz Base RPC'den (0 TL) canlı çeker.
+      </div>
+    </section>
+
+    <section class="rpc-bar" style="border-color: var(--notch);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div style="font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--notch);">
+          GİTHUB OAUTH VERİFİER KURULUMU (0 ETH · SADECE ADMİN)
+        </div>
+        <div style="font-family:var(--mono); font-size:11px; color:var(--ink-soft);" id="curVerifierLabel">
+          Mevcut Verifier: okunuyor...
+        </div>
+      </div>
+      <div class="verifier-grid">
+        <div class="field">
+          <label>Yeni Boş Verifier Adresi (Kontrata Yazılacak)</label>
+          <input type="text" id="newVerifierAddr" placeholder="0x... (Aşağıdaki tuşla yerelde üret)" />
+        </div>
+        <div class="field">
+          <label>VERIFIER_PRIVATE_KEY (Sadece Cloudflare Secrets'a Yapıştır — 0 ETH)</label>
+          <input type="password" id="newVerifierPk" placeholder="Üretilince burada görünür (tarayıcı dışına çıkmaz)" readonly />
+        </div>
+        <div class="verifier-actions">
+          <button class="btn" id="genVerifierBtn" type="button">0-ETH Anahtar Üret</button>
+          <button class="btn" id="copyVerifierPkBtn" type="button">Key Kopyala</button>
+          <button class="btn" id="toggleVerifierPkBtn" type="button">Göster</button>
+          <button class="btn btn-primary" id="setVerifierBtn" type="button">Kontrata Tanıt (setVerifier)</button>
+        </div>
+      </div>
+      <div class="rpc-msg" id="verifierMsg">
+        Bu anahtar tamamen senin cihazının RAM'inde üretilir ve içinde 0 ETH bulunur. 1) <b>0-ETH Anahtar Üret</b> → 2) <b>Key Kopyala</b> (Cloudflare <code>VERIFIER_PRIVATE_KEY</code> için) → 3) <b>Kontrata Tanıt</b> (Coinbase Wallet'ta onayla).
       </div>
     </section>
 
@@ -765,7 +804,105 @@
       $("fromBlockInput").value = qs.get("block") || String(LIVE_BASE.fromBlock);
       $("myWalletInput").value = qs.get("my") || ownerAddr;
       syncFromBase();
+      loadCurrentVerifier();
     }
+
+    async function loadCurrentVerifier() {
+      try {
+        const raw = await rpcCall("eth_call", [{ to: LIVE_BASE.giftVault, data: "0x2b7ac3f3" }, "latest"]);
+        const addr = raw && raw.length >= 42 ? ("0x" + raw.slice(-40)).toLowerCase() : "-";
+        $("curVerifierLabel").textContent = `Mevcut Verifier: ${addr}`;
+      } catch (_) {
+        $("curVerifierLabel").textContent = "Mevcut Verifier okunamadı";
+      }
+    }
+
+    $("genVerifierBtn").addEventListener("click", async () => {
+      const msg = $("verifierMsg");
+      msg.className = "rpc-msg";
+      msg.textContent = "Tarayıcıda yerel olarak 0-ETH Verifier anahtarı üretiliyor...";
+      try {
+        let pk = "", address = "";
+        try {
+          const { generatePrivateKey, privateKeyToAccount } = await import("https://esm.sh/viem@2.21.0/accounts");
+          pk = generatePrivateKey();
+          address = privateKeyToAccount(pk).address;
+        } catch (_) {
+          const { Wallet } = await import("https://cdn.jsdelivr.net/npm/ethers@6.13.4/+esm");
+          const w = Wallet.createRandom();
+          pk = w.privateKey;
+          address = w.address;
+        }
+        $("newVerifierAddr").value = address;
+        $("newVerifierPk").value = pk;
+        msg.className = "rpc-msg ok";
+        msg.textContent = `Yeni 0-ETH Verifier üretildi: ${address}. Önce "Key Kopyala" ile Cloudflare VERIFIER_PRIVATE_KEY için kenara al, sonra "Kontrata Tanıt" butonuna bas!`;
+      } catch (e) {
+        msg.className = "rpc-msg err";
+        msg.textContent = `Anahtar üretilemedi: ${e.message || e}`;
+      }
+    });
+
+    $("toggleVerifierPkBtn").addEventListener("click", () => {
+      const inp = $("newVerifierPk");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      $("toggleVerifierPkBtn").textContent = show ? "Gizle" : "Göster";
+    });
+
+    $("copyVerifierPkBtn").addEventListener("click", async () => {
+      const pk = $("newVerifierPk").value.trim();
+      if (!pk) {
+        $("verifierMsg").className = "rpc-msg err";
+        $("verifierMsg").textContent = "Önce '0-ETH Anahtar Üret' butonuna bas.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(pk);
+        $("copyVerifierPkBtn").textContent = "Kopyalandı!";
+        setTimeout(() => { $("copyVerifierPkBtn").textContent = "Key Kopyala"; }, 1600);
+      } catch (_) {
+        $("newVerifierPk").type = "text";
+        $("toggleVerifierPkBtn").textContent = "Gizle";
+        $("newVerifierPk").focus();
+        $("newVerifierPk").select();
+        $("verifierMsg").className = "rpc-msg ok";
+        $("verifierMsg").textContent = "iOS pano izni engelledi — anahtar kutuda açıldı, üstüne basılı tutup kopyalayabilirsin.";
+      }
+    });
+
+    $("setVerifierBtn").addEventListener("click", async () => {
+      const msg = $("verifierMsg");
+      const newAddr = $("newVerifierAddr").value.trim();
+      if (!/^0x[a-fA-F0-9]{40}$/.test(newAddr)) {
+        msg.className = "rpc-msg err";
+        msg.textContent = "Geçerli bir 0x... Verifier adresi üret veya yapıştır.";
+        return;
+      }
+      if (!window.ethereum) {
+        msg.className = "rpc-msg err";
+        msg.textContent = "Coinbase Wallet tarayıcısından bağlanmalısın.";
+        return;
+      }
+      try {
+        msg.className = "rpc-msg";
+        msg.textContent = "Base ağı kontrol ediliyor ve Coinbase Wallet onayı bekleniyor...";
+        try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); } catch (_) {}
+        const [from] = await window.ethereum.request({ method: "eth_requestAccounts" });
+        // setVerifier(address) selector = 0x5437988d
+        const data = "0x5437988d" + newAddr.slice(2).toLowerCase().padStart(64, "0");
+        const txHash = await window.ethereum.request({
+          method: "eth_sendTransaction",
+          params: [{ from, to: LIVE_BASE.giftVault, data }]
+        });
+        msg.className = "rpc-msg ok";
+        msg.textContent = `setVerifier işlemi gönderildi! Tx: ${txHash} — 5 sn sonra yeni Verifier aktif olacak. Şimdi Cloudflare Worker'a VERIFIER_PRIVATE_KEY ekle!`;
+        setTimeout(loadCurrentVerifier, 5000);
+      } catch (e) {
+        msg.className = "rpc-msg err";
+        msg.textContent = `setVerifier iptal / hata: ${e.message || e}`;
+      }
+    });
 
     function lockAdminPanel() {
       sessionStorage.removeItem(ADMIN_SESSION_KEY);
