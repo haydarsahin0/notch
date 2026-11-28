@@ -8,15 +8,6 @@ import {LiquidityTrancheVault} from "../src/LiquidityTrancheVault.sol";
 import {NotchFeeSplitter} from "../src/NotchFeeSplitter.sol";
 import {FounderVesting} from "../src/FounderVesting.sol";
 
-/// @notice Deploy the complete NOTCH ($NTCH) protocol to Base Mainnet or Base Sepolia.
-/// Required env vars:
-///   DEPLOYER_PRIVATE_KEY — EOA with ~$5 of ETH on Base
-///   VERIFIER_ADDRESS     — Backend EIP-712 signer address (GitHub OAuth verifier)
-///   GENESIS_LP_WALLET    — Wallet receiving 500,000 NTCH (5%) to create the initial Uniswap v3 1% pool
-///   LP_DESTINATION       — Whitelisted LP manager / locker receiving future 500k liquidity tranches
-///   FEE_RECIPIENT        — Your wallet receiving 85% of Uniswap v3 pool fees
-///   BUYBACK_RESERVE      — Wallet receiving 15% of ETH/WETH fees for buyback-and-burn
-///   FOUNDER_BENEFICIARY  — Beneficiary address for 12-month linear FounderVesting (1,000,000 NTCH)
 contract DeployBase is Script {
     function run() external {
         uint256 deployerKey = vm.envUint("DEPLOYER_PRIVATE_KEY");
@@ -40,6 +31,7 @@ contract DeployBase is Script {
         NotchToken token = new NotchToken(
             address(giftVault),
             genesisLpWallet,
+            deployer,
             address(lpVault),
             address(founderVesting)
         );
@@ -60,10 +52,11 @@ contract DeployBase is Script {
         console2.log("Chain ID:              ", block.chainid);
         console2.log("NotchToken:            ", address(token));
         console2.log("BuilderGiftVault (3M): ", address(giftVault));
-        console2.log("LiquidityVault (5.5M): ", address(lpVault));
+        console2.log("LiquidityVault (5M):   ", address(lpVault));
         console2.log("FounderVesting (1M):   ", address(founderVesting));
         console2.log("NotchFeeSplitter:      ", address(feeSplitter));
         console2.log("Genesis LP (500k):     ", genesisLpWallet);
+        console2.log("Dev Wallet (500k):     ", deployer);
         console2.log("Fee Recipient (85%):   ", feeRecipient);
     }
 }

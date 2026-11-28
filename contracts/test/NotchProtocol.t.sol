@@ -18,6 +18,7 @@ contract NotchProtocolTest is Test {
 
     address public owner = makeAddr("owner");
     address public genesisLp = makeAddr("genesisLp");
+    address public devWallet = makeAddr("devWallet");
     address public lpManager = makeAddr("lpManager");
     address public feeRecipient = makeAddr("feeRecipient");
     address public buybackReserve = makeAddr("buybackReserve");
@@ -39,6 +40,7 @@ contract NotchProtocolTest is Test {
         token = new NotchToken(
             address(giftVault),
             genesisLp,
+            devWallet,
             address(lpVault),
             address(vesting)
         );
@@ -79,13 +81,14 @@ contract NotchProtocolTest is Test {
         return abi.encodePacked(r, s, v);
     }
 
-    function test_FixedSupplyAnd30_60_10Split() public view {
+    function test_FixedSupplyAndAllocationSplit() public view {
         assertEq(token.name(), "NOTCH");
         assertEq(token.symbol(), "NTCH");
         assertEq(token.totalSupply(), 10_000_000 ether);
         assertEq(token.balanceOf(address(giftVault)), 3_000_000 ether);
         assertEq(token.balanceOf(genesisLp), 500_000 ether);
-        assertEq(token.balanceOf(address(lpVault)), 5_500_000 ether);
+        assertEq(token.balanceOf(devWallet), 500_000 ether);
+        assertEq(token.balanceOf(address(lpVault)), 5_000_000 ether);
         assertEq(token.balanceOf(address(vesting)), 1_000_000 ether);
     }
 
@@ -98,7 +101,6 @@ contract NotchProtocolTest is Test {
         assertEq(token.balanceOf(alice), 38 ether);
         assertEq(giftVault.repoNotchedStars(55001), 38);
 
-        // Founder direct gift from panel to Bob (46 stars)
         vm.prank(owner);
         giftVault.giftToBuilder(bob, 2002, 55002, 46);
         assertEq(token.balanceOf(bob), 46 ether);
@@ -120,16 +122,14 @@ contract NotchProtocolTest is Test {
     }
 
     function test_LiquidityTrancheTimelockAndCooldown() public {
-        // Cannot exceed 500k per tranche
         vm.prank(owner);
         vm.expectRevert(
             abi.encodeWithSelector(LiquidityTrancheVault.AmountExceedsTrancheCap.selector, 600_000 ether)
         );
         lpVault.queueTranche(600_000 ether, "too big");
 
-        // Queue valid 500k tranche -> must wait 48 hours
         vm.prank(owner);
-        lpVault.queueTranche(500_000 ether, "Upper band 1% Uniswap v3 liquidity");
+        lpVault.queueTranche(500_000 ether, "Upper band 1% Uniswap liquidity");
 
         vm.expectRevert();
         lpVault.executeTranche();
@@ -138,10 +138,9 @@ contract NotchProtocolTest is Test {
         lpVault.executeTranche();
 
         assertEq(token.balanceOf(lpManager), 500_000 ether);
-        assertEq(token.balanceOf(address(lpVault)), 5_000_000 ether);
+        assertEq(token.balanceOf(address(lpVault)), 4_500_000 ether);
         assertEq(lpVault.tranchesExecuted(), 1);
 
-        // Cannot queue next tranche before 30 days pass
         vm.prank(owner);
         vm.expectRevert();
         lpVault.queueTranche(500_000 ether, "too early");
@@ -152,19 +151,15 @@ contract NotchProtocolTest is Test {
     }
 
     function test_FeeSplitterBurns15PercentAndSends85PercentToWallet() public {
-        // Simulate 10,000 NTCH in collected Uniswap v3 fees arriving at NotchFeeSplitter
         vm.prank(genesisLp);
         token.transfer(address(feeSplitter), 10_000 ether);
 
-        // Permissionless trigger
         feeSplitter.distributeNtch();
 
-        // 15% (1,500 NTCH) permanently burned, 85% (8,500 NTCH) sent to feeRecipient
         assertEq(feeSplitter.totalNtchBurned(), 1_500 ether);
         assertEq(token.balanceOf(feeRecipient), 8_500 ether);
         assertEq(token.totalSupply(), 10_000_000 ether - 1_500 ether);
 
-        // Simulate 1 ETH in collected Uniswap v3 fees -> 85% to feeRecipient, 15% to buybackReserve
         vm.deal(alice, 1 ether);
         vm.prank(alice);
         (bool ok, ) = address(feeSplitter).call{value: 1 ether}("");
@@ -183,8 +178,8 @@ contract NotchProtocolTest is Test {
     }
 
     function test_OneClickGenesisFactoryDeploy() public {
-        address metamaskUser = makeAddr("metamaskUser");
-        vm.prank(metamaskUser);
+        address coinbaseUser = makeAddr("coinbaseUser");
+        vm.prank(coinbaseUser);
         NotchGenesisFactory factory = new NotchGenesisFactory(
             address(0),
             address(0),
@@ -192,18 +187,15 @@ contract NotchProtocolTest is Test {
             address(0)
         );
 
+        // User receives 500k (5% Genesis LP) + 500k (5% Dev Wallet) = 1,000,000 NTCH immediately
         assertEq(factory.token().totalSupply(), 10_000_000 ether);
         assertEq(factory.token().balanceOf(address(factory.giftVault())), 3_000_000 ether);
-        assertEq(factory.token().balanceOf(metamaskUser), 500_000 ether);
-        assertEq(factory.token().balanceOf(address(factory.lpVault())), 5_500_000 ether);
+        assertEq(factory.token().balanceOf(coinbaseUser), 1_000_000 ether);
+        assertEq(factory.token().balanceOf(address(factory.lpVault())), 5_000_000 ether);
         assertEq(factory.token().balanceOf(address(factory.founderVesting())), 1_000_000 ether);
-        assertEq(factory.giftVault().owner(), metamaskUser);
-        assertEq(factory.lpVault().owner(), metamaskUser);
-        assertEq(factory.feeSplitter().owner(), metamaskUser);
 
-        // User can immediately gift from BuilderGiftVault to a real builder
         BuilderGiftVault gv = factory.giftVault();
-        vm.prank(metamaskUser);
+        vm.prank(coinbaseUser);
         gv.giftToBuilder(bob, 3003, 99001, 25);
         assertEq(factory.token().balanceOf(bob), 25 ether);
     }

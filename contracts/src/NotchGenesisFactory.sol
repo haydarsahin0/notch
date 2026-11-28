@@ -7,15 +7,14 @@ import {LiquidityTrancheVault} from "./LiquidityTrancheVault.sol";
 import {NotchFeeSplitter} from "./NotchFeeSplitter.sol";
 import {FounderVesting} from "./FounderVesting.sol";
 
-/// @title NotchGenesisFactory — One-click MetaMask / Remix IDE deployer for the entire NOTCH ($NTCH) suite.
-/// @notice Deploy this single contract from Remix IDE with MetaMask on Base Mainnet (Chain ID 8453).
-///         In ONE transaction (~$1–2 gas), it deploys and wires all 5 contracts with `msg.sender` as owner:
+/// @title NotchGenesisFactory — One-click mobile/browser wallet deployer for the entire NOTCH ($NTCH) suite.
+/// @notice Deployable directly from Coinbase Wallet / Rabby / MetaMask in ONE transaction (~$1–2 gas on Base):
 ///           - NotchToken (10,000,000 fixed supply)
 ///           - BuilderGiftVault (3,000,000 NTCH — 30%)
-///           - LiquidityTrancheVault (5,500,000 NTCH — 55%, 48h timelock + 30d cooldown)
+///           - LiquidityTrancheVault (5,000,000 NTCH — 50%, 10 x 500k tranches, 48h timelock + 30d cooldown)
 ///           - FounderVesting (1,000,000 NTCH — 10%, 12-month linear vesting)
 ///           - NotchFeeSplitter (15% permanent NTCH burn / 85% fee wallet)
-///           - Plus sends 500,000 NTCH (5%) directly to `genesisLpWallet` to open the initial Uniswap pool.
+///           - Sends 500,000 NTCH (5% Genesis LP) + 500,000 NTCH (5% Dev Wallet) = 1,000,000 NTCH to deployer wallet.
 contract NotchGenesisFactory {
     NotchToken public immutable token;
     BuilderGiftVault public immutable giftVault;
@@ -31,11 +30,7 @@ contract NotchGenesisFactory {
         address feeSplitter
     );
 
-    /// @notice Pass `address(0)` for any optional wallet to default it to `msg.sender` (your MetaMask address).
-    /// @param verifierAddress Backend EIP-712 signer address (pass your MetaMask for now and update later via `setVerifier`).
-    /// @param genesisLpWallet Receives 500,000 NTCH (5%) to open the initial Uniswap 1% pool (defaults to msg.sender).
-    /// @param feeRecipient Receives 85% of collected Uniswap fees (defaults to msg.sender).
-    /// @param buybackReserve Receives 15% of collected ETH/WETH fees for buyback-and-burn (defaults to msg.sender).
+    /// @notice Pass `address(0)` for any address to default it to `msg.sender`.
     constructor(
         address verifierAddress,
         address genesisLpWallet,
@@ -55,6 +50,7 @@ contract NotchGenesisFactory {
         NotchToken _token = new NotchToken(
             address(_giftVault),
             lpWallet,
+            owner,
             address(_lpVault),
             address(_founderVesting)
         );

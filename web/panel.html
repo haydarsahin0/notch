@@ -557,7 +557,17 @@
     $("syncBaseBtn").addEventListener("click", syncFromBase);
     $("loadDemoBtn").addEventListener("click", loadDemo);
     $("exportCsvBtn").addEventListener("click", exportCsv);
-    loadDemo();
+
+    const qs = new URLSearchParams(location.search);
+    if (qs.get("token") && qs.get("my")) {
+      $("tokenAddrInput").value = qs.get("token");
+      $("myWalletInput").value = qs.get("my");
+      if (qs.get("gift")) $("giftVaultInput").value = qs.get("gift");
+      if (qs.get("block")) $("fromBlockInput").value = qs.get("block");
+      syncFromBase();
+    } else {
+      loadDemo();
+    }
   </script>
 </body>
 </html>
