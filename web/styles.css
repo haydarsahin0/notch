@@ -23,7 +23,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -33,7 +33,12 @@ body {
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  width: 100%;
 }
+
+main, header, footer, section { max-width: 100%; }
+.hero-grid > *, .passport-layout > *, .manifesto-grid > *, .vault-row > *, .proof-grid > * { min-width: 0; }
 
 a { color: inherit; }
 code {
@@ -784,7 +789,7 @@ footer {
 
 @media (max-width: 960px) {
   .nav-links { display: none; }
-  .hero-grid, .passport-layout { grid-template-columns: 1fr; }
+  .hero-grid, .passport-layout { grid-template-columns: 1fr; gap: 28px; }
   .manifesto-grid { grid-template-columns: 1fr; }
   .manifesto-col {
     border-right: none;
@@ -795,4 +800,67 @@ footer {
   .vault-row { grid-template-columns: 1fr; gap: 12px; }
   .vault-actions { justify-content: flex-start; }
   .proof-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+  .topbar-inner { height: 60px; gap: 8px; }
+  .brand-net { display: none; }
+  .brand-name { font-size: 17px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .nav-actions { gap: 6px; }
+  .nav-actions .btn { padding: 7px 10px; font-size: 12px; gap: 5px; }
+  .nav-actions .star-count { display: none; }
+
+  .hero { padding: 38px 0 36px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 0.05em; }
+  .hero h1 { font-size: clamp(32px, 9.2vw, 44px); margin-bottom: 14px; }
+  .hero-lead { font-size: 15px; margin-bottom: 22px; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; white-space: normal; text-align: center; }
+  .platform-bar { gap: 12px; font-size: 11.5px; }
+
+  .spec-panel { padding: 16px; }
+  .spec-head { flex-wrap: wrap; gap: 10px; }
+  .spec-row { font-size: 12.5px; gap: 8px; }
+  .contract-bar { flex-wrap: nowrap; min-width: 0; }
+  .contract-addr { min-width: 0; flex: 1; font-size: 11px; }
+
+  .section { padding: 44px 0; }
+  .section-head { margin-bottom: 22px; }
+  .section h2 { font-size: clamp(24px, 7vw, 30px); }
+
+  .diagram-frame {
+    padding: 14px;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .diagram-frame svg { min-width: 720px; }
+  .diagram-caption { font-size: 10.5px; }
+  .diagram-caption code { word-break: break-all; white-space: normal; }
+
+  .supply-legend { gap: 10px 14px; font-size: 11px; }
+  .vault-row { padding: 16px; }
+  .vault-addr { font-size: 10.5px; }
+  .proof-card { padding: 16px; }
+
+  .lookup-box, .passport-paper { padding: 16px; }
+  .field-row { flex-direction: column; }
+  .field-row .btn { width: 100%; }
+  .paper-desc { max-width: 100%; }
+  .paper-stats { gap: 10px 14px; font-size: 11px; }
+  .rubber-seal {
+    position: static;
+    display: inline-block;
+    margin-bottom: 12px;
+    transform: rotate(-4deg) scale(1);
+  }
+  .rubber-seal:not(.notched) { display: none; }
+  #badgeSvgHost svg { max-width: 100%; height: auto; }
+  .badge-snip { max-width: 100%; font-size: 10.5px; }
+
+  .star-frame { padding: 12px; }
+  .footer-inner { font-size: 11px; }
+  .footer-links { gap: 12px; }
 }
