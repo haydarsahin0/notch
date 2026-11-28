@@ -35,6 +35,11 @@ const BASE_RPCS = [
 const SEL_REPO_NOTCHED = "0x5a4a117f"; // repoNotched(uint256)
 const SEL_USER_CLAIM_COUNT = "0xe828998b"; // userClaimCount(uint256)
 const SEL_CLAIM = "0x988f13a5"; // claim(uint256,uint256,uint256,uint256,bytes)
+const SEL_VERIFIER = "0x2b7ac3f3"; // verifier()
+const SEL_OWNER = "0x8da5cb5b"; // owner()
+
+// In-isolate guard against rapid double-click / multi-tab race for two different repos
+const pendingUserClaims = new Map();
 
 const CLAIM_TYPES = {
   ClaimVoucher: [
@@ -101,10 +106,43 @@ async function baseRpcCall(method, params) {
       });
       if (!res.ok) continue;
       const data = await res.json();
-      if (!data.error && data.result) return data.result;
+      if (!data.error && data.result !== undefined) return data.result;
     } catch (_) {}
   }
   throw new Error("Base Mainnet RPC unavailable");
+}
+
+async function simulateBaseClaim(from, to, data) {
+  let lastNetErr = null;
+  for (const rpc of BASE_RPCS) {
+    try {
+      const res = await fetch(rpc, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "eth_call",
+          params: [{ from, to, data }, "latest"],
+        }),
+      });
+      if (!res.ok) continue;
+      const out = await res.json();
+      if (out.error) {
+        return { ok: false, reason: out.error.message || "On-chain claim simulation reverted" };
+      }
+      return { ok: true };
+    } catch (err) {
+      lastNetErr = err;
+    }
+  }
+  throw lastNetErr || new Error("Base Mainnet RPC unavailable during claim simulation");
+}
+
+async function getOnChainAddress(vaultAddr, selector) {
+  const res = await baseRpcCall("eth_call", [{ to: vaultAddr, data: selector }, "latest"]);
+  if (!res || res.length < 42) return null;
+  return ("0x" + res.slice(-40)).toLowerCase();
 }
 
 async function getUserClaimCount(vaultAddr, githubUserId) {
@@ -157,6 +195,17 @@ async function githubFetch(path, accessToken) {
   return res.json();
 }
 
+async function fetchAllOwnedRepos(accessToken) {
+  const all = [];
+  for (let page = 1; page <= 3; page++) {
+    const batch = await githubFetch(`/user/repos?type=owner&per_page=100&sort=updated&page=${page}`, accessToken);
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    all.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return all;
+}
+
 export default {
   async fetch(request, env) {
     const reqOrigin = request.headers.get("origin") || "";
@@ -207,7 +256,7 @@ export default {
     const rawVerifierPk = (env.VERIFIER_PRIVATE_KEY || "").trim();
     const verifierPk = rawVerifierPk ? (rawVerifierPk.startsWith("0x") ? rawVerifierPk : `0x${rawVerifierPk}`) : "";
 
-    // 1. Public Config & Health
+    // 1. Public Config & Health (includes live on-chain verifier match check)
     if (url.pathname === "/api/config" && request.method === "GET") {
       let verifierAddress = null;
       let verifierStatus = "missing_VERIFIER_PRIVATE_KEY_secret";
@@ -223,12 +272,21 @@ export default {
           }
         }
       }
+      let onChainVerifier = null;
+      try {
+        onChainVerifier = await getOnChainAddress(vaultAddress, SEL_VERIFIER);
+      } catch (_) {}
+      const verifierMatchesOnChain = Boolean(
+        verifierAddress && onChainVerifier && verifierAddress.toLowerCase() === onChainVerifier.toLowerCase()
+      );
       return json(
         {
-          ready: Boolean(ghClientId && ghClientSecret && verifierAddress),
+          ready: Boolean(ghClientId && ghClientSecret && verifierAddress && (onChainVerifier ? verifierMatchesOnChain : true)),
           githubClientId: ghClientId || null,
           vaultAddress,
           verifierAddress,
+          onChainVerifier,
+          verifierMatchesOnChain,
           verifierStatus,
           chainId,
           rules: {
@@ -282,7 +340,7 @@ export default {
 
         const [user, repos] = await Promise.all([
           githubFetch("/user", tokenData.access_token),
-          githubFetch("/user/repos?type=owner&per_page=100&sort=updated", tokenData.access_token),
+          fetchAllOwnedRepos(tokenData.access_token),
         ]);
 
         const nonForks = repos.filter((r) => !r.private && !r.fork);
@@ -333,7 +391,7 @@ export default {
       }
     }
 
-    // 4. Verify ownership, 1-time rule & <1000 max stars -> sign EIP-712 ClaimVoucher
+    // 4. Verify ownership, strict 1-time rule, <1000 max stars, EIP-712 sign & live EVM eth_call simulate
     if (url.pathname === "/api/voucher" && request.method === "POST") {
       try {
         const auth = request.headers.get("authorization") || "";
@@ -350,7 +408,7 @@ export default {
 
         const [user, allRepos, repo] = await Promise.all([
           githubFetch("/user", accessToken),
-          githubFetch("/user/repos?type=owner&per_page=100", accessToken),
+          fetchAllOwnedRepos(accessToken),
           githubFetch(`/repos/${repoFullName}`, accessToken),
         ]);
 
@@ -385,9 +443,11 @@ export default {
         }
 
         // Strict 1-time per GitHub user AND 1-time per repo checked live on Base Mainnet
-        const [userClaims, notched] = await Promise.all([
+        const [userClaims, notched, vaultOwner, onChainVerifier] = await Promise.all([
           getUserClaimCount(vaultAddress, user.id),
           isRepoNotched(vaultAddress, repo.id),
+          getOnChainAddress(vaultAddress, SEL_OWNER),
+          getOnChainAddress(vaultAddress, SEL_VERIFIER),
         ]);
         if (userClaims > 0) {
           return json({ error: "This GitHub account has already claimed its one-time NOTCH allocation" }, 409, corsOrigin);
@@ -396,12 +456,43 @@ export default {
           return json({ error: "This repository has already been notched on Base Mainnet" }, 409, corsOrigin);
         }
 
+        const nowSec = Math.floor(Date.now() / 1000);
+        const pending = pendingUserClaims.get(user.id);
+        if (pending && pending.expiresAt > nowSec && pending.repoId !== repo.id) {
+          return json(
+            { error: "A one-time claim voucher is already active for another repository on this GitHub account. Wait for it to expire or complete that claim." },
+            409,
+            corsOrigin
+          );
+        }
+
         if (!verifierPk) {
           return json({ error: "VERIFIER_PRIVATE_KEY is not configured yet" }, 503, corsOrigin);
         }
 
-        const deadline = BigInt(Math.floor(Date.now() / 1000) + VOUCHER_TTL_SECONDS);
         const account = privateKeyToAccount(verifierPk);
+        const recipientLower = recipient.toLowerCase();
+        if (
+          (vaultOwner && recipientLower === vaultOwner) ||
+          recipientLower === account.address.toLowerCase() ||
+          (onChainVerifier && recipientLower === onChainVerifier)
+        ) {
+          return json(
+            { error: "The protocol founder or verifier wallet cannot self-claim from BuilderGiftVault (enforced on-chain)." },
+            403,
+            corsOrigin
+          );
+        }
+
+        if (onChainVerifier && account.address.toLowerCase() !== onChainVerifier) {
+          return json(
+            { error: "Worker verifier key does not match BuilderGiftVault.verifier() on Base Mainnet." },
+            503,
+            corsOrigin
+          );
+        }
+
+        const deadline = BigInt(nowSec + VOUCHER_TTL_SECONDS);
 
         const signature = await account.signTypedData({
           domain: {
@@ -423,11 +514,24 @@ export default {
 
         const calldata = encodeClaimCalldata(user.id, repo.id, repo.stargazers_count, deadline, signature);
 
+        // Pre-flight Base Mainnet EVM simulation: proves signature, recipient, bounds & vault balance will succeed!
+        const sim = await simulateBaseClaim(recipient, vaultAddress, calldata);
+        if (!sim.ok) {
+          return json(
+            { error: `On-chain claim check rejected: ${sim.reason}` },
+            409,
+            corsOrigin
+          );
+        }
+
+        pendingUserClaims.set(user.id, { repoId: repo.id, expiresAt: nowSec + VOUCHER_TTL_SECONDS });
+
         return json(
           {
             chainId,
             builderGiftVaultAddress: vaultAddress,
             calldata,
+            simulatedOnBase: true,
             voucher: {
               recipient,
               githubUserId: user.id,
