@@ -28,6 +28,7 @@ contract BuilderGiftVault is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
     );
 
     IERC20 public token;
+    address public immutable deployer;
     address public verifier;
 
     uint256 public totalReposNotched;
@@ -50,6 +51,7 @@ contract BuilderGiftVault is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
     );
 
     error ZeroAddress();
+    error Unauthorized();
     error TokenAlreadySet();
     error TokenNotSet();
     error SelfTransferForbidden();
@@ -66,10 +68,12 @@ contract BuilderGiftVault is EIP712, Ownable2Step, Pausable, ReentrancyGuard {
         Ownable(initialOwner)
     {
         if (initialVerifier == address(0)) revert ZeroAddress();
+        deployer = msg.sender;
         verifier = initialVerifier;
     }
 
-    function setToken(address tokenAddress) external onlyOwner {
+    function setToken(address tokenAddress) external {
+        if (msg.sender != owner() && msg.sender != deployer) revert Unauthorized();
         if (address(token) != address(0)) revert TokenAlreadySet();
         if (tokenAddress == address(0)) revert ZeroAddress();
         token = IERC20(tokenAddress);

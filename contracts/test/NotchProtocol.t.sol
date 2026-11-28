@@ -7,6 +7,7 @@ import {BuilderGiftVault} from "../src/BuilderGiftVault.sol";
 import {LiquidityTrancheVault} from "../src/LiquidityTrancheVault.sol";
 import {NotchFeeSplitter} from "../src/NotchFeeSplitter.sol";
 import {FounderVesting} from "../src/FounderVesting.sol";
+import {NotchGenesisFactory} from "../src/NotchGenesisFactory.sol";
 
 contract NotchProtocolTest is Test {
     NotchToken public token;
@@ -179,5 +180,30 @@ contract NotchProtocolTest is Test {
         vm.warp(block.timestamp + 365 days);
         vesting.release(address(token));
         assertEq(token.balanceOf(founder), 1_000_000 ether);
+    }
+
+    function test_OneClickGenesisFactoryDeploy() public {
+        address metamaskUser = makeAddr("metamaskUser");
+        vm.prank(metamaskUser);
+        NotchGenesisFactory factory = new NotchGenesisFactory(
+            address(0),
+            address(0),
+            address(0),
+            address(0)
+        );
+
+        assertEq(factory.token().totalSupply(), 10_000_000 ether);
+        assertEq(factory.token().balanceOf(address(factory.giftVault())), 3_000_000 ether);
+        assertEq(factory.token().balanceOf(metamaskUser), 500_000 ether);
+        assertEq(factory.token().balanceOf(address(factory.lpVault())), 5_500_000 ether);
+        assertEq(factory.token().balanceOf(address(factory.founderVesting())), 1_000_000 ether);
+        assertEq(factory.giftVault().owner(), metamaskUser);
+        assertEq(factory.lpVault().owner(), metamaskUser);
+        assertEq(factory.feeSplitter().owner(), metamaskUser);
+
+        // User can immediately gift from BuilderGiftVault to a real builder
+        vm.prank(metamaskUser);
+        factory.giftVault().giftToBuilder(bob, 3003, 99001, 25);
+        assertEq(factory.token().balanceOf(bob), 25 ether);
     }
 }

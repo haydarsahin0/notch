@@ -21,6 +21,7 @@ contract LiquidityTrancheVault is Ownable2Step, ReentrancyGuard {
     uint256 public constant QUEUE_TIMELOCK = 48 hours;
 
     IERC20 public token;
+    address public immutable deployer;
     address public lpDestination;
 
     uint256 public lastReleaseTime;
@@ -44,6 +45,7 @@ contract LiquidityTrancheVault is Ownable2Step, ReentrancyGuard {
     event LpDestinationUpdated(address indexed oldDestination, address indexed newDestination);
 
     error ZeroAddress();
+    error Unauthorized();
     error TokenAlreadySet();
     error TokenNotSet();
     error AmountExceedsTrancheCap(uint256 amount);
@@ -56,10 +58,12 @@ contract LiquidityTrancheVault is Ownable2Step, ReentrancyGuard {
 
     constructor(address initialOwner, address initialLpDestination) Ownable(initialOwner) {
         if (initialLpDestination == address(0)) revert ZeroAddress();
+        deployer = msg.sender;
         lpDestination = initialLpDestination;
     }
 
-    function setToken(address tokenAddress) external onlyOwner {
+    function setToken(address tokenAddress) external {
+        if (msg.sender != owner() && msg.sender != deployer) revert Unauthorized();
         if (address(token) != address(0)) revert TokenAlreadySet();
         if (tokenAddress == address(0)) revert ZeroAddress();
         token = IERC20(tokenAddress);
