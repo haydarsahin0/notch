@@ -39,6 +39,16 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- Apple Liquid Glass Scroll Progress Hairline & Drifting Blue Aurora Backdrop -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="liquid-grid"></div>
+  </div>
+
   <!-- Crisp Brand SVG Sprite Sheet -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="ic-github" viewBox="0 0 24 24" fill="currentColor">
@@ -1174,9 +1184,63 @@
       } catch (_) {}
     });
 
+    function initLiquidGlassMotion() {
+      const progressBar = $("scrollProgress");
+      const topbar = document.querySelector(".topbar");
+      const updateScroll = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 18);
+      };
+      window.addEventListener("scroll", updateScroll, { passive: true });
+      updateScroll();
+
+      // Staggered blur-to-sharp scroll reveals
+      const targets = document.querySelectorAll(
+        ".section-head, .manifesto-col, .diagram-frame, .supply-bar, .vault-row, .proof-card, .lookup-box, .passport-paper, .star-frame"
+      );
+      targets.forEach((el, idx) => {
+        el.classList.add("reveal");
+        const localDelay = (idx % 4) * 65;
+        el.style.setProperty("--delay", `${localDelay}ms`);
+      });
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
+        targets.forEach((el) => io.observe(el));
+      } else {
+        targets.forEach((el) => el.classList.add("in"));
+      }
+
+      // Interactive cursor-tracking Liquid Glass specular sheen & micro 3D tilt (desktop pointers)
+      if (window.matchMedia("(pointer: fine)").matches) {
+        const glassCards = document.querySelectorAll(
+          ".spec-panel, .diagram-frame, .vault-row, .proof-card, .lookup-box, .star-frame, .manifesto-col"
+        );
+        glassCards.forEach((card) => {
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty("--mx", `${x}px`);
+            card.style.setProperty("--my", `${y}px`);
+          });
+        });
+      }
+    }
+
     renderPassport();
     handleOAuthReturn();
     hydrateLiveOnChainData();
+    initLiquidGlassMotion();
   </script>
 </body>
 </html>
