@@ -1,5 +1,5 @@
-# Keep GitHub Linguist focused on protocol smart contracts (Solidity), Worker API, and radar scripts
-web/* linguist-vendored
-web/** linguist-vendored
-*.html linguist-vendored
-*.css linguist-vendored
+# Exclude static web/ HTML & CSS assets from GitHub Linguist so Solidity is the primary language
+web/* linguist-vendored=true linguist-detectable=false
+web/** linguist-vendored=true linguist-detectable=false
+*.html linguist-vendored=true linguist-detectable=false
+*.css linguist-vendored=true linguist-detectable=false
