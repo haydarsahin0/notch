@@ -316,6 +316,43 @@
       <div id="batchLog" style="margin-top:8px; font-family:var(--mono); font-size:11px; line-height:1.6;"></div>
     </section>
 
+    <section class="rpc-bar" style="border-color: var(--hold);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div style="font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--hold);">
+          BASE X RADAR (SON 1 SAAT SICAK TWEETLER · 0 TL)
+        </div>
+        <div style="font-family:var(--mono); font-size:11px; color:var(--ink-soft);">
+          Videonu alıntıla · 1–2 samimi cümle · sıfır bot hissi
+        </div>
+      </div>
+      <div class="verifier-actions" style="margin-bottom:12px;">
+        <a class="btn btn-primary" target="_blank" rel="noreferrer" href="https://x.com/search?q=(%22on%20base%22%20OR%20%22base%20mainnet%22%20OR%20%22%23BuildOnBase%22%20OR%20%22%40base%22)%20min_faves%3A15%20-filter%3Aretweets%20within_time%3A1h&amp;src=typed_query">Son 1 Saat En Sıcak (15+ ❤️)</a>
+        <a class="btn" target="_blank" rel="noreferrer" href="https://x.com/search?q=(%22building%20on%20base%22%20OR%20%22shipped%20on%20base%22%20OR%20%22onchainkit%22%20OR%20%22x402%22%20OR%20%22farcaster%22%20base)%20min_faves%3A10%20-filter%3Aretweets%20within_time%3A3h&amp;src=typed_query">Son 3 Saat Base Devs (10+ ❤️)</a>
+        <a class="btn" target="_blank" rel="noreferrer" href="https://x.com/search?q=(from%3Ajessepollak%20OR%20from%3Abase%20OR%20from%3ABuildOnBase%20OR%20from%3ACoinbaseDev)%20-filter%3Areplies&amp;src=typed_query&amp;f=live">Jesse &amp; Base Resmi</a>
+        <a class="btn" target="_blank" rel="noreferrer" href="https://x.com/search?q=(%22base%20chain%22%20OR%20%22base%20ecosystem%22%20OR%20%22uniswap%22%20%22base%22)%20min_faves%3A20%20-filter%3Aretweets%20within_time%3A1h&amp;src=typed_query">Son 1 Saat DeFi / Token (20+ ❤️)</a>
+      </div>
+      <div class="verifier-grid">
+        <div class="field">
+          <label>Tweet'in Havası</label>
+          <select id="xReplyVibe">
+            <option value="builder">Bir Builder / Proje Paylaşımı</option>
+            <option value="ecosystem">Base Ekosistem / Genel Yorum</option>
+            <option value="official">Jesse Pollak / Resmi Base Tweeti</option>
+            <option value="token">DeFi / Token / Likidite Konusu</option>
+            <option value="turkish">Türkçe Base / Kripto Tweeti</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Hazır Samimi Reply (1–2 Cümle · İstersen Düzenle)</label>
+          <textarea id="xReplyOut" rows="3" style="width:100%; border:1px solid var(--border-strong); background:var(--panel); color:var(--ink); border-radius:4px; padding:8px 10px; font-family:var(--sans); font-size:13px; line-height:1.45; resize:vertical;"></textarea>
+        </div>
+        <div class="verifier-actions">
+          <button class="btn" id="xReplyRollBtn" type="button">Farklı Cümle Çek</button>
+          <button class="btn btn-buy" id="xReplyCopyBtn" type="button">Kopyala</button>
+        </div>
+      </div>
+    </section>
+
     <section class="kpi-rail">
       <div class="kpi"><div class="kpi-label">Benim Cüzdanım</div><div class="kpi-val" id="kpiMyBal">0 NTCH</div><div class="kpi-sub" id="kpiMyPct">%85 ücret + LP cüzdanı</div></div>
       <div class="kpi"><div class="kpi-label">Kasalar (Hediye + LP)</div><div class="kpi-val" id="kpiVaultBal">0 NTCH</div><div class="kpi-sub">3M Hediye + 5,5M Kademeli LP</div></div>
@@ -1036,6 +1073,55 @@
         $("batchSendBtn").disabled = false;
       }
     });
+
+    const X_HUMAN_REPLIES = {
+      builder: [
+        "Love seeing people actually ship real code on Base instead of just talking about it. I built a small open source project here for solo devs sitting between 5 and 100 GitHub stars, dropped a quick clip below.",
+        "This is why Base feels different right now, people are shipping actual tools again. Been working on a tiny MIT open source thing on Base for early 5 to 100 star repos, shared a short intro below.",
+        "Super clean build. I am tinkering solo on Base too with an open source project for small GitHub repos before VCs ever notice them, curious what you think.",
+        "Respect for shipping in public on Base. Built a small open source project for indie devs in that quiet 5 to 100 star phase on GitHub, quick video below if you are curious."
+      ],
+      ecosystem: [
+        "Base really is the easiest chain to ship a solo idea on without raising a dime. Just launched a small open source project for 5 to 100 star GitHub builders here, quick intro below.",
+        "Quiet builders on Base are carrying the whole cycle right now. Made a small open source project specifically for devs stuck in that early 5 to 100 star stage on GitHub, short demo below.",
+        "Low fees make weird small experiments actually possible again. Built a tiny Base project where early GitHub devs verify their repo and claim 1 token per star, short clip below.",
+        "Honestly the builder energy on Base right now is unmatched. Shipped a small MIT open source protocol here for early indie GitHub repos, shared a quick walkthrough below."
+      ],
+      official: [
+        "Shipping solo on Base this week and it still surprises me how smooth deploying and verifying everything is. Built an open source project for early 5 to 100 star GitHub repos, quick demo below.",
+        "Built a small open source experiment on Base for solo GitHub developers between 5 and 100 stars who have zero VC backing. Still early, would love any honest feedback.",
+        "Just deployed my first full open source Solidity protocol on Base for indie GitHub builders between 5 and 100 stars. Put a quick walkthrough video below if anyone wants to check it out."
+      ],
+      token: [
+        "Refreshing to see real talk on Base instead of copy paste rugs. Everything I shipped for NOTCH is fixed supply, 0% tax, locked Solidity vaults, and built for small GitHub builders, short intro below.",
+        "Got tired of zero utility launches so I built a tiny MIT open source Base token strictly for 5 to 100 star indie GitHub devs with locked vaults and a 15% burn. Quick clip below if you want to poke at the contracts.",
+        "This is why I locked 90% of supply in Solidity vaults and made every contract MIT open source on Base. Built it for small 5 to 100 star GitHub repos, quick demo below."
+      ],
+      turkish: [
+        "Base tarafında gerçekten bir şeyler üretenleri görmek çok güzel. Ben de 5 ile 100 yıldız arası tek başına kod yazan GitHub geliştiricileri için açık kaynak ufak bir proje çıkardım, aşağıda kısa videosu var göz atmak istersen.",
+        "Tam olarak bu yüzden kendi projemi Base ağında çıkardım, işlem ücretleri düşük olunca ufak deneyler gerçekten mümkün oluyor. Erken aşama indie GitHub repoları için açık kaynak bir protokol yazdım, aşağıda kısa özeti var.",
+        "Kopyala yapıştır projelerden sıkıldığım için tamamen açık kaynak ve kilitli kasalı ufak bir Base projesi geliştirdim. Sadece 5 ile 100 yıldız arası bağımsız geliştiricilere odaklı, aşağıda kısa tanıtımı var fikirlerini duymak isterim."
+      ]
+    };
+    const xReplyIdx = { builder: 0, ecosystem: 0, official: 0, token: 0, turkish: 0 };
+    function rollXReply() {
+      const vibe = $("xReplyVibe").value;
+      const list = X_HUMAN_REPLIES[vibe] || X_HUMAN_REPLIES.builder;
+      $("xReplyOut").value = list[xReplyIdx[vibe] % list.length];
+      xReplyIdx[vibe]++;
+    }
+    $("xReplyVibe").addEventListener("change", rollXReply);
+    $("xReplyRollBtn").addEventListener("click", rollXReply);
+    $("xReplyCopyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("xReplyOut").value);
+        $("xReplyCopyBtn").textContent = "Kopyalandı!";
+        setTimeout(() => { $("xReplyCopyBtn").textContent = "Kopyala"; }, 1400);
+      } catch (_) {
+        $("xReplyOut").select();
+      }
+    });
+    rollXReply();
 
     function lockAdminPanel() {
       sessionStorage.removeItem(ADMIN_SESSION_KEY);
