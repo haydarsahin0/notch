@@ -294,9 +294,15 @@
           <textarea id="batchAddrInput" rows="4" placeholder="0x... (her satıra bir 0x adresi yapıştır)" style="width:100%; font-family:var(--mono); font-size:12px; padding:8px 10px; border:2px solid var(--ink); background:var(--paper); color:var(--ink); resize:vertical;"></textarea>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <div class="field">
-            <label>Kişi Başı Miktar ($NTCH)</label>
-            <input type="number" id="batchAmountInput" value="200" min="1" max="10000" />
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <div class="field">
+              <label>Baz Miktar ($NTCH)</label>
+              <input type="number" id="batchAmountInput" value="200" min="1" max="10000" />
+            </div>
+            <div class="field">
+              <label>± Rastgele Sapma</label>
+              <input type="number" id="batchSpreadInput" value="50" min="0" max="5000" />
+            </div>
           </div>
           <div class="verifier-actions">
             <button class="btn" id="batchCleanBtn" type="button">Listeyi Temizle</button>
@@ -305,7 +311,7 @@
         </div>
       </div>
       <div class="rpc-msg" id="batchMsg">
-        Dev cüzdanındaki serbest <code>$NTCH</code> bakiyenden her geçerli <code>0x...</code> adresine Base Mainnet'te doğrudan <code>transfer()</code> gönderir (~$0,002/işlem). Onaylar sırayla Coinbase Wallet'ta açılır ve her işlemin Blockscout linki burada listelenir.
+        Dev cüzdanındaki serbest <code>$NTCH</code> bakiyenden her geçerli <code>0x...</code> adresine <b>baz miktar ± sapma</b> aralığında (ör. <code>150–250 $NTCH</code>) rastgele tam sayı <code>transfer()</code> gönderir (~$0,002/işlem).
       </div>
       <div id="batchLog" style="margin-top:8px; font-family:var(--mono); font-size:11px; line-height:1.6;"></div>
     </section>
@@ -937,6 +943,14 @@
       }
     });
 
+    function randomIntInclusive(min, max) {
+      if (max <= min) return min;
+      const span = max - min + 1;
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      return min + (arr[0] % span);
+    }
+
     function parseBatchAddresses() {
       const raw = $("batchAddrInput").value || "";
       const matches = raw.match(/0x[a-fA-F0-9]{40}/g) || [];
@@ -950,22 +964,28 @@
         }
       }
       const amt = Math.max(1, Math.floor(Number($("batchAmountInput").value) || 200));
-      $("batchSummaryLabel").textContent = `${unique.length} geçerli adres · ${(unique.length * amt).toLocaleString("tr-TR")} $NTCH`;
-      return { unique, amt };
+      const spread = Math.max(0, Math.floor(Number($("batchSpreadInput").value) || 0));
+      const minAmt = Math.max(1, amt - spread);
+      const maxAmt = amt + spread;
+      const rangeTxt = spread > 0 ? `${minAmt}–${maxAmt}` : `${amt}`;
+      $("batchSummaryLabel").textContent = `${unique.length} geçerli adres · kişi başı ${rangeTxt} $NTCH (~${(unique.length * amt).toLocaleString("tr-TR")} $NTCH)`;
+      return { unique, amt, spread, minAmt, maxAmt };
     }
 
     $("batchAddrInput").addEventListener("input", parseBatchAddresses);
     $("batchAmountInput").addEventListener("input", parseBatchAddresses);
+    $("batchSpreadInput").addEventListener("input", parseBatchAddresses);
 
     $("batchCleanBtn").addEventListener("click", () => {
-      const { unique, amt } = parseBatchAddresses();
+      const { unique, amt, spread, minAmt, maxAmt } = parseBatchAddresses();
       $("batchAddrInput").value = unique.join("\n");
       $("batchMsg").className = "rpc-msg ok";
-      $("batchMsg").textContent = `${unique.length} benzersiz 0x adresi temizlendi (Toplam: ${(unique.length * amt).toLocaleString("tr-TR")} $NTCH).`;
+      const rangeTxt = spread > 0 ? `${minAmt}–${maxAmt} $NTCH rastgele` : `${amt} $NTCH sabit`;
+      $("batchMsg").textContent = `${unique.length} benzersiz 0x adresi temizlendi (${rangeTxt} · tahmini toplam ~${(unique.length * amt).toLocaleString("tr-TR")} $NTCH).`;
     });
 
     $("batchSendBtn").addEventListener("click", async () => {
-      const { unique, amt } = parseBatchAddresses();
+      const { unique, minAmt, maxAmt } = parseBatchAddresses();
       const msg = $("batchMsg");
       const log = $("batchLog");
       if (!unique.length) {
@@ -983,12 +1003,14 @@
       try {
         try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); } catch (_) {}
         const [from] = await window.ethereum.request({ method: "eth_requestAccounts" });
-        const weiHex = (BigInt(amt) * (10n ** 18n)).toString(16).padStart(64, "0");
         let sent = 0;
+        let totalNtchSent = 0;
         for (let i = 0; i < unique.length; i++) {
           const to = unique[i];
+          const chosenAmt = randomIntInclusive(minAmt, maxAmt);
+          const weiHex = (BigInt(chosenAmt) * (10n ** 18n)).toString(16).padStart(64, "0");
           msg.className = "rpc-msg";
-          msg.textContent = `[${i + 1}/${unique.length}] ${shortAddr(to)} adresine ${amt} $NTCH gönderiliyor — Coinbase Wallet'ta onayla...`;
+          msg.textContent = `[${i + 1}/${unique.length}] ${shortAddr(to)} adresine ${chosenAmt} $NTCH gönderiliyor — Coinbase Wallet'ta onayla...`;
           // ERC20 transfer(address,uint256) selector = 0xa9059cbb
           const data = "0xa9059cbb" + to.slice(2).toLowerCase().padStart(64, "0") + weiHex;
           const txHash = await window.ethereum.request({
@@ -996,16 +1018,17 @@
             params: [{ from, to: LIVE_BASE.token, data }]
           });
           sent++;
+          totalNtchSent += chosenAmt;
           const safeTx = /^0x[a-fA-F0-9]{64}$/.test(String(txHash || "")) ? txHash : "";
           const row = document.createElement("div");
           row.style.color = "var(--buy)";
           row.innerHTML = safeTx
-            ? `✓ ${i + 1}. ${to} → ${amt} $NTCH · <a href="https://base.blockscout.com/tx/${safeTx}" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:underline;">Blockscout Tx</a>`
-            : `✓ ${i + 1}. ${to} → ${amt} $NTCH gönderildi`;
+            ? `✓ ${i + 1}. ${to} → <b>${chosenAmt} $NTCH</b> · <a href="https://base.blockscout.com/tx/${safeTx}" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:underline;">Blockscout Tx</a>`
+            : `✓ ${i + 1}. ${to} → <b>${chosenAmt} $NTCH</b> gönderildi`;
           log.appendChild(row);
         }
         msg.className = "rpc-msg ok";
-        msg.textContent = `Tamamlandı! ${sent}/${unique.length} adrese kişi başı ${amt} $NTCH (Toplam ${(sent * amt).toLocaleString("tr-TR")} $NTCH) gönderildi!`;
+        msg.textContent = `Tamamlandı! ${sent}/${unique.length} adrese rastgele (${minAmt}–${maxAmt}) toplam ${totalNtchSent.toLocaleString("tr-TR")} $NTCH gönderildi!`;
       } catch (e) {
         msg.className = "rpc-msg err";
         msg.textContent = `Gönderim durduruldu / hata: ${e.message || e}`;
