@@ -138,9 +138,11 @@
     .badge-studio { padding: 18px; background: var(--paper-3); border: 2px solid var(--rule-strong); display: none; }
     .code-box { font-family: var(--mono); font-size: 12px; background: #fff; border: 1px solid var(--rule-strong); padding: 10px; margin: 12px 0; overflow-x: auto; white-space: nowrap; }
 
+    .batch-span { grid-column: span 2; }
     @media (max-width: 1040px) {
       .rpc-grid { grid-template-columns: 1fr 1fr; }
       .verifier-grid { grid-template-columns: 1fr; }
+      .batch-span { grid-column: auto; }
       .kpi-rail { grid-template-columns: repeat(3, 1fr); }
       .split-cards { grid-template-columns: 1fr; }
     }
@@ -275,6 +277,37 @@
       <div class="rpc-msg" id="verifierMsg">
         Bu anahtar tamamen senin cihazının RAM'inde üretilir ve içinde 0 ETH bulunur. 1) <b>0-ETH Anahtar Üret</b> → 2) <b>Key Kopyala</b> (Cloudflare <code>VERIFIER_PRIVATE_KEY</code> için) → 3) <b>Kontrata Tanıt</b> (Coinbase Wallet'ta onayla).
       </div>
+    </section>
+
+    <section class="rpc-bar" style="border-color: var(--buy);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div style="font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--buy);">
+          TOPLU $NTCH GÖNDERİCİ (DEV CÜZDANINDAN · HER ADRESE 200 $NTCH)
+        </div>
+        <div style="font-family:var(--mono); font-size:11px; color:var(--ink-soft);" id="batchSummaryLabel">
+          0 geçerli adres · 0 $NTCH
+        </div>
+      </div>
+      <div class="verifier-grid">
+        <div class="field batch-span">
+          <label>Alıcı Base/EVM Adresleri (Alt alta yapıştır — geçersiz ve tekrar edenler otomatik temizlenir)</label>
+          <textarea id="batchAddrInput" rows="4" placeholder="0x... (her satıra bir 0x adresi yapıştır)" style="width:100%; font-family:var(--mono); font-size:12px; padding:8px 10px; border:2px solid var(--ink); background:var(--paper); color:var(--ink); resize:vertical;"></textarea>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="field">
+            <label>Kişi Başı Miktar ($NTCH)</label>
+            <input type="number" id="batchAmountInput" value="200" min="1" max="10000" />
+          </div>
+          <div class="verifier-actions">
+            <button class="btn" id="batchCleanBtn" type="button">Listeyi Temizle</button>
+            <button class="btn btn-buy" id="batchSendBtn" type="button">Coinbase Wallet ile Gönder</button>
+          </div>
+        </div>
+      </div>
+      <div class="rpc-msg" id="batchMsg">
+        Dev cüzdanındaki serbest <code>$NTCH</code> bakiyenden her geçerli <code>0x...</code> adresine Base Mainnet'te doğrudan <code>transfer()</code> gönderir (~$0,002/işlem). Onaylar sırayla Coinbase Wallet'ta açılır ve her işlemin Blockscout linki burada listelenir.
+      </div>
+      <div id="batchLog" style="margin-top:8px; font-family:var(--mono); font-size:11px; line-height:1.6;"></div>
     </section>
 
     <section class="kpi-rail">
@@ -901,6 +934,83 @@
       } catch (e) {
         msg.className = "rpc-msg err";
         msg.textContent = `setVerifier iptal / hata: ${e.message || e}`;
+      }
+    });
+
+    function parseBatchAddresses() {
+      const raw = $("batchAddrInput").value || "";
+      const matches = raw.match(/0x[a-fA-F0-9]{40}/g) || [];
+      const unique = [];
+      const seen = new Set();
+      for (const a of matches) {
+        const low = a.toLowerCase();
+        if (!seen.has(low) && low !== "0x0000000000000000000000000000000000000000") {
+          seen.add(low);
+          unique.push(a);
+        }
+      }
+      const amt = Math.max(1, Math.floor(Number($("batchAmountInput").value) || 200));
+      $("batchSummaryLabel").textContent = `${unique.length} geçerli adres · ${(unique.length * amt).toLocaleString("tr-TR")} $NTCH`;
+      return { unique, amt };
+    }
+
+    $("batchAddrInput").addEventListener("input", parseBatchAddresses);
+    $("batchAmountInput").addEventListener("input", parseBatchAddresses);
+
+    $("batchCleanBtn").addEventListener("click", () => {
+      const { unique, amt } = parseBatchAddresses();
+      $("batchAddrInput").value = unique.join("\n");
+      $("batchMsg").className = "rpc-msg ok";
+      $("batchMsg").textContent = `${unique.length} benzersiz 0x adresi temizlendi (Toplam: ${(unique.length * amt).toLocaleString("tr-TR")} $NTCH).`;
+    });
+
+    $("batchSendBtn").addEventListener("click", async () => {
+      const { unique, amt } = parseBatchAddresses();
+      const msg = $("batchMsg");
+      const log = $("batchLog");
+      if (!unique.length) {
+        msg.className = "rpc-msg err";
+        msg.textContent = "Önce en az 1 geçerli 0x... Base/EVM adresi yapıştır.";
+        return;
+      }
+      if (!window.ethereum) {
+        msg.className = "rpc-msg err";
+        msg.textContent = "Coinbase Wallet tarayıcısından açmalısın.";
+        return;
+      }
+      $("batchSendBtn").disabled = true;
+      log.innerHTML = "";
+      try {
+        try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); } catch (_) {}
+        const [from] = await window.ethereum.request({ method: "eth_requestAccounts" });
+        const weiHex = (BigInt(amt) * (10n ** 18n)).toString(16).padStart(64, "0");
+        let sent = 0;
+        for (let i = 0; i < unique.length; i++) {
+          const to = unique[i];
+          msg.className = "rpc-msg";
+          msg.textContent = `[${i + 1}/${unique.length}] ${shortAddr(to)} adresine ${amt} $NTCH gönderiliyor — Coinbase Wallet'ta onayla...`;
+          // ERC20 transfer(address,uint256) selector = 0xa9059cbb
+          const data = "0xa9059cbb" + to.slice(2).toLowerCase().padStart(64, "0") + weiHex;
+          const txHash = await window.ethereum.request({
+            method: "eth_sendTransaction",
+            params: [{ from, to: LIVE_BASE.token, data }]
+          });
+          sent++;
+          const safeTx = /^0x[a-fA-F0-9]{64}$/.test(String(txHash || "")) ? txHash : "";
+          const row = document.createElement("div");
+          row.style.color = "var(--buy)";
+          row.innerHTML = safeTx
+            ? `✓ ${i + 1}. ${to} → ${amt} $NTCH · <a href="https://base.blockscout.com/tx/${safeTx}" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:underline;">Blockscout Tx</a>`
+            : `✓ ${i + 1}. ${to} → ${amt} $NTCH gönderildi`;
+          log.appendChild(row);
+        }
+        msg.className = "rpc-msg ok";
+        msg.textContent = `Tamamlandı! ${sent}/${unique.length} adrese kişi başı ${amt} $NTCH (Toplam ${(sent * amt).toLocaleString("tr-TR")} $NTCH) gönderildi!`;
+      } catch (e) {
+        msg.className = "rpc-msg err";
+        msg.textContent = `Gönderim durduruldu / hata: ${e.message || e}`;
+      } finally {
+        $("batchSendBtn").disabled = false;
       }
     });
 
