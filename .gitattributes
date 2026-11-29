@@ -1,2 +1,5 @@
-# Keep GitHub Linguist focused on protocol smart contracts, Worker API, and radar scripts
+# Keep GitHub Linguist focused on protocol smart contracts (Solidity), Worker API, and radar scripts
+web/* linguist-vendored
 web/** linguist-vendored
+*.html linguist-vendored
+*.css linguist-vendored
