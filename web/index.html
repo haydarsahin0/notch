@@ -106,11 +106,14 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="btn" href="https://github.com/haydarsahin0/notch" target="_blank" rel="noreferrer">
+        <a class="btn nav-gh-btn" href="https://github.com/haydarsahin0/notch" target="_blank" rel="noreferrer">
           <svg class="icon"><use href="#ic-github"/></svg>
-          GitHub
           <span class="star-count" id="navStarCount">★</span>
         </a>
+        <button class="btn btn-wallet" id="navWalletBtn" type="button" aria-haspopup="dialog" aria-controls="walletModal">
+          <svg class="icon"><use href="#ic-wallet"/></svg>
+          <span id="navWalletLabel">Connect Wallet</span>
+        </button>
         <a class="btn btn-primary" href="https://app.uniswap.org/swap?chain=base&amp;inputCurrency=ETH&amp;outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b" target="_blank" rel="noreferrer">
           <svg class="icon"><use href="#ic-uniswap"/></svg>
           Buy $NTCH
@@ -790,6 +793,83 @@
     </div>
   </footer>
 
+  <!-- APPLE LIQUID GLASS WALLET MODAL & ACCOUNT SHEET -->
+  <div class="wallet-backdrop" id="walletBackdrop" role="dialog" aria-modal="true" aria-labelledby="wmTitle" aria-hidden="true">
+    <div class="wallet-modal" id="walletModal">
+      <div class="wm-head">
+        <div>
+          <div class="wm-eyebrow" id="wmEyebrow">BASE MAINNET · CHAIN ID 8453</div>
+          <h3 class="wm-title" id="wmTitle">Connect a Base Wallet</h3>
+        </div>
+        <button class="wm-close" id="wmCloseBtn" type="button" aria-label="Close wallet dialog">&times;</button>
+      </div>
+
+      <!-- Disconnected view: EIP-6963 + legacy wallets + mobile deep-links -->
+      <div id="wmConnectView">
+        <div class="wm-list" id="wmWalletList"></div>
+        <div class="wm-status" id="wmStatus"></div>
+        <div class="wm-foot">
+          <span>Read-only connect · Zero gas</span>
+          <span>Base Mainnet (8453)</span>
+        </div>
+      </div>
+
+      <!-- Connected view: live balances + quick actions -->
+      <div id="wmAccountView" style="display:none;">
+        <div class="wm-account-hero">
+          <div class="wm-orb-avatar" id="wmOrbAvatar"></div>
+          <div style="min-width:0; flex:1;">
+            <div class="wm-acc-addr" id="wmAccAddr">0x0000...0000</div>
+            <div class="wm-acc-meta">
+              <span id="wmAccWalletName">Base Wallet</span>
+              <span class="wm-net-pill" id="wmNetPill">● Base Mainnet</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="wmSwitchBaseBtn" type="button" style="width:100%; margin-bottom:12px; display:none;">
+          <svg class="icon"><use href="#ic-base"/></svg>
+          Switch Network to Base Mainnet
+        </button>
+
+        <div class="wm-bal-grid">
+          <div class="wm-bal-card accent">
+            <div class="wm-bal-label">$NTCH Balance</div>
+            <div class="wm-bal-val" id="wmNtchBal">...</div>
+          </div>
+          <div class="wm-bal-card">
+            <div class="wm-bal-label">ETH on Base</div>
+            <div class="wm-bal-val" id="wmEthBal">...</div>
+          </div>
+        </div>
+
+        <div class="wm-action-grid">
+          <button class="btn" id="wmCopyAddrBtn" type="button">
+            <svg class="icon-sm"><use href="#ic-copy"/></svg>
+            Copy Address
+          </button>
+          <button class="btn" id="wmWatchAssetBtn" type="button">
+            <svg class="icon-sm"><use href="#ic-wallet"/></svg>
+            Add $NTCH
+          </button>
+          <a class="btn" id="wmExplorerLink" href="https://base.blockscout.com" target="_blank" rel="noreferrer">
+            <svg class="icon-sm"><use href="#ic-ext"/></svg>
+            Blockscout
+          </a>
+          <button class="btn" id="wmGoClaimBtn" type="button">
+            <svg class="icon-sm"><use href="#ic-github"/></svg>
+            Claim 5–100★
+          </button>
+        </div>
+
+        <button class="btn btn-danger-glass" id="wmDisconnectBtn" type="button">
+          Disconnect Wallet
+        </button>
+        <div class="wm-status" id="wmAccountStatus"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const NTCH_TOKEN = "0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b";
     const BUILDER_GIFT_VAULT = "0xa9af4c22e4ecdf6caee7be61aabd250c9d956314";
@@ -863,15 +943,467 @@
       }));
     }
 
-    async function addNtchToWallet() {
-      if (!window.ethereum) {
-        try { await navigator.clipboard.writeText(NTCH_TOKEN); } catch (_) {}
-        showToast("Contract copied. Open inside Coinbase Wallet browser or unhide NTCH in Settings → Hide assets.");
+    // === APPLE LIQUID GLASS WALLET ENGINE (EIP-6963 + BASE MAINNET 8453) ===
+    const BASE_CHAIN_HEX = "0x2105";
+    const BASE_CHAIN_PARAMS = {
+      chainId: BASE_CHAIN_HEX,
+      chainName: "Base",
+      nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+      rpcUrls: ["https://mainnet.base.org"],
+      blockExplorerUrls: ["https://basescan.org"]
+    };
+    const WALLET_PREF_KEY = "notch_wallet_pref_v1";
+    const discoveredProviders = new Map();
+    const walletState = {
+      provider: null,
+      rdns: null,
+      name: null,
+      account: null,
+      chainId: null,
+      ntchText: null,
+      ethText: null,
+      boundProvider: null
+    };
+
+    function shortAddr(a) {
+      return a ? `${a.slice(0, 6)}...${a.slice(-4)}` : "";
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function makeWalletSvg(kind) {
+      if (kind === "coinbase") {
+        return `<svg width="26" height="26" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#0052FF"/><circle cx="16" cy="16" r="9.5" fill="#fff"/><rect x="12.5" y="12.5" width="7" height="7" rx="1.5" fill="#0052FF"/></svg>`;
+      }
+      if (kind === "metamask") {
+        return `<svg width="26" height="26" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#F6851B"/><path d="M24 8 17 13.2l1.3-3.1L24 8ZM8 8l6.9 5.3-1.2-3.2L8 8Zm13.4 12.6-1.8 2.8 4 1.1 1.1-3.8-3.3-.1Zm-14.1.1 1.1 3.8 4-1.1-1.8-2.8-3.3.1Z" fill="#fff"/></svg>`;
+      }
+      return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4"/><circle cx="16" cy="12" r="1" fill="#93c5fd"/></svg>`;
+    }
+
+    function registerEip6963() {
+      window.addEventListener("eip6963:announceProvider", (ev) => {
+        const d = ev && ev.detail;
+        if (!d || !d.provider || !d.info) return;
+        const key = d.info.rdns || d.info.uuid || d.info.name;
+        discoveredProviders.set(key, {
+          rdns: key,
+          name: d.info.name || "Browser Wallet",
+          icon: d.info.icon || "",
+          provider: d.provider
+        });
+        if ($("walletBackdrop").classList.contains("open") && !walletState.account) {
+          renderWalletOptions();
+        }
+      });
+      window.dispatchEvent(new Event("eip6963:requestProvider"));
+    }
+
+    function getDetectedWallets() {
+      const list = Array.from(discoveredProviders.values());
+      const seenProviders = new Set(list.map((w) => w.provider));
+      const legacyList = Array.isArray(window.ethereum && window.ethereum.providers)
+        ? window.ethereum.providers
+        : (window.ethereum ? [window.ethereum] : []);
+
+      for (const p of legacyList) {
+        if (!p || seenProviders.has(p)) continue;
+        seenProviders.add(p);
+        let name = "Browser Wallet";
+        let rdns = "legacy.injected";
+        let iconKind = "generic";
+        if (p.isCoinbaseWallet) { name = "Coinbase Wallet"; rdns = "com.coinbase.wallet"; iconKind = "coinbase"; }
+        else if (p.isRabby) { name = "Rabby Wallet"; rdns = "io.rabby"; }
+        else if (p.isRainbow) { name = "Rainbow"; rdns = "me.rainbow"; }
+        else if (p.isPhantom) { name = "Phantom"; rdns = "app.phantom"; }
+        else if (p.isBraveWallet) { name = "Brave Wallet"; rdns = "com.brave.wallet"; }
+        else if (p.isTrust) { name = "Trust Wallet"; rdns = "com.trustwallet.app"; }
+        else if (p.isMetaMask) { name = "MetaMask"; rdns = "io.metamask"; iconKind = "metamask"; }
+        if (!list.some((w) => w.rdns === rdns)) {
+          list.push({ rdns, name, icon: "", iconKind, provider: p });
+        }
+      }
+
+      // Put Coinbase Wallet first on Base, then alphabetical
+      list.sort((a, b) => {
+        const ac = /coinbase/i.test(a.name) ? -1 : 0;
+        const bc = /coinbase/i.test(b.name) ? -1 : 0;
+        if (ac !== bc) return ac - bc;
+        return a.name.localeCompare(b.name);
+      });
+      return list;
+    }
+
+    function getActiveProvider() {
+      return walletState.provider || window.ethereum || null;
+    }
+
+    async function ensureBaseMainnet(provider) {
+      if (!provider) return false;
+      try {
+        await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: BASE_CHAIN_HEX }] });
+        return true;
+      } catch (err) {
+        const msg = String((err && err.message) || "");
+        if (err && (err.code === 4902 || msg.includes("4902") || /unrecognized chain|not been added/i.test(msg))) {
+          try {
+            await provider.request({ method: "wallet_addEthereumChain", params: [BASE_CHAIN_PARAMS] });
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+        return false;
+      }
+    }
+
+    function setOrbGradient(addr) {
+      const hex = (addr || "0x0052ff38bdf8").slice(2).padEnd(12, "0");
+      const h1 = (parseInt(hex.slice(0, 4), 16) % 85) + 190; // luminous blue-cyan range
+      const h2 = (h1 + 38 + (parseInt(hex.slice(4, 8), 16) % 45)) % 360;
+      const h3 = (parseInt(hex.slice(8, 12), 16) % 360);
+      $("wmOrbAvatar").style.background = `radial-gradient(circle at 28% 26%, hsl(${h1}, 96%, 72%) 0%, hsl(${h2}, 88%, 50%) 54%, hsl(${h3}, 78%, 26%) 100%)`;
+    }
+
+    function setWmStatus(msg, cls = "") {
+      const el = $("wmStatus");
+      el.className = "wm-status" + (cls ? " " + cls : "");
+      el.textContent = msg;
+    }
+
+    function setWmAccountStatus(msg, cls = "") {
+      const el = $("wmAccountStatus");
+      el.className = "wm-status" + (cls ? " " + cls : "");
+      el.textContent = msg;
+    }
+
+    function renderTopbarWallet() {
+      const btn = $("navWalletBtn");
+      if (!walletState.account) {
+        btn.className = "btn btn-wallet";
+        btn.innerHTML = `<svg class="icon"><use href="#ic-wallet"/></svg><span id="navWalletLabel">Connect Wallet</span>`;
         return;
       }
+      const isBase = !walletState.chainId || walletState.chainId.toLowerCase() === BASE_CHAIN_HEX;
+      btn.className = "btn btn-wallet is-connected" + (isBase ? "" : " is-wrong-net");
+      const balChip = walletState.ntchText
+        ? `<span class="wallet-pill-bal">${escapeHtml(walletState.ntchText)}</span>`
+        : "";
+      const label = isBase ? shortAddr(walletState.account) : "Switch Base";
+      btn.innerHTML = `<span class="wallet-dot" aria-hidden="true"></span>${balChip}<span class="wallet-pill-addr">${escapeHtml(label)}</span>`;
+    }
+
+    function renderAccountView() {
+      if (!walletState.account) return;
+      const isBase = !walletState.chainId || walletState.chainId.toLowerCase() === BASE_CHAIN_HEX;
+      $("wmEyebrow").textContent = isBase ? "CONNECTED · BASE MAINNET" : "WRONG NETWORK";
+      $("wmTitle").textContent = "Your Base Wallet";
+      $("wmConnectView").style.display = "none";
+      $("wmAccountView").style.display = "block";
+      setOrbGradient(walletState.account);
+      $("wmAccAddr").textContent = shortAddr(walletState.account);
+      $("wmAccWalletName").textContent = walletState.name || "Base Wallet";
+      const netPill = $("wmNetPill");
+      netPill.className = "wm-net-pill" + (isBase ? "" : " wrong");
+      netPill.textContent = isBase ? "● Base Mainnet" : `● Chain ${parseInt(walletState.chainId, 16) || "?"}`;
+      $("wmSwitchBaseBtn").style.display = isBase ? "none" : "inline-flex";
+      $("wmNtchBal").textContent = walletState.ntchText || "...";
+      $("wmEthBal").textContent = walletState.ethText || "...";
+      $("wmExplorerLink").href = `https://base.blockscout.com/address/${walletState.account}`;
+    }
+
+    async function refreshWalletBalances() {
+      const addr = walletState.account;
+      if (!addr) return;
+      const padded = addr.slice(2).toLowerCase().padStart(64, "0");
+      const [ntchHex, ethHex] = await Promise.all([
+        rpcCall("eth_call", [{ to: NTCH_TOKEN, data: "0x70a08231" + padded }, "latest"]),
+        rpcCall("eth_getBalance", [addr, "latest"])
+      ]);
+      if (walletState.account !== addr) return;
+
+      if (ntchHex && ntchHex !== "0x") {
+        const raw = BigInt(ntchHex);
+        const whole = raw / (10n ** 18n);
+        const frac = (raw % (10n ** 18n)) / (10n ** 16n);
+        walletState.ntchText = whole >= 1n
+          ? `${Number(whole).toLocaleString("en-US")} NTCH`
+          : (frac > 0n ? `0.${String(frac).padStart(2, "0")} NTCH` : "0 NTCH");
+      } else {
+        walletState.ntchText = "0 NTCH";
+      }
+
+      if (ethHex && ethHex !== "0x") {
+        const ethNum = Number(BigInt(ethHex)) / 1e18;
+        walletState.ethText = ethNum === 0 ? "0 ETH" : `${ethNum < 0.0001 ? "<0.0001" : ethNum.toFixed(4)} ETH`;
+      } else {
+        walletState.ethText = "0 ETH";
+      }
+
+      renderTopbarWallet();
+      if ($("walletBackdrop").classList.contains("open") && walletState.account) {
+        renderAccountView();
+      }
+    }
+
+    function bindProviderEvents(provider) {
+      if (!provider || typeof provider.on !== "function" || walletState.boundProvider === provider) return;
+      walletState.boundProvider = provider;
+      provider.on("accountsChanged", (accs) => {
+        if (!accs || !accs.length) {
+          disconnectWallet(true);
+          return;
+        }
+        walletState.account = accs[0];
+        walletState.ntchText = null;
+        walletState.ethText = null;
+        if ($("baseRecipientInput")) $("baseRecipientInput").value = accs[0];
+        renderTopbarWallet();
+        if ($("walletBackdrop").classList.contains("open")) renderAccountView();
+        refreshWalletBalances();
+      });
+      provider.on("chainChanged", (cid) => {
+        walletState.chainId = cid;
+        renderTopbarWallet();
+        if ($("walletBackdrop").classList.contains("open") && walletState.account) renderAccountView();
+        refreshWalletBalances();
+      });
+    }
+
+    async function connectWithEntry(entry, rowEl) {
+      setWmStatus(`Opening ${entry.name}...`);
+      if (rowEl) {
+        rowEl.classList.add("connecting");
+        const badge = rowEl.querySelector(".wm-tag");
+        if (badge) badge.outerHTML = `<span class="wm-spinner" aria-hidden="true"></span>`;
+      }
       try {
-        try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); } catch (_) {}
-        const added = await window.ethereum.request({
+        const accounts = await entry.provider.request({ method: "eth_requestAccounts" });
+        const acc = accounts && accounts[0];
+        if (!acc) throw new Error("No account returned by wallet.");
+
+        await ensureBaseMainnet(entry.provider);
+        let chainId = BASE_CHAIN_HEX;
+        try { chainId = await entry.provider.request({ method: "eth_chainId" }); } catch (_) {}
+
+        walletState.provider = entry.provider;
+        walletState.rdns = entry.rdns;
+        walletState.name = entry.name;
+        walletState.account = acc;
+        walletState.chainId = chainId;
+        walletState.ntchText = null;
+        walletState.ethText = null;
+
+        try { localStorage.setItem(WALLET_PREF_KEY, entry.rdns); } catch (_) {}
+        bindProviderEvents(entry.provider);
+
+        if ($("baseRecipientInput")) $("baseRecipientInput").value = acc;
+        setClaimStatus(`Base wallet connected: ${shortAddr(acc)}`, "ok");
+        renderTopbarWallet();
+        renderAccountView();
+        $("walletModal").classList.remove("pulse-success");
+        void $("walletModal").offsetWidth;
+        $("walletModal").classList.add("pulse-success");
+        setWmAccountStatus(`Connected with ${entry.name} on Base.`, "ok");
+        showToast(`Wallet connected: ${shortAddr(acc)}`);
+        refreshWalletBalances();
+      } catch (err) {
+        renderWalletOptions();
+        const msg = err && err.code === 4001 ? "Connection cancelled in wallet." : (err.message || String(err));
+        setWmStatus(msg, "err");
+      }
+    }
+
+    function disconnectWallet(silent = false) {
+      walletState.provider = null;
+      walletState.rdns = null;
+      walletState.name = null;
+      walletState.account = null;
+      walletState.chainId = null;
+      walletState.ntchText = null;
+      walletState.ethText = null;
+      try { localStorage.removeItem(WALLET_PREF_KEY); } catch (_) {}
+      renderTopbarWallet();
+      if (!silent) {
+        closeWalletModal();
+        showToast("Wallet disconnected.");
+      }
+    }
+
+    function renderWalletOptions() {
+      const host = $("wmWalletList");
+      const detected = getDetectedWallets();
+      const targetUrl = encodeURIComponent(window.location.href);
+      const cleanHost = window.location.host + window.location.pathname + window.location.hash;
+      let html = "";
+      let idx = 0;
+
+      if (detected.length) {
+        detected.forEach((w, i) => {
+          const iconHtml = w.icon
+            ? `<img src="${escapeHtml(w.icon)}" alt="${escapeHtml(w.name)}" />`
+            : makeWalletSvg(w.iconKind || (/coinbase/i.test(w.name) ? "coinbase" : /metamask/i.test(w.name) ? "metamask" : "generic"));
+          html += `
+            <button class="wm-option" type="button" data-wallet-idx="${i}" style="--i-delay:${idx * 45}ms;">
+              <span class="wm-opt-left">
+                <span class="wm-opt-icon">${iconHtml}</span>
+                <span>
+                  <div class="wm-opt-name">${escapeHtml(w.name)}</div>
+                  <div class="wm-opt-sub">Instant browser connect · Base</div>
+                </span>
+              </span>
+              <span class="wm-tag detected">Detected</span>
+            </button>`;
+          idx++;
+        });
+      }
+
+      if (!detected.length) {
+        html += `
+          <a class="wm-option" href="https://go.cb-w.com/dapp?cb_url=${targetUrl}" target="_blank" rel="noreferrer" style="--i-delay:${idx++ * 45}ms;">
+            <span class="wm-opt-left">
+              <span class="wm-opt-icon">${makeWalletSvg("coinbase")}</span>
+              <span>
+                <div class="wm-opt-name">Open in Coinbase Wallet</div>
+                <div class="wm-opt-sub">Best for iPhone / iPad on Base</div>
+              </span>
+            </span>
+            <span class="wm-tag base">Base</span>
+          </a>
+          <a class="wm-option" href="https://metamask.app.link/dapp/${escapeHtml(cleanHost)}" target="_blank" rel="noreferrer" style="--i-delay:${idx++ * 45}ms;">
+            <span class="wm-opt-left">
+              <span class="wm-opt-icon">${makeWalletSvg("metamask")}</span>
+              <span>
+                <div class="wm-opt-name">Open in MetaMask</div>
+                <div class="wm-opt-sub">Mobile app or desktop extension</div>
+              </span>
+            </span>
+            <span class="wm-tag">App</span>
+          </a>`;
+        setWmStatus("No browser wallet extension detected here. Tap above to open directly inside your mobile wallet app.", "");
+      } else {
+        setWmStatus("");
+      }
+
+      host.innerHTML = html;
+      host.querySelectorAll("[data-wallet-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const entry = detected[Number(btn.dataset.walletIdx)];
+          if (entry) connectWithEntry(entry, btn);
+        });
+      });
+    }
+
+    function openWalletModal() {
+      const bd = $("walletBackdrop");
+      if (walletState.account) {
+        renderAccountView();
+        setWmAccountStatus("");
+        refreshWalletBalances();
+      } else {
+        $("wmEyebrow").textContent = "BASE MAINNET · CHAIN ID 8453";
+        $("wmTitle").textContent = "Connect a Base Wallet";
+        $("wmAccountView").style.display = "none";
+        $("wmConnectView").style.display = "block";
+        renderWalletOptions();
+      }
+      bd.classList.add("open");
+      bd.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeWalletModal() {
+      const bd = $("walletBackdrop");
+      bd.classList.remove("open");
+      bd.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    async function trySilentReconnect() {
+      let pref = null;
+      try { pref = localStorage.getItem(WALLET_PREF_KEY); } catch (_) {}
+      if (!pref) return;
+      const detected = getDetectedWallets();
+      const entry = detected.find((w) => w.rdns === pref) || detected[0];
+      if (!entry) return;
+      try {
+        const accs = await entry.provider.request({ method: "eth_accounts" });
+        if (!accs || !accs.length) return;
+        let chainId = BASE_CHAIN_HEX;
+        try { chainId = await entry.provider.request({ method: "eth_chainId" }); } catch (_) {}
+        walletState.provider = entry.provider;
+        walletState.rdns = entry.rdns;
+        walletState.name = entry.name;
+        walletState.account = accs[0];
+        walletState.chainId = chainId;
+        bindProviderEvents(entry.provider);
+        if ($("baseRecipientInput") && !$("baseRecipientInput").value) {
+          $("baseRecipientInput").value = accs[0];
+        }
+        renderTopbarWallet();
+        refreshWalletBalances();
+      } catch (_) {}
+    }
+
+    $("navWalletBtn").addEventListener("click", openWalletModal);
+    $("wmCloseBtn").addEventListener("click", closeWalletModal);
+    $("walletBackdrop").addEventListener("click", (e) => {
+      if (e.target === $("walletBackdrop")) closeWalletModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && $("walletBackdrop").classList.contains("open")) closeWalletModal();
+    });
+
+    $("wmSwitchBaseBtn").addEventListener("click", async () => {
+      const ok = await ensureBaseMainnet(getActiveProvider());
+      if (ok) {
+        walletState.chainId = BASE_CHAIN_HEX;
+        renderTopbarWallet();
+        renderAccountView();
+        setWmAccountStatus("Switched to Base Mainnet (8453).", "ok");
+      } else {
+        setWmAccountStatus("Could not switch network automatically. Select Base (8453) in your wallet.", "err");
+      }
+    });
+
+    $("wmCopyAddrBtn").addEventListener("click", async () => {
+      if (!walletState.account) return;
+      try {
+        await navigator.clipboard.writeText(walletState.account);
+        const orig = $("wmCopyAddrBtn").innerHTML;
+        $("wmCopyAddrBtn").textContent = "✓ Copied";
+        setTimeout(() => { $("wmCopyAddrBtn").innerHTML = orig; }, 1300);
+      } catch (_) {}
+    });
+
+    $("wmWatchAssetBtn").addEventListener("click", async () => {
+      const msg = await addNtchToWallet();
+      if (msg) setWmAccountStatus(msg, "ok");
+    });
+
+    $("wmGoClaimBtn").addEventListener("click", () => {
+      if (walletState.account && $("baseRecipientInput")) {
+        $("baseRecipientInput").value = walletState.account;
+      }
+      closeWalletModal();
+      $("passport").scrollIntoView({ behavior: "smooth" });
+    });
+
+    $("wmDisconnectBtn").addEventListener("click", () => disconnectWallet(false));
+
+    async function addNtchToWallet() {
+      const provider = getActiveProvider();
+      if (!provider) {
+        try { await navigator.clipboard.writeText(NTCH_TOKEN); } catch (_) {}
+        const m = "Contract copied. Open inside Coinbase Wallet browser or unhide NTCH in Settings → Hide assets.";
+        showToast(m);
+        return m;
+      }
+      try {
+        await ensureBaseMainnet(provider);
+        const added = await provider.request({
           method: "wallet_watchAsset",
           params: {
             type: "ERC20",
@@ -883,10 +1415,14 @@
             }
           }
         });
-        showToast(added ? "$NTCH added to your wallet on Base Mainnet." : "Dismissed. In Coinbase Wallet check Settings → Hide assets.");
+        const m = added ? "$NTCH added to your wallet on Base Mainnet." : "Dismissed. In Coinbase Wallet check Settings → Hide assets.";
+        showToast(m);
+        return m;
       } catch (_) {
         try { await navigator.clipboard.writeText(NTCH_TOKEN); } catch (_) {}
-        showToast("Contract address copied to clipboard.");
+        const m = "Contract address copied to clipboard.";
+        showToast(m);
+        return m;
       }
     }
 
@@ -1041,25 +1577,13 @@
       setClaimStatus("");
     });
 
-    $("connectBaseClaimBtn").addEventListener("click", async () => {
-      if (!window.ethereum) {
-        setClaimStatus(
-          `No Web3 wallet detected in this browser. <a href="https://go.cb-w.com/dapp?cb_url=https%3A%2F%2Fnotchprotocol.org%2F%23passport" target="_blank" rel="noreferrer" style="text-decoration:underline; color:var(--ink);">Open in Coinbase Wallet</a> or use MetaMask / Rabby on Base Mainnet.`,
-          "err",
-          true
-        );
+    $("connectBaseClaimBtn").addEventListener("click", () => {
+      if (walletState.account) {
+        $("baseRecipientInput").value = walletState.account;
+        setClaimStatus(`Base wallet connected: ${shortAddr(walletState.account)}`, "ok");
         return;
       }
-      try {
-        try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); } catch (_) {}
-        const [acc] = await window.ethereum.request({ method: "eth_requestAccounts" });
-        if (acc) {
-          $("baseRecipientInput").value = acc;
-          setClaimStatus(`Base wallet connected: ${acc.slice(0, 6)}...${acc.slice(-4)}`, "ok");
-        }
-      } catch (e) {
-        setClaimStatus(`Wallet connection cancelled: ${e.message || e}`, "err");
-      }
+      openWalletModal();
     });
 
     $("executeClaimBtn").addEventListener("click", async () => {
@@ -1087,7 +1611,8 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `Verifier returned HTTP ${res.status}`);
 
-        if (!window.ethereum) {
+        const provider = getActiveProvider();
+        if (!provider) {
           setClaimStatus(
             `Eligibility & Base simulation passed for ${Number(data.voucher.amountNtch)} $NTCH! <a href="https://go.cb-w.com/dapp?cb_url=https%3A%2F%2Fnotchprotocol.org%2F%23passport" target="_blank" rel="noreferrer" style="text-decoration:underline; color:var(--ink);">Open in Coinbase Wallet</a> (or MetaMask/Rabby) with ${recipient.slice(0, 6)}...${recipient.slice(-4)} to submit the one-time Base claim.`,
             "ok",
@@ -1097,15 +1622,15 @@
           return;
         }
 
-        const [connected] = await window.ethereum.request({ method: "eth_requestAccounts" });
+        const [connected] = await provider.request({ method: "eth_requestAccounts" });
         if (!connected || connected.toLowerCase() !== recipient.toLowerCase()) {
           throw new Error(`Connected wallet (${connected ? connected.slice(0, 8) : "none"}) must match the Base address you entered (${recipient.slice(0, 8)}...).`);
         }
 
-        try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); } catch (_) {}
+        await ensureBaseMainnet(provider);
 
         setClaimStatus(`Verified on Base for ${Number(data.voucher.amountNtch)} $NTCH! Confirm the one-time claim transaction in your wallet...`);
-        const txHash = await window.ethereum.request({
+        const txHash = await provider.request({
           method: "eth_sendTransaction",
           params: [{
             from: connected,
@@ -1128,6 +1653,7 @@
         $("executeClaimBtn").disabled = true;
         $("executeClaimBtn").textContent = "One-Time Claim Completed";
         renderPassport();
+        setTimeout(refreshWalletBalances, 3500);
 
         const safeTx = /^0x[a-fA-F0-9]{64}$/.test(String(txHash || "")) ? txHash : "";
         setClaimStatus(
@@ -1220,10 +1746,10 @@
         targets.forEach((el) => el.classList.add("in"));
       }
 
-      // Interactive cursor-tracking Liquid Glass specular sheen & micro 3D tilt (desktop pointers)
+      // Interactive cursor-tracking Liquid Glass specular sheen (desktop pointers)
       if (window.matchMedia("(pointer: fine)").matches) {
         const glassCards = document.querySelectorAll(
-          ".spec-panel, .diagram-frame, .vault-row, .proof-card, .lookup-box, .star-frame, .manifesto-col"
+          ".spec-panel, .diagram-frame, .vault-row, .proof-card, .lookup-box, .star-frame, .manifesto-col, .wallet-modal"
         );
         glassCards.forEach((card) => {
           card.addEventListener("pointermove", (e) => {
@@ -1237,10 +1763,12 @@
       }
     }
 
+    registerEip6963();
     renderPassport();
     handleOAuthReturn();
     hydrateLiveOnChainData();
     initLiquidGlassMotion();
+    setTimeout(trySilentReconnect, 180);
   </script>
 </body>
 </html>
