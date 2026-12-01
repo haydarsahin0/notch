@@ -1562,6 +1562,13 @@
 
       $("swapNtchOut").value = "...";
       $("swapRateLabel").textContent = "Fetching live quote...";
+      const arrow = document.querySelector(".swap-arrow-badge");
+      if (arrow) {
+        arrow.classList.remove("spinning");
+        void arrow.offsetWidth;
+        arrow.classList.add("spinning");
+        setTimeout(() => arrow.classList.remove("spinning"), 480);
+      }
 
       // QuoterV2.quoteExactInputSingle((address tokenIn, address tokenOut, uint256 amountIn, uint24 fee, uint160 sqrtPriceLimitX96))
       const calldata =
@@ -1585,7 +1592,11 @@
 
       const amountOutWei = BigInt("0x" + res.slice(2, 66));
       swapState.quoteOutWei = amountOutWei;
-      $("swapNtchOut").value = formatToken18(amountOutWei);
+      const outEl = $("swapNtchOut");
+      outEl.value = formatToken18(amountOutWei);
+      outEl.classList.remove("quote-pop");
+      void outEl.offsetWidth;
+      outEl.classList.add("quote-pop");
       const ntchPerEth = Number((amountOutWei * 10000n) / amountInWei) / 10000;
       $("swapRateLabel").textContent = `1 ETH ≈ ${Math.round(ntchPerEth).toLocaleString("en-US")} NTCH`;
       updateSwapMinOut();

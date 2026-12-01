@@ -31,17 +31,23 @@
 
 <table>
   <tr>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-dapp.png" alt="NOTCH Apple Liquid Glass 网页界面" width="100%" />
       </a>
-      <sub><b>Apple Liquid Glass 界面</b> · 实时 Base RPC 供应量、金库状态与 GitHub OAuth 领取</sub>
+      <sub><b>Apple Liquid Glass 界面</b> · 实时 Base RPC 与金库</sub>
     </td>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <a href="https://notchprotocol.org">
-        <img src="web/preview-wallet.png" alt="原生 EIP-6963 Base 钱包连接与账户面板" width="100%" />
+        <img src="web/preview-wallet.png" alt="原生 EIP-6963 Base 钱包连接" width="100%" />
       </a>
-      <sub><b>原生 EIP-6963 Base 钱包</b> · 自动切换 Base 主网 (8453)，实时 $NTCH 与 ETH 余额</sub>
+      <sub><b>EIP-6963 Base 钱包</b> · 自动切换 Base 与实时余额</sub>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://notchprotocol.org">
+        <img src="web/preview-swap.png" alt="站内 Uniswap v3 ETH 兑换 NTCH" width="100%" />
+      </a>
+      <sub><b>站内 Uniswap v3 兑换</b> · 实时 QuoterV2 与单笔购买</sub>
     </td>
   </tr>
 </table>

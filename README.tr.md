@@ -31,17 +31,23 @@
 
 <table>
   <tr>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-dapp.png" alt="NOTCH Apple Liquid Glass Web Arayüzü" width="100%" />
       </a>
-      <sub><b>Apple Liquid Glass Arayüz</b> · Canlı Base RPC Arzı, Kasalar ve GitHub OAuth Claim</sub>
+      <sub><b>Apple Liquid Glass Arayüz</b> · Canlı Base RPC Arzı &amp; Kasalar</sub>
     </td>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-wallet.png" alt="Yerel EIP-6963 Base Cüzdan Bağlantısı" width="100%" />
       </a>
-      <sub><b>Yerel EIP-6963 Base Cüzdanı</b> · Otomatik Base Geçişi (8453), Canlı $NTCH &amp; ETH Bakiyesi</sub>
+      <sub><b>EIP-6963 Base Cüzdanı</b> · Otomatik Base &amp; Bakiyeler</sub>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://notchprotocol.org">
+        <img src="web/preview-swap.png" alt="Site İçi Uniswap v3 ETH -> NTCH Alım Ekranı" width="100%" />
+      </a>
+      <sub><b>Site İçi Uniswap v3 Alım</b> · Canlı QuoterV2 &amp; Tek İşlem</sub>
     </td>
   </tr>
 </table>

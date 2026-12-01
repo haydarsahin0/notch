@@ -31,17 +31,23 @@
 
 <table>
   <tr>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-dapp.png" alt="NOTCH Apple Liquid Glass Web Interface on Base Mainnet" width="100%" />
       </a>
-      <sub><b>Apple Liquid Glass Interface</b> · Live Base RPC Supply, Vaults &amp; GitHub OAuth Claim</sub>
+      <sub><b>Apple Liquid Glass UI</b> · Live Base RPC Supply &amp; Vaults</sub>
     </td>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-wallet.png" alt="Native EIP-6963 Base Wallet Connect & Account Sheet" width="100%" />
       </a>
-      <sub><b>Native EIP-6963 Base Wallet</b> · Auto Base Switch (8453), Live $NTCH &amp; ETH Balances</sub>
+      <sub><b>EIP-6963 Base Wallet</b> · Auto Base Switch &amp; Balances</sub>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://notchprotocol.org">
+        <img src="web/preview-swap.png" alt="On-Site Uniswap v3 ETH to NTCH Swap Modal" width="100%" />
+      </a>
+      <sub><b>On-Site Uniswap v3 Swap</b> · Live QuoterV2 &amp; 1-Tx Buy</sub>
     </td>
   </tr>
 </table>

@@ -1687,14 +1687,75 @@ footer {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 24px rgba(224, 71, 61, 0.28);
 }
 
-/* === APPLE LIQUID GLASS UNISWAP V3 SWAP MODAL === */
+/* === APPLE LIQUID GLASS UNISWAP V3 SWAP MODAL & VISIONOS MOTION === */
+.wallet-backdrop {
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.34s;
+}
+.wallet-backdrop.open {
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.wallet-modal {
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1.18, 0.36, 1),
+    opacity 0.28s ease;
+}
+.wallet-modal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.36), rgba(96, 165, 250, 0.22) 45%, rgba(56, 189, 248, 0.32) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.72;
+}
+
+/* Staggered inner-card spring entrance when modal opens */
+#swapBackdrop .swap-box,
+#swapBackdrop .swap-arrow-wrap,
+#swapBackdrop .swap-meta-card,
+#swapBackdrop #swapSubmitBtn,
+#walletBackdrop .wm-account-hero,
+#walletBackdrop .wm-bal-grid,
+#walletBackdrop .wm-action-grid,
+#walletBackdrop #wmDisconnectBtn {
+  opacity: 0;
+  transform: translateY(14px) scale(0.975);
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1.14, 0.36, 1) var(--stagger, 0ms),
+    opacity 0.32s ease var(--stagger, 0ms);
+}
+#swapBackdrop.open .swap-box:nth-of-type(1) { --stagger: 50ms; opacity: 1; transform: translateY(0) scale(1); }
+#swapBackdrop.open .swap-arrow-wrap { --stagger: 95ms; opacity: 1; transform: translateY(0) scale(1); }
+#swapBackdrop.open .swap-box:nth-of-type(3) { --stagger: 135ms; opacity: 1; transform: translateY(0) scale(1); }
+#swapBackdrop.open .swap-meta-card { --stagger: 175ms; opacity: 1; transform: translateY(0) scale(1); }
+#swapBackdrop.open #swapSubmitBtn { --stagger: 215ms; opacity: 1; transform: translateY(0) scale(1); }
+
+#walletBackdrop.open .wm-account-hero { --stagger: 55ms; opacity: 1; transform: translateY(0) scale(1); }
+#walletBackdrop.open .wm-bal-grid { --stagger: 105ms; opacity: 1; transform: translateY(0) scale(1); }
+#walletBackdrop.open .wm-action-grid { --stagger: 150ms; opacity: 1; transform: translateY(0) scale(1); }
+#walletBackdrop.open #wmDisconnectBtn { --stagger: 195ms; opacity: 1; transform: translateY(0) scale(1); }
+
+.wm-bal-card {
+  transition: transform 0.32s var(--spring), border-color 0.25s ease, box-shadow 0.32s var(--spring);
+}
+.wm-bal-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(147, 197, 253, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 24px rgba(0, 82, 255, 0.22);
+}
+
 .swap-box {
   padding: 14px 16px;
   border-radius: 18px;
   background: rgba(5, 11, 26, 0.62);
   border: 1px solid rgba(147, 197, 253, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.35s var(--spring);
 }
 .swap-box:focus-within {
   border-color: rgba(96, 165, 250, 0.62);
@@ -1727,6 +1788,15 @@ input.swap-amt-input {
   font-weight: 700;
   padding: 0;
   outline: none;
+  transition: transform 0.28s var(--spring), color 0.22s ease;
+}
+input.swap-amt-input.quote-pop {
+  animation: quotePop 0.36s var(--spring);
+}
+@keyframes quotePop {
+  0% { transform: scale(0.96); color: #93c5fd; }
+  55% { transform: scale(1.03); color: #ffffff; }
+  100% { transform: scale(1); color: #ffffff; }
 }
 input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
 .swap-token-pill {
@@ -1742,6 +1812,11 @@ input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
   font-weight: 700;
   color: #ffffff;
   flex-shrink: 0;
+  transition: transform 0.25s var(--spring), border-color 0.2s ease;
+}
+.swap-token-pill:hover {
+  transform: scale(1.03);
+  border-color: rgba(147, 197, 253, 0.52);
 }
 .swap-presets {
   display: flex;
@@ -1759,38 +1834,45 @@ input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
   background: rgba(255, 255, 255, 0.06);
   color: #dbeafe;
   cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--spring);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.22s var(--spring), box-shadow 0.22s ease;
 }
 .swap-chip:hover {
   background: rgba(0, 82, 255, 0.3);
   border-color: rgba(147, 197, 253, 0.56);
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
 }
+.swap-chip:active { transform: scale(0.93); }
 .swap-chip.active {
   background: rgba(0, 82, 255, 0.45);
   border-color: rgba(191, 219, 254, 0.72);
   color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 82, 255, 0.35);
 }
 .swap-arrow-wrap {
   display: flex;
   justify-content: center;
   margin: -9px 0;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 .swap-arrow-badge {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #1a3366 0%, #0b1836 100%);
-  border: 1px solid rgba(147, 197, 253, 0.36);
-  color: #93c5fd;
+  background: linear-gradient(180deg, #1d4ed8 0%, #0b1836 100%);
+  border: 1px solid rgba(147, 197, 253, 0.48);
+  color: #dbeafe;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
   font-size: 14px;
-  box-shadow: 0 6px 16px rgba(0, 6, 24, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 12, 46, 0.65), 0 0 16px rgba(0, 82, 255, 0.3);
+  transition: transform 0.45s cubic-bezier(0.32, 1.32, 0.45, 1), box-shadow 0.3s ease;
+}
+.swap-arrow-badge.spinning {
+  transform: rotate(360deg) scale(1.12);
+  box-shadow: 0 8px 24px rgba(0, 82, 255, 0.6), 0 0 22px rgba(56, 189, 248, 0.5);
 }
 .swap-meta-card {
   margin-top: 12px;
@@ -1825,7 +1907,9 @@ input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
   background: rgba(255, 255, 255, 0.05);
   color: var(--ink-muted);
   cursor: pointer;
+  transition: transform 0.2s var(--spring), background 0.18s ease, border-color 0.18s ease;
 }
+.swap-slip-btn:active { transform: scale(0.92); }
 .swap-slip-btn.active {
   background: rgba(0, 82, 255, 0.38);
   border-color: rgba(147, 197, 253, 0.6);
