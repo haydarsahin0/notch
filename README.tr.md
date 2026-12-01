@@ -15,26 +15,82 @@
 [![Contracts CI](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml)
 [![Deploy GitHub Pages](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml/badge.svg)](https://github.com/haydarsahin0/notch/actions/workflows/pages.yml)
 [![Solidity 0.8.24](https://img.shields.io/badge/Solidity-0.8.24-191512?style=flat-square)](contracts/foundry.toml)
-[![Network: Base](https://img.shields.io/badge/A%C4%9F-Base%20Mainnet%20(8453)-0052FF?style=flat-square)](https://base.org)
-[![License: MIT](https://img.shields.io/badge/Lisans-MIT-B3261E?style=flat-square)](LICENSE)
+[![Ağ: Base](https://img.shields.io/badge/A%C4%9F-Base%20Mainnet%20(8453)-0052FF?style=flat-square)](https://base.org)
+[![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-B3261E?style=flat-square)](LICENSE)
 
-[**🌐 notchprotocol.org**](https://notchprotocol.org) · [**5–100 ★ `$NTCH` Hakkını Al**](https://notchprotocol.org/#passport) · [**Uniswap'tan `$NTCH` Al**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**GeckoTerminal**](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee)
+[**🌐 notchprotocol.org**](https://notchprotocol.org) · [**5–100 ★ `$NTCH` Hakkını Al**](https://notchprotocol.org/#passport) · [**Uniswap v3'ten Al**](https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**DexScreener**](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [**GeckoTerminal**](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee)
 
 </div>
 
+> [!TIP]
+> **5 ile 100 yıldız arası özgün bir repon mu var?** [**notchprotocol.org/#passport**](https://notchprotocol.org/#passport) üzerinden GitHub OAuth ile 20 saniyede doğrula, Base Mainnet'te **`1 Yıldız = 1 $NTCH`** hakkını ve canlı README SVG rozetini ücretsiz al. PR spam'i yok, VC kapıcısı yok.
+
 ---
 
-## NOTCH Neden Var?
+## Canlı Ürün Vitrini
 
-Açık kaynak fonlarının ve kripto teşviklerinin neredeyse tamamı bir projeyi ancak 5.000 yıldızı geçtikten ya da büyük yatırım aldıktan sonra fark eder. **NOTCH (`$NTCH`)** tam tersine en erken aşama için tasarlandı — **5 ile 100 yıldız** arasında gerçek araçlar üreten bağımsız geliştiriciler için.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://notchprotocol.org">
+        <img src="web/preview-dapp.png" alt="NOTCH Apple Liquid Glass Web Arayüzü" width="100%" />
+      </a>
+      <sub><b>Apple Liquid Glass Arayüz</b> · Canlı Base RPC Arzı, Kasalar ve GitHub OAuth Claim</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://notchprotocol.org">
+        <img src="web/preview-wallet.png" alt="Yerel EIP-6963 Base Cüzdan Bağlantısı" width="100%" />
+      </a>
+      <sub><b>Yerel EIP-6963 Base Cüzdanı</b> · Otomatik Base Geçişi (8453), Canlı $NTCH &amp; ETH Bakiyesi</sub>
+    </td>
+  </tr>
+</table>
 
-- **Net kural:** Şartları sağlayan her özgün repo, GitHub yıldız sayısı kadar **`1 Yıldız = 1 $NTCH`** (`5–100 $NTCH`) ve `README.md` dosyasına ekleyebileceği canlı bir **NOTCH SVG rozeti** alır.
-- **PR spam'i yok:** Kimsenin reposuna otomatik pull request atmıyoruz. Geliştiriciler isterse [notchprotocol.org](https://notchprotocol.org/#passport) üzerinden GitHub OAuth ile kendi sahipliklerini doğrulayıp tek seferlik haklarını Base ağında doğrudan alabilir.
-- **Kapalı kutu yok:** Tüm kasalar, 48 saatlik zaman kilitleri, hak ediş (vesting) takvimleri ve %15 ücret yakım mekanizması OpenZeppelin v5 tabanlı açık kaynak Solidity (`0.8.24`) kontratlarıyla yazılmıştır ve her commit'te Foundry CI tarafından otomatik test edilir.
+---
+
+## Buradan Başla
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <sub>01 / AKILLI KONTRATLAR</sub>
+      <h3><a href="contracts/src/">Denetlenebilir Solidity Kasaları</a></h3>
+      <p>5 OpenZeppelin v5 kontratı + <code>NotchGenesisFactory</code>. Sabit 10M arz, %0 vergi, %90 zincir üstü kilitli, %15 kalıcı ücret yakımı ve her commit'te otomatik Foundry CI testleri.</p>
+      <p><a href="contracts/src/"><b>Solidity kodlarını incele →</b></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <sub>02 / CANLI DAPP &amp; CÜZDAN</sub>
+      <h3><a href="https://notchprotocol.org">notchprotocol.org</a></h3>
+      <p>Sıfır bağımlılıklı Apple Liquid Glass arayüz, EIP-6963 çoklu cüzdan keşfi (Coinbase Wallet, MetaMask, Rabby), iOS alt çekmece ve tek seferlik GitHub claim.</p>
+      <p><a href="https://notchprotocol.org/#passport"><b>5–100 ★ reponu doğrula →</b></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <sub>03 / DOĞRULAYICI &amp; ROZET API</sub>
+      <h3><a href="api/voucher-worker.mjs">Canlı SVG Rozet &amp; EIP-712 Servisi</a></h3>
+      <p><code>api.notchprotocol.org</code> üzerinde çalışan ücretsiz Cloudflare Worker: GitHub sahiplik doğrulaması, canlı Base <code>eth_call</code> ön-simülasyonu ve arşiv SVG rozet üretimi.</p>
+      <p><a href="api/voucher-worker.mjs"><b>Worker kodunu oku →</b></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <sub>04 / BÜYÜME &amp; GELİŞTİRİCİ RADARI</sub>
+      <h3><a href="https://github.com/haydarsahin0/notch-x-algorithm">NOTCH X Algoritma Motoru</a></h3>
+      <p><code>@haydarvibe</code> için geliştirilen 0 TL GitHub → X <code>5–100 ★</code> geliştirici radarı, yapay zeka klişesi denetleyicisi ve kapalı döngü büyüme hafızası.</p>
+      <p><a href="https://github.com/haydarsahin0/notch-x-algorithm"><b>Büyüme motorunu incele →</b></a></p>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Mimari ve Token Akışı
+
+<p align="center">
+  <img src="web/launch-flowchart.png" alt="NOTCH ($NTCH) Zincir Üstü Mimari, Kilitli Kasalar ve %15 Kalıcı Yakım Akışı" width="100%" />
+</p>
+
+<details>
+<summary><b>Mermaid Diyagram Kaynağını Göster</b></summary>
 
 ```mermaid
 flowchart LR
@@ -53,65 +109,62 @@ flowchart LR
     SPLIT -->|"%85 Protokol Geliri"| FEE["Protokol Ücret Cüzdanı"]
 ```
 
+</details>
+
 ---
 
 ## Token Ekonomisi (`10.000.000` Sabit Başlangıç Arzı)
 
 | Dağılım | Miktar | Oran | Akıllı Kontrat | Zincir Üstünde Zorunlu Kural |
 |---|---:|---:|---|---|
-| **Geliştirici Hediye Kasası** | `3.000.000 NTCH` | %30 | [`BuilderGiftVault.sol`](contracts/src/BuilderGiftVault.sol) | `5–100 ★` sınırı, repo başına 1 hak, günlük `5.000 NTCH` limit, kurucunun kendine çekmesi kodla yasak |
-| **Kademeli Likidite Kasası** | `5.000.000 NTCH` | %50 | [`LiquidityTrancheVault.sol`](contracts/src/LiquidityTrancheVault.sol) | Dilim başı en fazla `500.000 NTCH`, `30 gün` bekleme süresi, zorunlu `48 saat` açık zaman kilidi, sadece izinli LP adresi |
-| **Kurucu Hak Edişi (Vesting)** | `1.000.000 NTCH` | %10 | [`FounderVesting.sol`](contracts/src/FounderVesting.sol) | Denetlenmiş OpenZeppelin `VestingWallet` ile 365 günde doğrusal açılım |
-| **Başlangıç Likiditesi** | `500.000 NTCH` | %5 | Uniswap (`%1` ücret katmanı) | Base ağında ilk aktif ETH/NTCH likiditesi |
-| **Geliştirme / Operasyon** | `500.000 NTCH` | %5 | Kurucu Cüzdanı | İlk geliştirme ve operasyon bütçesi |
+| **Geliştirici Hediye Kasası** | `3.000.000 NTCH` | %30 | [`BuilderGiftVault.sol`](contracts/src/BuilderGiftVault.sol) | `5–100 ★` sınırı, repo başına 1 hak, günlük `5.000 NTCH` limit, kurucu çekemez |
+| **Kademeli Likidite Kasası** | `5.000.000 NTCH` | %50 | [`LiquidityTrancheVault.sol`](contracts/src/LiquidityTrancheVault.sol) | Dilim başı max `500.000 NTCH`, `30 gün` bekleme, `48 saat` zaman kilidi, sadece LP adresi |
+| **Kurucu Hak Edişi** | `1.000.000 NTCH` | %10 | [`FounderVesting.sol`](contracts/src/FounderVesting.sol) | Denetlenmiş OpenZeppelin `VestingWallet` ile 365 günde doğrusal açılım |
+| **Başlangıç Likiditesi** | `500.000 NTCH` | %5 | Uniswap v3 (`%1` Full Range) | Aktif Base ETH/NTCH havuzu (`LP #6699964`) |
+| **Geliştirme / Operasyon** | `500.000 NTCH` | %5 | Kurucu Cüzdanı | İlk geliştirici hediyeleri ve operasyon bütçesi |
 
 ---
 
 ## Güvenme, Doğrula (Güvenlik Kanıtları)
 
-Hiçbir kural sözle bırakılmadı — tüm adillik ve güvenlik sınırları doğrudan Solidity kodunda zorunlu kılınır:
-
 | Garanti | Koddaki Kanıtı |
 |---|---|
-| **Gizli token basımı (mint) yok** | [`NotchToken.sol`](contracts/src/NotchToken.sol) yalnızca kurulum anında `10_000_000 ether` basar; kontratta sonradan çağrılabilecek `mint()` fonksiyonu yoktur. |
-| **Transfer vergisi sıfır / Uniswap uyumlu** | Saf OpenZeppelin `ERC20` + `ERC20Permit` + `ERC20Burnable` — gizli transfer kancası, kara liste veya honeypot kodu bulunmaz. |
-| **Kurucu 3M Geliştirici Kasasını boşaltamaz** | [`BuilderGiftVault.sol`](contracts/src/BuilderGiftVault.sol), alıcı adres `owner()` veya `verifier` ise `SelfTransferForbidden()` hatasıyla işlemi reddeder, `5 <= stars <= 100` şartını ve günlük `5.000 NTCH` tavanını uygular. |
-| **Habersiz likidite çıkışı yok** | [`LiquidityTrancheVault.sol`](contracts/src/LiquidityTrancheVault.sol) her likidite dilimi öncesinde `30 gün` bekleme, `500k` limit ve herkese açık `48 saat` `TrancheQueued` zaman kilidi uygular. |
-| **Doğrulanabilir %15 kalıcı ücret yakımı** | [`NotchFeeSplitter.sol`](contracts/src/NotchFeeSplitter.sol) üzerinde *herhangi biri* `distributeNtch()` çağırarak biriken ücretin `%15`'ini (`1500 bps`) `burn()` ile kalıcı yakabilir, `%85`'ini `feeRecipient` adresine aktarabilir. |
-| **Her commit'te otomatik CI testleri** | [`NotchProtocol.t.sol`](contracts/test/NotchProtocol.t.sol), [Contracts CI](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml) altında Foundry + OpenZeppelin v5.1.0 ile otomatik koşar. |
+| **Gizli token basımı yok** | [`NotchToken.sol`](contracts/src/NotchToken.sol) yalnızca kurulumda `10_000_000 ether` basar; `mint()` fonksiyonu yoktur. |
+| **Transfer vergisi sıfır / DEX uyumlu** | Saf OpenZeppelin `ERC20` + `ERC20Permit` + `ERC20Burnable` — gizli kanca, kara liste veya honeypot kodu yok. |
+| **Kurucu 3M Hediye Kasasını çekemez** | [`BuilderGiftVault.sol`](contracts/src/BuilderGiftVault.sol), `recipient == owner()` veya `verifier` ise `SelfTransferForbidden()` ile reddeder. |
+| **Habersiz likidite çıkışı yok** | [`LiquidityTrancheVault.sol`](contracts/src/LiquidityTrancheVault.sol) `30 gün` bekleme, `500k` limit ve `48 saat` açık zaman kilidi uygular. |
+| **Herkesin tetikleyebildiği %15 yakım** | *Herhangi biri* [`NotchFeeSplitter.sol`](contracts/src/NotchFeeSplitter.sol) üzerinde `distributeNtch()` çağırıp `%15`'i kalıcı yakabilir. |
+| **Her commit'te Foundry CI** | [`NotchProtocol.t.sol`](contracts/test/NotchProtocol.t.sol) her güncellemede [Contracts CI](https://github.com/haydarsahin0/notch/actions/workflows/ci.yml) altında koşar. |
 
 ---
 
-## Base Mainnet Kontrat Kayıt Defteri
+## Base Mainnet Kontrat Kayıt Defteri (`Chain ID: 8453` · Blok `#63502522`)
 
-> **Base Mainnet (`Chain ID: 8453`)** üzerinde **`#63502522`** numaralı blokta canlıya alındı ve doğrulandı.
-
-| Kontrat | Base Mainnet Adresi (`Chain ID: 8453`) | Gezginler |
+| Kontrat | Base Mainnet Adresi | Gezginler |
 |---|---|---|
 | **NotchToken (`$NTCH`)** | `0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b` | [BaseScan](https://basescan.org/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [Blockscout](https://base.blockscout.com/token/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) |
-| **BuilderGiftVault (`3.000.000 NTCH`)** | `0xa9af4c22e4ecdf6caee7be61aabd250c9d956314` | [BaseScan](https://basescan.org/address/0xa9af4c22e4ecdf6caee7be61aabd250c9d956314) · [Blockscout](https://base.blockscout.com/address/0xa9af4c22e4ecdf6caee7be61aabd250c9d956314) |
-| **LiquidityTrancheVault (`5.000.000 NTCH`)** | `0x174499bc48828c84e22d4f04d58f592d5f09c772` | [BaseScan](https://basescan.org/address/0x174499bc48828c84e22d4f04d58f592d5f09c772) · [Blockscout](https://base.blockscout.com/address/0x174499bc48828c84e22d4f04d58f592d5f09c772) |
-| **FounderVesting (`1.000.000 NTCH`)** | `0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb` | [BaseScan](https://basescan.org/address/0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb) · [Blockscout](https://base.blockscout.com/address/0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb) |
-| **NotchFeeSplitter (`%15 Yakım / %85 Gelir`)** | `0xb3a193f72a7676224871627db081e569b8cd1534` | [BaseScan](https://basescan.org/address/0xb3a193f72a7676224871627db081e569b8cd1534) · [Blockscout](https://base.blockscout.com/address/0xb3a193f72a7676224871627db081e569b8cd1534) |
+| **BuilderGiftVault (`3M`)** | `0xa9af4c22e4ecdf6caee7be61aabd250c9d956314` | [BaseScan](https://basescan.org/address/0xa9af4c22e4ecdf6caee7be61aabd250c9d956314) · [Blockscout](https://base.blockscout.com/address/0xa9af4c22e4ecdf6caee7be61aabd250c9d956314) |
+| **LiquidityTrancheVault (`5M`)** | `0x174499bc48828c84e22d4f04d58f592d5f09c772` | [BaseScan](https://basescan.org/address/0x174499bc48828c84e22d4f04d58f592d5f09c772) · [Blockscout](https://base.blockscout.com/address/0x174499bc48828c84e22d4f04d58f592d5f09c772) |
+| **FounderVesting (`1M`)** | `0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb` | [BaseScan](https://basescan.org/address/0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb) · [Blockscout](https://base.blockscout.com/address/0xe8c6bb02d027d243ce6fcad23052b8ab3745f7cb) |
+| **NotchFeeSplitter (`%15 Burn`)** | `0xb3a193f72a7676224871627db081e569b8cd1534` | [BaseScan](https://basescan.org/address/0xb3a193f72a7676224871627db081e569b8cd1534) · [Blockscout](https://base.blockscout.com/address/0xb3a193f72a7676224871627db081e569b8cd1534) |
 | **NotchGenesisFactory** | `0x24f7ecb835b8ef053ae8875555f49dc5682c877a` | [BaseScan](https://basescan.org/address/0x24f7ecb835b8ef053ae8875555f49dc5682c877a) · [Blockscout](https://base.blockscout.com/address/0x24f7ecb835b8ef053ae8875555f49dc5682c877a) |
-| **Uniswap v3 Başlangıç LP (`ETH/NTCH · %1`)** | `0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee` (`LP #6699964`) | [Uniswap LP](https://app.uniswap.org/positions/v3/base/6699964) · [DexScreener](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [GeckoTerminal](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee) |
+| **Uniswap v3 Başlangıç LP (`%1`)** | `0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee` (`LP #6699964`) | [Uniswap](https://app.uniswap.org/positions/v3/base/6699964) · [DexScreener](https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b) · [GeckoTerminal](https://www.geckoterminal.com/base/pools/0xb50dd48a14fcacb00cadb5afb1d16bf68ff7e5ee) |
 
 ---
 
-## Bu Depoda Neler Var?
+## Canlı README SVG Rozetleri
 
-1. **Web Sitesi, Token Ekonomisi ve GitHub OAuth Claim Ekranı** ([`web/index.html`](web/index.html) → [Canlı Site](https://notchprotocol.org/))
-   - Manifesto, sabit `10.000.000 $NTCH` dağılımı, Solidity güvenlik kanıtları, canlı Base Mainnet verileri, tek tıkla cüzdana ekleme ve gerçek GitHub OAuth ile tek seferlik `$NTCH` claim akışı.
-2. **Denetlenebilir Solidity Akıllı Kontratları ve Foundry Testleri** ([`contracts/src/`](contracts/src/))
-   - 5 protokol kontratı + [`NotchGenesisFactory.sol`](contracts/src/NotchGenesisFactory.sol), her commit'te OpenZeppelin v5.1.0 ile GitHub Actions üzerinde derlenip test edilir.
-3. **Canlı SVG Rozet ve EIP-712 Doğrulama Servisi** ([`api/voucher-worker.mjs`](api/voucher-worker.mjs))
-   - Ücretsiz Cloudflare Worker üzerinde çalışan; GitHub sahipliğini, `< 1.000 ★` bağımsız geliştirici sınırını ve Base üzerinde tek seferlik claim hakkını doğrulayıp EIP-712 imzası ve canlı SVG rozeti üreten API.
-4. **0 Maliyetli `5–100 ★` Bağımsız Geliştirici Radarı** ([`radar/hunt_mini_repos.py`](radar/hunt_mini_repos.py))
-   - `gh api` kullanarak aktif, özgün (fork olmayan) 5–100 yıldızlı bağımsız projeleri bulan ve birebir saygılı iletişim taslakları hazırlayan araç.
+NOTCH alan her repo `api.notchprotocol.org` üzerinden canlı sunulan resmi NOTCH logo rozetine sahip olur (`?theme=light` ve `?theme=dark`):
+
+| Tema | Canlı Önizleme | Markdown Kodu |
+|---|---|---|
+| **Arşiv Kağıdı (Light)** | [![NOTCH Light](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=light&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/KULLANICI/REPO.svg?stars=38)](https://notchprotocol.org)`` |
+| **Obsidyen (Dark)** | [![NOTCH Dark](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=dark&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/KULLANICI/REPO.svg?stars=38&theme=dark)](https://notchprotocol.org)`` |
 
 ---
 
-## Yerel Geliştirme ve Doğrulama
+<details>
+<summary><b>Yerel Geliştirme, Foundry Testleri ve Worker Yayını Komutları</b></summary>
 
 ```bash
 # 1. Akıllı kontratları derle ve tüm Foundry testlerini çalıştır
@@ -129,33 +182,21 @@ npm install
 wrangler deploy
 ```
 
----
-
-## Canlı README SVG Rozeti
-
-NOTCH alan her repo, `api.notchprotocol.org` üzerinden canlı sunulan resmi NOTCH logo rozetine sahip olur (`?theme=light` ve `?theme=dark` destekler):
-
-| Tema | Canlı Önizleme | Markdown Kodu |
-|---|---|---|
-| **Arşiv Kağıdı (Light)** | [![NOTCH Light](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=light&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/KULLANICI/REPO.svg?stars=38)](https://notchprotocol.org)`` |
-| **Obsidyen (Dark)** | [![NOTCH Dark](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=dark&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/KULLANICI/REPO.svg?stars=38&theme=dark)](https://notchprotocol.org)`` |
+</details>
 
 ---
 
 ## Yol Haritası ve Topluluk Katkıları
 
-NOTCH'u toplulukla birlikte tamamen açık kaynak geliştiriyoruz. Katkı vermek istersen [`good first issue`](https://github.com/haydarsahin0/notch/labels/good%20first%20issue) etiketli konulara göz atabilir veya [5–100 ★ reponu hemen doğrulayıp `$NTCH` alabilirsin](https://notchprotocol.org/#passport).
+NOTCH'u toplulukla açık geliştiriyoruz. [`good first issue`](https://github.com/haydarsahin0/notch/labels/good%20first%20issue) konularına, [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md) / [SECURITY.tr.md](SECURITY.tr.md) rehberlerine göz at veya [5–100 ★ reponu hemen doğrula](https://notchprotocol.org/#passport).
 
-- [x] Sabit 10.000.000 `$NTCH` ERC-20 + 5 Solidity kasa kontratı Base Mainnet'te (`Blok #63502522`) canlıya alındı ve doğrulandı
+- [x] Sabit `10.000.000 $NTCH` ERC-20 + 5 Solidity kasa kontratı Base Mainnet'te (`Blok #63502522`) canlıya alındı ve doğrulandı
 - [x] Uniswap v3 Full Range `%1` likidite havuzu (`LP #6699964`) + `notchprotocol.org` HTTPS yayını
-- [x] Canlı GitHub OAuth EIP-712 self-claim servisi (`api.notchprotocol.org`) + açık/koyu README SVG rozetleri
+- [x] Canlı GitHub OAuth EIP-712 self-claim servisi (`api.notchprotocol.org`) + saf logo README SVG rozetleri
+- [x] Apple Liquid Glass arayüz + yerel EIP-6963 Base cüzdan bağlantısı (`v1.1.0`)
+- [x] Açık kaynak 0 TL X geliştirici radarı ve büyüme motoru ([`haydarsahin0/notch-x-algorithm`](https://github.com/haydarsahin0/notch-x-algorithm))
 - [ ] İlk 50 bağımsız GitHub geliştiricisinin (`5–100 ★`, en büyük reposu `< 1.000 ★`) ödüllendirilmesi ve rozetlenmesi
 - [ ] Topluluk tarafından tetiklenecek ilk `NotchFeeSplitter` %15 kalıcı zincir üstü yakım işlemi
-
-## Güvenlik ve Katkı Rehberi
-
-- Bir hata veya akıllı kontrat güvenlik açığı mı buldun? [SECURITY.tr.md](SECURITY.tr.md) dosyasını incele.
-- Kontratları, rozet motorunu veya radarı birlikte geliştirmek ister misin? [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md) ve açık issue'lara göz at.
 
 ## Yıldız Geçmişi (Star History)
 
@@ -163,10 +204,13 @@ NOTCH'u toplulukla birlikte tamamen açık kaynak geliştiriyoruz. Katkı vermek
  <picture>
    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date&theme=dark" />
    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date" />
-   <img alt="Star History Grafiği" src="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date" />
  </picture>
 </a>
 
-## Lisans
+---
 
-[MIT Lisansı](LICENSE) altında açık kaynak olarak yayınlanmıştır.
+<p align="center">
+  <b>Üret. Doğrula. Base'de Yayınla.</b><br/>
+  <sub><a href="LICENSE">MIT Lisansı</a> altında açık kaynak olarak sunulmuştur.</sub>
+</p>
