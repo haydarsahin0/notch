@@ -1271,14 +1271,27 @@ footer {
   animation: walletPulse 1.3s ease-in-out infinite;
 }
 .wallet-pill-bal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: #dbeafe;
   background: rgba(0, 82, 255, 0.28);
-  border: 1px solid rgba(147, 197, 253, 0.34);
-  padding: 2px 8px;
+  border: 1px solid rgba(147, 197, 253, 0.36);
+  padding: 2px 8px 2px 4px;
   border-radius: var(--radius-pill);
+  transition: color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.wallet-pill-logo {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  flex-shrink: 0;
 }
 .wallet-pill-addr {
   font-family: var(--font-mono);
@@ -1291,6 +1304,146 @@ footer {
   50% { transform: scale(1.38); opacity: 0.65; }
 }
 
+/* Connected Hero Portfolio Bar (Apple Liquid Glass — visible desktop & mobile after wallet connect) */
+.hero-portfolio-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    grid-template-rows 0.5s cubic-bezier(0.22, 1.14, 0.36, 1),
+    opacity 0.36s ease,
+    margin 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1.14, 0.36, 1);
+}
+.hero-portfolio-wrap.is-visible {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 18px;
+  margin-bottom: 4px;
+  transform: translateY(0) scale(1);
+}
+.hero-portfolio-inner {
+  overflow: hidden;
+  padding: 2px 0;
+}
+.hero-portfolio-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 18px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.12) 0%, rgba(12, 28, 66, 0.74) 55%, rgba(6, 14, 34, 0.88) 100%);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(147, 197, 253, 0.38);
+  box-shadow:
+    0 18px 42px rgba(0, 12, 42, 0.5),
+    0 0 28px rgba(0, 82, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+.hero-portfolio-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(147, 197, 253, 0.14) 50%, transparent 80%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+.hero-portfolio-wrap.is-visible .hero-portfolio-bar::before {
+  animation: glassGlint 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1;
+}
+.hpb-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.hpb-logo-frame {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  padding: 2px;
+  background: linear-gradient(145deg, rgba(147, 197, 253, 0.65), rgba(0, 82, 255, 0.35));
+  box-shadow: 0 6px 18px rgba(0, 82, 255, 0.38);
+  flex-shrink: 0;
+}
+.hpb-logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  display: block;
+  object-fit: cover;
+}
+.hpb-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.hpb-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+  animation: walletPulse 2.2s ease-in-out infinite;
+}
+.hpb-val {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  line-height: 1.15;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.hpb-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hpb-eth-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #cbd5e1;
+  background: rgba(5, 11, 26, 0.56);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+}
+.hpb-btn {
+  padding: 6px 12px;
+  font-size: 11.5px;
+  border-radius: var(--radius-pill);
+}
+
+/* Subtle VisionOS page depth recede when any glass modal is open */
+main {
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center top;
+}
+body.modal-open main {
+  transform: scale(0.986);
+}
+
 /* Modal Backdrop & Glass Sheet */
 .wallet-backdrop {
   position: fixed;
@@ -1300,46 +1453,54 @@ footer {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(3, 7, 18, 0.64);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: rgba(3, 7, 18, 0.66);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.34s;
 }
 .wallet-backdrop.open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.28s ease, visibility 0s;
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
 }
 .wallet-modal {
   position: relative;
   width: 100%;
-  max-width: 430px;
+  max-width: 436px;
   border-radius: 26px;
   padding: 24px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(16, 30, 62, 0.84) 48%, rgba(6, 12, 28, 0.95) 100%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 30, 62, 0.86) 48%, rgba(6, 12, 28, 0.96) 100%);
   backdrop-filter: blur(36px) saturate(210%);
   -webkit-backdrop-filter: blur(36px) saturate(210%);
-  border: 1px solid rgba(191, 219, 254, 0.34);
+  border: 1px solid rgba(191, 219, 254, 0.36);
   box-shadow:
-    0 34px 90px rgba(0, 4, 18, 0.78),
-    0 0 60px rgba(0, 82, 255, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 rgba(147, 197, 253, 0.12);
+    0 34px 90px rgba(0, 4, 18, 0.8),
+    0 0 64px rgba(0, 82, 255, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(147, 197, 253, 0.14);
   overflow: hidden;
-  transform: translateY(20px) scale(0.94);
+  transform: perspective(1100px) rotateX(6deg) translateY(28px) scale(0.92);
   opacity: 0;
   will-change: transform, opacity;
   transition:
-    transform 0.42s var(--spring),
-    opacity 0.26s ease;
+    transform 0.54s cubic-bezier(0.22, 1.18, 0.36, 1),
+    opacity 0.28s ease;
 }
 .wallet-backdrop.open .wallet-modal {
-  transform: translateY(0) scale(1);
+  transform: perspective(1100px) rotateX(0deg) translateY(0) scale(1);
   opacity: 1;
+}
+.wm-grabber {
+  display: none;
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(191, 219, 254, 0.36);
+  margin: -6px auto 14px;
 }
 .wallet-modal::before {
   content: "";
@@ -1357,12 +1518,16 @@ footer {
 .wallet-modal > * { position: relative; z-index: 1; }
 
 .wallet-modal.pulse-success {
-  animation: walletSuccessGlow 0.75s var(--spring);
+  animation: walletSuccessGlow 0.78s var(--spring);
 }
 @keyframes walletSuccessGlow {
   0% { box-shadow: 0 34px 90px rgba(0, 4, 18, 0.78), 0 0 0 rgba(52, 211, 153, 0), inset 0 1px 0 rgba(255, 255, 255, 0.32); }
-  45% { box-shadow: 0 34px 90px rgba(0, 4, 18, 0.78), 0 0 72px rgba(52, 211, 153, 0.46), inset 0 1px 0 rgba(167, 243, 208, 0.65); }
-  100% { box-shadow: 0 34px 90px rgba(0, 4, 18, 0.78), 0 0 60px rgba(0, 82, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.32); }
+  45% { box-shadow: 0 34px 90px rgba(0, 4, 18, 0.78), 0 0 76px rgba(52, 211, 153, 0.52), inset 0 1px 0 rgba(167, 243, 208, 0.72); }
+  100% { box-shadow: 0 34px 90px rgba(0, 4, 18, 0.78), 0 0 64px rgba(0, 82, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.34); }
+}
+@keyframes glassGlint {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(120%); }
 }
 
 .wm-head {
@@ -1642,6 +1807,30 @@ footer {
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(10, 22, 50, 0.6) 100%);
   border: 1px solid rgba(147, 197, 253, 0.2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.32s var(--spring), border-color 0.25s ease, box-shadow 0.32s var(--spring);
+}
+.wm-bal-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(147, 197, 253, 0.44);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 24px rgba(0, 82, 255, 0.22);
+}
+.wm-bal-card.accent {
+  border-color: rgba(96, 165, 250, 0.38);
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.12) 0%, rgba(0, 82, 255, 0.16) 55%, rgba(10, 22, 50, 0.72) 100%);
+}
+.wm-bal-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.wm-bal-logo {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
 }
 .wm-bal-label {
   font-family: var(--font-mono);
@@ -1649,18 +1838,19 @@ footer {
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--ink-dim);
-  margin-bottom: 5px;
 }
 .wm-bal-val {
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
 }
-.wm-bal-card.accent .wm-bal-val { color: #93c5fd; }
+.wm-bal-card.accent .wm-bal-val { color: #bfdbfe; }
 
 .wm-action-grid {
   display: grid;
@@ -1688,78 +1878,75 @@ footer {
 }
 
 /* === APPLE LIQUID GLASS UNISWAP V3 SWAP MODAL & VISIONOS MOTION === */
-.wallet-backdrop {
-  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.34s;
-}
-.wallet-backdrop.open {
-  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
-}
-.wallet-modal {
-  transition:
-    transform 0.52s cubic-bezier(0.22, 1.18, 0.36, 1),
-    opacity 0.28s ease;
-}
 .wallet-modal::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.36), rgba(96, 165, 250, 0.22) 45%, rgba(56, 189, 248, 0.32) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(96, 165, 250, 0.24) 45%, rgba(56, 189, 248, 0.36) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
   z-index: 2;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
 /* Staggered inner-card spring entrance when modal opens */
-#swapBackdrop .swap-box,
+#swapBackdrop .swap-box-pay,
 #swapBackdrop .swap-arrow-wrap,
+#swapBackdrop .swap-box-receive,
 #swapBackdrop .swap-meta-card,
 #swapBackdrop #swapSubmitBtn,
 #walletBackdrop .wm-account-hero,
 #walletBackdrop .wm-bal-grid,
 #walletBackdrop .wm-action-grid,
+#walletBackdrop #wmBuySwapBtn,
 #walletBackdrop #wmDisconnectBtn {
   opacity: 0;
-  transform: translateY(14px) scale(0.975);
+  transform: translateY(15px) scale(0.972);
   transition:
-    transform 0.48s cubic-bezier(0.22, 1.14, 0.36, 1) var(--stagger, 0ms),
+    transform 0.5s cubic-bezier(0.22, 1.16, 0.36, 1) var(--stagger, 0ms),
     opacity 0.32s ease var(--stagger, 0ms);
 }
-#swapBackdrop.open .swap-box:nth-of-type(1) { --stagger: 50ms; opacity: 1; transform: translateY(0) scale(1); }
+#swapBackdrop.open .swap-box-pay { --stagger: 50ms; opacity: 1; transform: translateY(0) scale(1); }
 #swapBackdrop.open .swap-arrow-wrap { --stagger: 95ms; opacity: 1; transform: translateY(0) scale(1); }
-#swapBackdrop.open .swap-box:nth-of-type(3) { --stagger: 135ms; opacity: 1; transform: translateY(0) scale(1); }
-#swapBackdrop.open .swap-meta-card { --stagger: 175ms; opacity: 1; transform: translateY(0) scale(1); }
-#swapBackdrop.open #swapSubmitBtn { --stagger: 215ms; opacity: 1; transform: translateY(0) scale(1); }
+#swapBackdrop.open .swap-box-receive { --stagger: 135ms; opacity: 1; transform: translateY(0) scale(1); }
+#swapBackdrop.open .swap-meta-card { --stagger: 180ms; opacity: 1; transform: translateY(0) scale(1); }
+#swapBackdrop.open #swapSubmitBtn { --stagger: 225ms; opacity: 1; transform: translateY(0) scale(1); }
 
 #walletBackdrop.open .wm-account-hero { --stagger: 55ms; opacity: 1; transform: translateY(0) scale(1); }
-#walletBackdrop.open .wm-bal-grid { --stagger: 105ms; opacity: 1; transform: translateY(0) scale(1); }
-#walletBackdrop.open .wm-action-grid { --stagger: 150ms; opacity: 1; transform: translateY(0) scale(1); }
-#walletBackdrop.open #wmDisconnectBtn { --stagger: 195ms; opacity: 1; transform: translateY(0) scale(1); }
-
-.wm-bal-card {
-  transition: transform 0.32s var(--spring), border-color 0.25s ease, box-shadow 0.32s var(--spring);
-}
-.wm-bal-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(147, 197, 253, 0.42);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 24px rgba(0, 82, 255, 0.22);
-}
+#walletBackdrop.open .wm-bal-grid { --stagger: 100ms; opacity: 1; transform: translateY(0) scale(1); }
+#walletBackdrop.open .wm-action-grid { --stagger: 145ms; opacity: 1; transform: translateY(0) scale(1); }
+#walletBackdrop.open #wmBuySwapBtn { --stagger: 185ms; opacity: 1; transform: translateY(0) scale(1); }
+#walletBackdrop.open #wmDisconnectBtn { --stagger: 220ms; opacity: 1; transform: translateY(0) scale(1); }
 
 .swap-box {
+  position: relative;
+  overflow: hidden;
   padding: 14px 16px;
   border-radius: 18px;
-  background: rgba(5, 11, 26, 0.62);
+  background: rgba(5, 11, 26, 0.64);
   border: 1px solid rgba(147, 197, 253, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.35s var(--spring);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.35s var(--spring);
 }
 .swap-box:focus-within {
-  border-color: rgba(96, 165, 250, 0.62);
-  box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border-color: rgba(96, 165, 250, 0.64);
+  box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.swap-box.is-fetching::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 15%, rgba(96, 165, 250, 0.16) 50%, transparent 85%);
+  animation: swapShimmer 1.05s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes swapShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 .swap-box-top {
   display: flex;
@@ -1770,6 +1957,21 @@ footer {
   font-size: 10.5px;
   color: var(--ink-dim);
   margin-bottom: 8px;
+}
+.swap-bal-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+.swap-bal-logo {
+  width: 14px;
+  height: 14px;
+  border-radius: 3.5px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  flex-shrink: 0;
 }
 .swap-input-row {
   display: flex;
@@ -1786,17 +1988,23 @@ input.swap-amt-input {
   font-family: var(--font-mono);
   font-size: 24px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   padding: 0;
   outline: none;
-  transition: transform 0.28s var(--spring), color 0.22s ease;
+  transition: transform 0.28s var(--spring), color 0.2s ease, text-shadow 0.2s ease;
 }
-input.swap-amt-input.quote-pop {
-  animation: quotePop 0.36s var(--spring);
+.is-rolling {
+  color: #93c5fd !important;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+}
+input.swap-amt-input.quote-pop,
+.quote-pop {
+  animation: quotePop 0.38s var(--spring);
 }
 @keyframes quotePop {
-  0% { transform: scale(0.96); color: #93c5fd; }
-  55% { transform: scale(1.03); color: #ffffff; }
-  100% { transform: scale(1); color: #ffffff; }
+  0% { transform: scale(0.97); color: #93c5fd; text-shadow: 0 0 20px rgba(56, 189, 248, 0.65); }
+  55% { transform: scale(1.028); color: #ffffff; text-shadow: 0 0 12px rgba(147, 197, 253, 0.4); }
+  100% { transform: scale(1); color: #ffffff; text-shadow: none; }
 }
 input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
 .swap-token-pill {
@@ -1841,12 +2049,12 @@ input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
   border-color: rgba(147, 197, 253, 0.56);
   transform: translateY(-1.5px);
 }
-.swap-chip:active { transform: scale(0.93); }
+.swap-chip:active { transform: scale(0.92); }
 .swap-chip.active {
-  background: rgba(0, 82, 255, 0.45);
-  border-color: rgba(191, 219, 254, 0.72);
+  background: rgba(0, 82, 255, 0.48);
+  border-color: rgba(191, 219, 254, 0.78);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(0, 82, 255, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 82, 255, 0.42);
 }
 .swap-arrow-wrap {
   display: flex;
@@ -1868,11 +2076,11 @@ input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
   font-family: var(--font-mono);
   font-size: 14px;
   box-shadow: 0 8px 20px rgba(0, 12, 46, 0.65), 0 0 16px rgba(0, 82, 255, 0.3);
-  transition: transform 0.45s cubic-bezier(0.32, 1.32, 0.45, 1), box-shadow 0.3s ease;
+  transition: transform 0.48s cubic-bezier(0.32, 1.32, 0.45, 1), box-shadow 0.3s ease;
 }
 .swap-arrow-badge.spinning {
-  transform: rotate(360deg) scale(1.12);
-  box-shadow: 0 8px 24px rgba(0, 82, 255, 0.6), 0 0 22px rgba(56, 189, 248, 0.5);
+  transform: rotate(360deg) scale(1.14);
+  box-shadow: 0 8px 26px rgba(0, 82, 255, 0.65), 0 0 24px rgba(56, 189, 248, 0.58);
 }
 .swap-meta-card {
   margin-top: 12px;
@@ -1892,6 +2100,11 @@ input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+.swap-meta-row strong,
+#swapRateLabel {
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
 }
 .swap-slip-group {
   display: inline-flex;
@@ -1919,10 +2132,11 @@ input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
 /* === REDUCED MOTION ACCESSIBILITY === */
 @media (prefers-reduced-motion: reduce) {
   .orb, .spec-panel, .live-tag::before, .diagram-frame svg line[stroke-dasharray],
-  .wallet-dot, .wm-orb-avatar::after, .wm-spinner { animation: none !important; }
+  .wallet-dot, .hpb-live-dot, .wm-orb-avatar::after, .wm-spinner, .swap-box.is-fetching::after { animation: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   .eyebrow, .hero h1, .hero-lead, .hero-cta, .platform-bar { animation: none !important; }
   .wm-option { opacity: 1 !important; transform: none !important; animation: none !important; }
+  body.modal-open main { transform: none !important; }
 }
 
 /* === RESPONSIVE === */
@@ -1961,6 +2175,9 @@ input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
   .wallet-pill-bal { display: none; }
   .wallet-pill-addr { font-size: 11px; }
 
+  .hero-portfolio-bar { padding: 11px 13px; }
+  .hpb-val { font-size: 15.5px; }
+
   /* Native iOS-style bottom sheet on mobile */
   .wallet-backdrop {
     align-items: flex-end;
@@ -1970,12 +2187,15 @@ input.swap-amt-input::placeholder { color: rgba(158, 177, 209, 0.38); }
     max-width: 100%;
     border-radius: 26px 26px 0 0;
     border-bottom: none;
-    padding: 20px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
     transform: translateY(100%);
     filter: none;
   }
   .wallet-backdrop.open .wallet-modal {
     transform: translateY(0);
+  }
+  .wm-grabber {
+    display: block;
   }
 }
 

@@ -35,19 +35,19 @@
       <a href="https://notchprotocol.org">
         <img src="web/preview-dapp.png" alt="NOTCH Apple Liquid Glass Web Arayüzü" width="100%" />
       </a>
-      <sub><b>Apple Liquid Glass Arayüz</b> · Canlı Base RPC Arzı &amp; Kasalar</sub>
+      <sub><b>Apple Liquid Glass Arayüz</b> · Canlı Base RPC &amp; <code>$NTCH</code> Bakiye Barı</sub>
     </td>
     <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-wallet.png" alt="Yerel EIP-6963 Base Cüzdan Bağlantısı" width="100%" />
       </a>
-      <sub><b>EIP-6963 Base Cüzdanı</b> · Otomatik Base &amp; Bakiyeler</sub>
+      <sub><b>EIP-6963 Base Cüzdanı</b> · Otomatik Base &amp; Logolu Bakiyeler</sub>
     </td>
     <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-swap.png" alt="Site İçi Uniswap v3 ETH -> NTCH Alım Ekranı" width="100%" />
       </a>
-      <sub><b>Site İçi Uniswap v3 Alım</b> · Canlı QuoterV2 &amp; Tek İşlem</sub>
+      <sub><b>Site İçi Uniswap v3 Alım</b> · Akıcı Sayaçlı QuoterV2 &amp; Tek İşlem</sub>
     </td>
   </tr>
 </table>
@@ -65,9 +65,9 @@
       <p><a href="contracts/src/"><b>Solidity kodlarını incele →</b></a></p>
     </td>
     <td width="50%" valign="top">
-      <sub>02 / CANLI DAPP &amp; CÜZDAN</sub>
+      <sub>02 / CANLI DAPP, CÜZDAN &amp; SWAP</sub>
       <h3><a href="https://notchprotocol.org">notchprotocol.org</a></h3>
-      <p>Sıfır bağımlılıklı Apple Liquid Glass arayüz, EIP-6963 çoklu cüzdan keşfi (Coinbase Wallet, MetaMask, Rabby), iOS alt çekmece ve tek seferlik GitHub claim.</p>
+      <p>Sıfır bağımlılıklı Apple Liquid Glass arayüz, EIP-6963 çoklu cüzdan keşfi, cüzdan bağlanınca logolu canlı <code>$NTCH</code> bakiye kartı, akıcı sayaç animasyonlu site içi Uniswap v3 alımı ve tek seferlik GitHub claim.</p>
       <p><a href="https://notchprotocol.org/#passport"><b>5–100 ★ reponu doğrula →</b></a></p>
     </td>
   </tr>

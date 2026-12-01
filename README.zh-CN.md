@@ -35,19 +35,19 @@
       <a href="https://notchprotocol.org">
         <img src="web/preview-dapp.png" alt="NOTCH Apple Liquid Glass 网页界面" width="100%" />
       </a>
-      <sub><b>Apple Liquid Glass 界面</b> · 实时 Base RPC 与金库</sub>
+      <sub><b>Apple Liquid Glass 界面</b> · 实时 Base RPC 与 <code>$NTCH</code> 资产栏</sub>
     </td>
     <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-wallet.png" alt="原生 EIP-6963 Base 钱包连接" width="100%" />
       </a>
-      <sub><b>EIP-6963 Base 钱包</b> · 自动切换 Base 与实时余额</sub>
+      <sub><b>EIP-6963 Base 钱包</b> · 自动切换 Base 与徽标余额</sub>
     </td>
     <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-swap.png" alt="站内 Uniswap v3 ETH 兑换 NTCH" width="100%" />
       </a>
-      <sub><b>站内 Uniswap v3 兑换</b> · 实时 QuoterV2 与单笔购买</sub>
+      <sub><b>站内 Uniswap v3 兑换</b> · 丝滑滚动报价与单笔购买</sub>
     </td>
   </tr>
 </table>
@@ -65,9 +65,9 @@
       <p><a href="contracts/src/"><b>查看 Solidity 合约 →</b></a></p>
     </td>
     <td width="50%" valign="top">
-      <sub>02 / 实时 DAPP 与钱包</sub>
+      <sub>02 / 实时 DAPP、钱包与兑换</sub>
       <h3><a href="https://notchprotocol.org">notchprotocol.org</a></h3>
-      <p>零依赖静态 Apple Liquid Glass 网页应用，内置 EIP-6963 多钱包发现（Coinbase Wallet、MetaMask、Rabby）、移动端底部抽屉及一次性 GitHub 领取流程。</p>
+      <p>零依赖 Apple Liquid Glass 网页应用，内置 EIP-6963 多钱包发现、带徽标的实时 <code>$NTCH</code> 余额栏、丝滑数字滚动动画的站内 Uniswap v3 兑换及一次性 GitHub 领取流程。</p>
       <p><a href="https://notchprotocol.org/#passport"><b>验证 5–100 ★ 仓库 →</b></a></p>
     </td>
   </tr>

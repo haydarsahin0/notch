@@ -35,19 +35,19 @@
       <a href="https://notchprotocol.org">
         <img src="web/preview-dapp.png" alt="NOTCH Apple Liquid Glass Web Interface on Base Mainnet" width="100%" />
       </a>
-      <sub><b>Apple Liquid Glass UI</b> · Live Base RPC Supply &amp; Vaults</sub>
+      <sub><b>Apple Liquid Glass UI</b> · Live Base RPC &amp; <code>$NTCH</code> Portfolio Bar</sub>
     </td>
     <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-wallet.png" alt="Native EIP-6963 Base Wallet Connect & Account Sheet" width="100%" />
       </a>
-      <sub><b>EIP-6963 Base Wallet</b> · Auto Base Switch &amp; Balances</sub>
+      <sub><b>EIP-6963 Base Wallet</b> · Auto Base Switch &amp; Logo Balances</sub>
     </td>
     <td width="33%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-swap.png" alt="On-Site Uniswap v3 ETH to NTCH Swap Modal" width="100%" />
       </a>
-      <sub><b>On-Site Uniswap v3 Swap</b> · Live QuoterV2 &amp; 1-Tx Buy</sub>
+      <sub><b>On-Site Uniswap v3 Swap</b> · Rolling QuoterV2 &amp; 1-Tx Buy</sub>
     </td>
   </tr>
 </table>
@@ -65,9 +65,9 @@
       <p><a href="contracts/src/"><b>Inspect Solidity contracts →</b></a></p>
     </td>
     <td width="50%" valign="top">
-      <sub>02 / LIVE DAPP &amp; WALLET</sub>
+      <sub>02 / LIVE DAPP, WALLET &amp; SWAP</sub>
       <h3><a href="https://notchprotocol.org">notchprotocol.org</a></h3>
-      <p>Zero-dependency static Apple Liquid Glass web app with EIP-6963 multi-wallet discovery (Coinbase Wallet, MetaMask, Rabby), iOS bottom sheet, and 1-time GitHub claim.</p>
+      <p>Zero-dependency Apple Liquid Glass web app with EIP-6963 multi-wallet discovery, live on-page <code>$NTCH</code> balance with logo, on-site Uniswap v3 swap with smooth rolling quote numbers, and 1-time GitHub claim.</p>
       <p><a href="https://notchprotocol.org/#passport"><b>Claim your 5–100 ★ repo →</b></a></p>
     </td>
   </tr>

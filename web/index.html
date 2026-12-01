@@ -150,6 +150,29 @@
             </button>
           </div>
 
+          <div class="hero-portfolio-wrap" id="heroPortfolioWrap" aria-live="polite" aria-hidden="true">
+            <div class="hero-portfolio-inner">
+              <div class="hero-portfolio-bar">
+                <div class="hpb-left">
+                  <div class="hpb-logo-frame">
+                    <img class="hpb-logo" src="./logo.svg" alt="NOTCH ($NTCH)" />
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="hpb-label">
+                      <span class="hpb-live-dot" aria-hidden="true"></span>
+                      <span>Your $NTCH Balance</span>
+                    </div>
+                    <div class="hpb-val" id="heroNtchVal">0 NTCH</div>
+                  </div>
+                </div>
+                <div class="hpb-right">
+                  <span class="hpb-eth-pill" id="heroEthVal">0 ETH</span>
+                  <button class="btn btn-sm hpb-btn" id="heroOpenWalletBtn" type="button">Wallet</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="platform-bar">
             <a class="platform-link" href="https://dexscreener.com/base/0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b" target="_blank" rel="noreferrer">
               <svg class="icon-sm"><use href="#ic-dexscreener"/></svg> DexScreener
@@ -796,6 +819,7 @@
   <!-- APPLE LIQUID GLASS WALLET MODAL & ACCOUNT SHEET -->
   <div class="wallet-backdrop" id="walletBackdrop" role="dialog" aria-modal="true" aria-labelledby="wmTitle" aria-hidden="true">
     <div class="wallet-modal" id="walletModal">
+      <div class="wm-grabber" aria-hidden="true"></div>
       <div class="wm-head">
         <div>
           <div class="wm-eyebrow" id="wmEyebrow">BASE MAINNET · CHAIN ID 8453</div>
@@ -834,11 +858,17 @@
 
         <div class="wm-bal-grid">
           <div class="wm-bal-card accent">
-            <div class="wm-bal-label">$NTCH Balance</div>
+            <div class="wm-bal-head">
+              <img class="wm-bal-logo" src="./logo.svg" alt="NOTCH" />
+              <div class="wm-bal-label">$NTCH Balance</div>
+            </div>
             <div class="wm-bal-val" id="wmNtchBal">...</div>
           </div>
           <div class="wm-bal-card">
-            <div class="wm-bal-label">ETH on Base</div>
+            <div class="wm-bal-head">
+              <svg class="icon-sm"><use href="#ic-base"/></svg>
+              <div class="wm-bal-label">ETH on Base</div>
+            </div>
             <div class="wm-bal-val" id="wmEthBal">...</div>
           </div>
         </div>
@@ -878,6 +908,7 @@
   <!-- APPLE LIQUID GLASS UNISWAP V3 SWAP MODAL -->
   <div class="wallet-backdrop" id="swapBackdrop" role="dialog" aria-modal="true" aria-labelledby="swapTitle" aria-hidden="true">
     <div class="wallet-modal" id="swapModal">
+      <div class="wm-grabber" aria-hidden="true"></div>
       <div class="wm-head">
         <div>
           <div class="wm-eyebrow">UNISWAP V3 · BASE MAINNET (1% POOL)</div>
@@ -886,10 +917,10 @@
         <button class="wm-close" id="swapCloseBtn" type="button" aria-label="Close swap dialog">&times;</button>
       </div>
 
-      <div class="swap-box">
+      <div class="swap-box swap-box-pay">
         <div class="swap-box-top">
           <span>You pay</span>
-          <span id="swapEthBalLabel">Balance: Connect wallet</span>
+          <span class="swap-bal-inline" id="swapEthBalLabel">Balance: Connect wallet</span>
         </div>
         <div class="swap-input-row">
           <input class="swap-amt-input" id="swapEthInput" type="text" inputmode="decimal" autocomplete="off" placeholder="0.01" value="0.01" />
@@ -911,10 +942,13 @@
         <div class="swap-arrow-badge" aria-hidden="true">↓</div>
       </div>
 
-      <div class="swap-box">
+      <div class="swap-box swap-box-receive" id="swapReceiveBox">
         <div class="swap-box-top">
           <span>You receive (estimated)</span>
-          <span id="swapRateLabel">Live QuoterV2</span>
+          <span class="swap-bal-inline" id="swapNtchBalLabel">
+            <img class="swap-bal-logo" src="./logo.svg" alt="" />
+            <span id="swapNtchBalText">Live QuoterV2</span>
+          </span>
         </div>
         <div class="swap-input-row">
           <input class="swap-amt-input" id="swapNtchOut" type="text" readonly value="..." />
@@ -926,6 +960,10 @@
       </div>
 
       <div class="swap-meta-card">
+        <div class="swap-meta-row">
+          <span>Live rate</span>
+          <span id="swapRateLabel" style="color:#dbeafe;">Live QuoterV2</span>
+        </div>
         <div class="swap-meta-row">
           <span>Min. received</span>
           <strong id="swapMinOut" style="color:#fff;">...</strong>
@@ -1167,20 +1205,134 @@
       el.textContent = msg;
     }
 
+    const numberRollMap = new WeakMap();
+    const prefersReducedMotion = () =>
+      Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    function formatNtchValue(num) {
+      if (!Number.isFinite(num) || num <= 0) return "0";
+      if (num >= 1000) return Math.round(num).toLocaleString("en-US");
+      if (num >= 1) {
+        const whole = Math.floor(num);
+        const frac = Math.round((num - whole) * 100);
+        if (frac >= 100) return (whole + 1).toLocaleString("en-US") + ".00";
+        return `${whole.toLocaleString("en-US")}.${String(frac).padStart(2, "0")}`;
+      }
+      return num.toFixed(4);
+    }
+
+    function animateNumberRoll(el, toVal, formatter, opts = {}) {
+      if (!el) return;
+      const { isInput = false, duration = 420, popOnDone = true } = opts;
+      const prev = numberRollMap.get(el) || { rafId: null, current: null };
+      if (prev.rafId) cancelAnimationFrame(prev.rafId);
+
+      const write = (str) => {
+        if (isInput) el.value = str;
+        else el.textContent = str;
+      };
+
+      const target = Number(toVal);
+      if (!Number.isFinite(target)) {
+        numberRollMap.set(el, { rafId: null, current: null });
+        el.classList.remove("is-rolling");
+        write(formatter(0));
+        return;
+      }
+
+      const startVal = Number.isFinite(prev.current) ? prev.current : 0;
+      if (prefersReducedMotion() || Math.abs(target - startVal) < 1e-6) {
+        numberRollMap.set(el, { rafId: null, current: target });
+        el.classList.remove("is-rolling");
+        write(formatter(target));
+        return;
+      }
+
+      const startTime = performance.now();
+      el.classList.add("is-rolling");
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - t, 3.2);
+        const curVal = startVal + (target - startVal) * eased;
+        write(formatter(curVal));
+
+        if (t < 1) {
+          const rafId = requestAnimationFrame(step);
+          numberRollMap.set(el, { rafId, current: curVal });
+        } else {
+          write(formatter(target));
+          numberRollMap.set(el, { rafId: null, current: target });
+          el.classList.remove("is-rolling");
+          if (popOnDone) {
+            el.classList.remove("quote-pop");
+            void el.offsetWidth;
+            el.classList.add("quote-pop");
+          }
+        }
+      };
+
+      const rafId = requestAnimationFrame(step);
+      numberRollMap.set(el, { rafId, current: startVal });
+    }
+
+    function resetNumberRoll(el) {
+      if (!el) return;
+      const prev = numberRollMap.get(el);
+      if (prev && prev.rafId) cancelAnimationFrame(prev.rafId);
+      el.classList.remove("is-rolling");
+      numberRollMap.set(el, { rafId: null, current: null });
+    }
+
+    function syncModalBodyState() {
+      const anyOpen =
+        $("walletBackdrop").classList.contains("open") ||
+        $("swapBackdrop").classList.contains("open");
+      document.body.classList.toggle("modal-open", anyOpen);
+      document.body.style.overflow = anyOpen ? "hidden" : "";
+    }
+
+    function syncHeroPortfolio() {
+      const wrap = $("heroPortfolioWrap");
+      if (!wrap) return;
+      if (!walletState.account) {
+        wrap.classList.remove("is-visible");
+        wrap.setAttribute("aria-hidden", "true");
+        resetNumberRoll($("heroNtchVal"));
+        return;
+      }
+      wrap.classList.add("is-visible");
+      wrap.setAttribute("aria-hidden", "false");
+      if (Number.isFinite(walletState.ntchNum)) {
+        animateNumberRoll(
+          $("heroNtchVal"),
+          walletState.ntchNum,
+          (v) => `${formatNtchValue(v)} NTCH`,
+          { duration: 540, popOnDone: true }
+        );
+      } else {
+        $("heroNtchVal").textContent = walletState.ntchText || "Loading...";
+      }
+      $("heroEthVal").textContent = walletState.ethText || "... ETH";
+    }
+
     function renderTopbarWallet() {
       const btn = $("navWalletBtn");
       if (!walletState.account) {
         btn.className = "btn btn-wallet";
         btn.innerHTML = `<svg class="icon"><use href="#ic-wallet"/></svg><span id="navWalletLabel">Connect Wallet</span>`;
+        syncHeroPortfolio();
         return;
       }
       const isBase = !walletState.chainId || walletState.chainId.toLowerCase() === BASE_CHAIN_HEX;
       btn.className = "btn btn-wallet is-connected" + (isBase ? "" : " is-wrong-net");
       const balChip = walletState.ntchText
-        ? `<span class="wallet-pill-bal">${escapeHtml(walletState.ntchText)}</span>`
+        ? `<span class="wallet-pill-bal"><img class="wallet-pill-logo" src="./logo.svg" alt="" /><span>${escapeHtml(walletState.ntchText)}</span></span>`
         : "";
       const label = isBase ? shortAddr(walletState.account) : "Switch Base";
       btn.innerHTML = `<span class="wallet-dot" aria-hidden="true"></span>${balChip}<span class="wallet-pill-addr">${escapeHtml(label)}</span>`;
+      syncHeroPortfolio();
     }
 
     function renderAccountView() {
@@ -1197,7 +1349,16 @@
       netPill.className = "wm-net-pill" + (isBase ? "" : " wrong");
       netPill.textContent = isBase ? "● Base Mainnet" : `● Chain ${parseInt(walletState.chainId, 16) || "?"}`;
       $("wmSwitchBaseBtn").style.display = isBase ? "none" : "inline-flex";
-      $("wmNtchBal").textContent = walletState.ntchText || "...";
+      if (Number.isFinite(walletState.ntchNum)) {
+        animateNumberRoll(
+          $("wmNtchBal"),
+          walletState.ntchNum,
+          (v) => `${formatNtchValue(v)} NTCH`,
+          { duration: 500, popOnDone: false }
+        );
+      } else {
+        $("wmNtchBal").textContent = walletState.ntchText || "...";
+      }
       $("wmEthBal").textContent = walletState.ethText || "...";
       $("wmExplorerLink").href = `https://base.blockscout.com/address/${walletState.account}`;
     }
@@ -1216,10 +1377,14 @@
         const raw = BigInt(ntchHex);
         const whole = raw / (10n ** 18n);
         const frac = (raw % (10n ** 18n)) / (10n ** 16n);
+        walletState.ntchWei = raw;
+        walletState.ntchNum = Number(raw) / 1e18;
         walletState.ntchText = whole >= 1n
           ? `${Number(whole).toLocaleString("en-US")} NTCH`
           : (frac > 0n ? `0.${String(frac).padStart(2, "0")} NTCH` : "0 NTCH");
       } else {
+        walletState.ntchWei = 0n;
+        walletState.ntchNum = 0;
         walletState.ntchText = "0 NTCH";
       }
 
@@ -1249,6 +1414,7 @@
         }
         walletState.account = accs[0];
         walletState.ntchText = null;
+        walletState.ntchNum = null;
         walletState.ethText = null;
         if ($("baseRecipientInput")) $("baseRecipientInput").value = accs[0];
         renderTopbarWallet();
@@ -1285,6 +1451,7 @@
         walletState.account = acc;
         walletState.chainId = chainId;
         walletState.ntchText = null;
+        walletState.ntchNum = null;
         walletState.ethText = null;
 
         try { localStorage.setItem(WALLET_PREF_KEY, entry.rdns); } catch (_) {}
@@ -1314,9 +1481,14 @@
       walletState.account = null;
       walletState.chainId = null;
       walletState.ntchText = null;
+      walletState.ntchNum = null;
+      walletState.ntchWei = 0n;
       walletState.ethText = null;
+      walletState.ethWei = 0n;
+      resetNumberRoll($("wmNtchBal"));
       try { localStorage.removeItem(WALLET_PREF_KEY); } catch (_) {}
       renderTopbarWallet();
+      if (typeof syncSwapWalletUi === "function") syncSwapWalletUi();
       if (!silent) {
         closeWalletModal();
         showToast("Wallet disconnected.");
@@ -1402,14 +1574,14 @@
       }
       bd.classList.add("open");
       bd.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      syncModalBodyState();
     }
 
     function closeWalletModal() {
       const bd = $("walletBackdrop");
       bd.classList.remove("open");
       bd.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      syncModalBodyState();
     }
 
     async function trySilentReconnect() {
@@ -1439,6 +1611,7 @@
     }
 
     $("navWalletBtn").addEventListener("click", openWalletModal);
+    $("heroOpenWalletBtn").addEventListener("click", openWalletModal);
     $("wmCloseBtn").addEventListener("click", closeWalletModal);
     $("walletBackdrop").addEventListener("click", (e) => {
       if (e.target === $("walletBackdrop")) closeWalletModal();
@@ -1524,6 +1697,12 @@
       $("swapEthBalLabel").textContent = walletState.account
         ? `Balance: ${walletState.ethText || "..."}`
         : "Balance: Connect wallet";
+      const ntchBalTextEl = $("swapNtchBalText");
+      if (ntchBalTextEl) {
+        ntchBalTextEl.textContent = walletState.account
+          ? `Balance: ${walletState.ntchText || "..."}`
+          : "Base Mainnet · 1% Pool";
+      }
       $("swapMaxBtn").style.display = (walletState.account && walletState.ethWei && walletState.ethWei > 400000000000000n)
         ? "inline-flex"
         : "none";
@@ -1539,11 +1718,17 @@
     }
 
     function updateSwapMinOut() {
+      const minEl = $("swapMinOut");
       if (swapState.quoteOutWei > 0n) {
         const minOut = (swapState.quoteOutWei * (10000n - swapState.slippageBps)) / 10000n;
-        $("swapMinOut").textContent = `${formatToken18(minOut)} $NTCH`;
+        const minNum = Number(minOut) / 1e18;
+        animateNumberRoll(minEl, minNum, (v) => `${formatNtchValue(v)} $NTCH`, {
+          duration: 340,
+          popOnDone: false
+        });
       } else {
-        $("swapMinOut").textContent = "—";
+        resetNumberRoll(minEl);
+        minEl.textContent = "—";
       }
     }
 
@@ -1551,16 +1736,22 @@
       const amountInWei = parseEthToWei($("swapEthInput").value);
       swapState.amountInWei = amountInWei;
       const mySeq = ++swapState.seq;
+      const outEl = $("swapNtchOut");
+      const receiveBox = $("swapReceiveBox");
 
       if (amountInWei <= 0n) {
         swapState.quoteOutWei = 0n;
-        $("swapNtchOut").value = "0";
+        if (receiveBox) receiveBox.classList.remove("is-fetching");
+        animateNumberRoll(outEl, 0, (v) => formatNtchValue(v), { isInput: true, duration: 280, popOnDone: false });
         $("swapRateLabel").textContent = "Enter ETH amount";
         updateSwapMinOut();
         return;
       }
 
-      $("swapNtchOut").value = "...";
+      if (receiveBox) receiveBox.classList.add("is-fetching");
+      if (!swapState.quoteOutWei || outEl.value === "—") {
+        outEl.value = "...";
+      }
       $("swapRateLabel").textContent = "Fetching live quote...";
       const arrow = document.querySelector(".swap-arrow-badge");
       if (arrow) {
@@ -1581,10 +1772,12 @@
 
       const res = await rpcCall("eth_call", [{ to: UNISWAP_QUOTER_V2, data: calldata }, "latest"]);
       if (mySeq !== swapState.seq) return;
+      if (receiveBox) receiveBox.classList.remove("is-fetching");
 
       if (!res || res === "0x" || res.length < 66) {
         swapState.quoteOutWei = 0n;
-        $("swapNtchOut").value = "—";
+        resetNumberRoll(outEl);
+        outEl.value = "—";
         $("swapRateLabel").textContent = "Quote unavailable (check amount)";
         updateSwapMinOut();
         return;
@@ -1592,24 +1785,27 @@
 
       const amountOutWei = BigInt("0x" + res.slice(2, 66));
       swapState.quoteOutWei = amountOutWei;
-      const outEl = $("swapNtchOut");
-      outEl.value = formatToken18(amountOutWei);
-      outEl.classList.remove("quote-pop");
-      void outEl.offsetWidth;
-      outEl.classList.add("quote-pop");
+      const outNum = Number(amountOutWei) / 1e18;
+      animateNumberRoll(outEl, outNum, (v) => formatNtchValue(v), {
+        isInput: true,
+        duration: 460,
+        popOnDone: true
+      });
       const ntchPerEth = Number((amountOutWei * 10000n) / amountInWei) / 10000;
       $("swapRateLabel").textContent = `1 ETH ≈ ${Math.round(ntchPerEth).toLocaleString("en-US")} NTCH`;
       updateSwapMinOut();
     }
 
     function openSwapModal() {
-      closeWalletModal();
+      const wbd = $("walletBackdrop");
+      wbd.classList.remove("open");
+      wbd.setAttribute("aria-hidden", "true");
       syncSwapWalletUi();
       setSwapStatus("");
       const bd = $("swapBackdrop");
       bd.classList.add("open");
       bd.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      syncModalBodyState();
       refreshSwapQuote();
     }
 
@@ -1617,7 +1813,7 @@
       const bd = $("swapBackdrop");
       bd.classList.remove("open");
       bd.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      syncModalBodyState();
     }
 
     $("navBuyBtn").addEventListener("click", openSwapModal);
