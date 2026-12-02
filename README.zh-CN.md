@@ -31,19 +31,27 @@
 
 <table>
   <tr>
-    <td width="33%" align="center">
+    <td width="50%" align="center">
       <a href="https://notchprotocol.org">
-        <img src="web/preview-dapp.png" alt="NOTCH Apple Liquid Glass 网页界面" width="100%" />
+        <img src="web/preview-dapp.png" alt="NOTCH v2.2 风暴云层、实时降雨与上升水面首页" width="100%" />
       </a>
-      <sub><b>Apple Liquid Glass 界面</b> · 实时 Base RPC 与 <code>$NTCH</code> 资产栏</sub>
+      <sub><b>实时降雨与上升水面首页 (v2.2)</b> · Satoshi 字体与实时 Base RPC</sub>
     </td>
-    <td width="33%" align="center">
+    <td width="50%" align="center">
+      <a href="https://notchprotocol.org/#manifesto">
+        <img src="web/preview-manifesto.png" alt="NOTCH 滚动变形白色悬浮导航与 3D 翻转档案卡" width="100%" />
+      </a>
+      <sub><b>滚动悬浮胶囊导航与 3D 翻转卡</b> · 实时进度星图与链上规格</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-wallet.png" alt="原生 EIP-6963 Base 钱包连接" width="100%" />
       </a>
       <sub><b>EIP-6963 Base 钱包</b> · 自动切换 Base 与徽标余额</sub>
     </td>
-    <td width="33%" align="center">
+    <td width="50%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-swap.png" alt="站内 Uniswap v3 ETH 兑换 NTCH" width="100%" />
       </a>
@@ -187,9 +195,9 @@ wrangler deploy
 
 <a href="https://star-history.com/#haydarsahin0/notch&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="web/star-history-dark.svg" />
+   <source media="(prefers-color-scheme: light)" srcset="web/star-history-light.svg" />
+   <img alt="haydarsahin0/notch Star History Chart — 5 Stars" src="web/star-history-dark.svg" width="100%" />
  </picture>
 </a>
 

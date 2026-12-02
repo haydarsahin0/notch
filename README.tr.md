@@ -31,19 +31,27 @@
 
 <table>
   <tr>
-    <td width="33%" align="center">
+    <td width="50%" align="center">
       <a href="https://notchprotocol.org">
-        <img src="web/preview-dapp.png" alt="NOTCH Apple Liquid Glass Web Arayüzü" width="100%" />
+        <img src="web/preview-dapp.png" alt="NOTCH v2.2 Fırtına Bulutları, Canlı Yağmur ve Dolan Su Ana Ekranı" width="100%" />
       </a>
-      <sub><b>Apple Liquid Glass Arayüz</b> · Canlı Base RPC &amp; <code>$NTCH</code> Bakiye Barı</sub>
+      <sub><b>Canlı Yağmur &amp; Dolan Su Ana Ekranı (v2.2)</b> · Satoshi Tipografi &amp; Canlı Base RPC</sub>
     </td>
-    <td width="33%" align="center">
+    <td width="50%" align="center">
+      <a href="https://notchprotocol.org/#manifesto">
+        <img src="web/preview-manifesto.png" alt="NOTCH Kaydırınca Dönüşen Beyaz Kapsül Header ve 3D Arşiv Plakaları" width="100%" />
+      </a>
+      <sub><b>Dönüşen Header &amp; 3D Plakalar</b> · Canlı Bölüm Grafiği &amp; Arşiv Kuralları</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-wallet.png" alt="Yerel EIP-6963 Base Cüzdan Bağlantısı" width="100%" />
       </a>
       <sub><b>EIP-6963 Base Cüzdanı</b> · Otomatik Base &amp; Logolu Bakiyeler</sub>
     </td>
-    <td width="33%" align="center">
+    <td width="50%" align="center">
       <a href="https://notchprotocol.org">
         <img src="web/preview-swap.png" alt="Site İçi Uniswap v3 ETH -> NTCH Alım Ekranı" width="100%" />
       </a>
@@ -208,9 +216,9 @@ NOTCH'u toplulukla açık geliştiriyoruz. [`good first issue`](https://github.c
 
 <a href="https://star-history.com/#haydarsahin0/notch&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=haydarsahin0/notch&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="web/star-history-dark.svg" />
+   <source media="(prefers-color-scheme: light)" srcset="web/star-history-light.svg" />
+   <img alt="haydarsahin0/notch Star History Chart — 5 Stars" src="web/star-history-dark.svg" width="100%" />
  </picture>
 </a>
 
