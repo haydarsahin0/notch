@@ -240,6 +240,11 @@
       </div>
     </section>
 
+    <!-- QUIET BUILDERS LIVE MARQUEE RIBBON -->
+    <div class="marquee-band" aria-label="Quiet open-source builders under 100 stars — click any repo to open in Passport Studio">
+      <div class="marquee-track" id="quietMarqueeTrack"></div>
+    </div>
+
     <!-- INSTANT 0-LOGIN BUILDER PASSPORT CARD STUDIO -->
     <section class="section" id="card-studio">
       <div class="container">
@@ -315,27 +320,101 @@
           </a>
         </div>
 
-        <div class="manifesto-grid">
-          <article class="manifesto-col">
-            <div class="manifesto-num">01 · WHO WE ARE</div>
-            <h3>Independent builders on Base</h3>
-            <p>
-              No VC cap table, no private presale, no paid shill groups. NOTCH is a lean open-source collective pairing verifiable Base smart contracts with direct developer-to-developer recognition.
-            </p>
+        <div class="compare-stage">
+          <div class="compare-switch" id="compareSwitch" data-mode="notch" role="tablist" aria-label="Compare traditional grants versus NOTCH">
+            <span class="compare-thumb" aria-hidden="true"></span>
+            <button class="compare-opt" type="button" role="tab" aria-selected="false" data-compare-mode="grants">10,000★ Grants</button>
+            <button class="compare-opt active" type="button" role="tab" aria-selected="true" data-compare-mode="notch">5★ NOTCH</button>
+          </div>
+          <div class="compare-copy" id="compareCopy">
+            <div class="compare-headline" id="compareHeadline">You ship at 5 stars. Base recognizes you today.</div>
+            <div class="compare-sub" id="compareSub">
+              <strong>20-second GitHub proof</strong> · 1 Star = 1 <code>$NTCH</code> · Permanent archival README badge (<code>NOTCHED AT ★38</code>) &amp; direct 0%-tax builder tips.
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-hint" aria-hidden="true">↻ Hover or tap any plate to turn it</div>
+
+        <div class="flip-grid">
+          <article class="flip-plate" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 01 Five: turn to read details">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="fp-top"><span>01 / THRESHOLD</span><span class="fp-turn">Turn ↻</span></div>
+                <div>
+                  <div class="fp-word">Five.</div>
+                  <p class="fp-punch">Not ten thousand.</p>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="fp-top"><span>01 / ARCHIVAL SPEC</span><span>← Front</span></div>
+                <div>
+                  <div class="fp-back-title">5–100★ Builder Window</div>
+                  <p class="fp-back-body">Every iconic tool once sat at 14 stars with zero sponsors. NOTCH stamps who shipped early before the crowd noticed.</p>
+                  <span class="fp-code">5 &lt;= stars &lt;= 100 · 1★ = 1 $NTCH</span>
+                </div>
+              </div>
+            </div>
           </article>
-          <article class="manifesto-col">
-            <div class="manifesto-num">02 · WHY 5–100 STARS</div>
-            <h3>Early proof of craft</h3>
-            <p>
-              Every widely used tool once sat at 14 stars with zero funding. Gifting <code>1 $NTCH</code> per GitHub star alongside an archival README mark (<code>NOTCHED AT ★38</code>) records who was shipping before anyone watched.
-            </p>
+
+          <article class="flip-plate" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 02 Locked: turn to read details">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="fp-top"><span>02 / CUSTODY</span><span class="fp-turn">Turn ↻</span></div>
+                <div>
+                  <div class="fp-word">Locked.</div>
+                  <p class="fp-punch">90% in Solidity vaults.</p>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="fp-top"><span>02 / INVARIANTS</span><span>← Front</span></div>
+                <div>
+                  <div class="fp-back-title">Code instead of promises</div>
+                  <p class="fp-back-body">9,000,000 $NTCH locked across 3 verified Base vaults: 48h LP timelock, 12-month founder vesting, zero self-transfer.</p>
+                  <span class="fp-code">48h Timelock · 0 Self-Transfer</span>
+                </div>
+              </div>
+            </div>
           </article>
-          <article class="manifesto-col">
-            <div class="manifesto-num">03 · WHY MIT OPEN SOURCE</div>
-            <h3>Code instead of promises</h3>
-            <p>
-              Trust in crypto belongs in readable Solidity and passing Foundry tests. Every vault rule, timelock, vesting schedule, and fee-burn splitter is publicly verifiable on GitHub, Blockscout, and Sourcify.
-            </p>
+
+          <article class="flip-plate" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 03 Verified: turn to read details">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="fp-top"><span>03 / PROOF</span><span class="fp-turn">Turn ↻</span></div>
+                <div>
+                  <div class="fp-word">Verified.</div>
+                  <p class="fp-punch">20-second GitHub proof.</p>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="fp-top"><span>03 / CLAIM FLOW</span><span>← Front</span></div>
+                <div>
+                  <div class="fp-back-title">EIP-712 + Live Simulation</div>
+                  <p class="fp-back-body">Read-only GitHub OAuth checks repo ownership &amp; star cap, then unlocks a one-time on-chain Base claim + archival SVG mark.</p>
+                  <span class="fp-code">read:user · claimGift() · 1x / repo</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-plate" role="button" tabindex="0" aria-pressed="false" aria-label="Plate 04 Burned: turn to read details">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="fp-top"><span>04 / DEFLATION</span><span class="fp-turn">Turn ↻</span></div>
+                <div>
+                  <div class="fp-word">Burned.</div>
+                  <p class="fp-punch">15% of fees gone forever.</p>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="fp-top"><span>04 / BURN SPEC</span><span>← Front</span></div>
+                <div>
+                  <div class="fp-back-title">0% Tax · Permanent Burn</div>
+                  <p class="fp-back-body">Zero transfer tax, zero mint function. Anyone on Base can trigger NotchFeeSplitter to burn 15% of collected LP fees permanently.</p>
+                  <span class="fp-code">0% tax · distributeNtch()</span>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </div>
@@ -3295,6 +3374,89 @@
       }
     });
 
+    // === V2.1 QUIET-REPOS MARQUEE, COMPARE TOGGLE & 3D FLIP-PLATES ===
+    function renderQuietMarquee() {
+      const track = $("quietMarqueeTrack");
+      if (!track) return;
+      const items = [
+        { repo: "haydarsahin0/notch", stars: 5, tag: "Base Protocol" },
+        ...QUIET_BUILDERS.map((b) => ({ repo: b.repo, stars: b.stars, tag: b.tag }))
+      ];
+      const renderChunk = (isClone) => items.map((item) => `
+        <button class="marquee-pill" type="button" data-marquee-repo="${escapeHtml(item.repo)}"${isClone ? ' tabindex="-1" aria-hidden="true"' : ""}>
+          <span class="mq-star">★${item.stars}</span>
+          <span>${escapeHtml(item.repo)}</span>
+          <span class="mq-tag">${escapeHtml(item.tag)}</span>
+        </button>
+      `).join("");
+      track.innerHTML = renderChunk(false) + renderChunk(true);
+      track.querySelectorAll("[data-marquee-repo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const repo = btn.dataset.marqueeRepo;
+          if (!repo) return;
+          loadStudioRepo(repo);
+          const studio = $("card-studio");
+          if (studio) studio.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    function initCompareToggle() {
+      const sw = $("compareSwitch");
+      const copy = $("compareCopy");
+      const headline = $("compareHeadline");
+      const sub = $("compareSub");
+      if (!sw || !copy || !headline || !sub) return;
+
+      const COPY_MAP = {
+        grants: {
+          headline: "Wait 2 years for a committee. Get ignored at 80 stars.",
+          sub: "<strong>Endless grant PDFs &amp; warm intros</strong> · Funding and recognition only show up after a repository already crossed thousands of stars."
+        },
+        notch: {
+          headline: "You ship at 5 stars. Base recognizes you today.",
+          sub: "<strong>20-second GitHub proof</strong> · 1 Star = 1 <code>$NTCH</code> · Permanent archival README badge (<code>NOTCHED AT ★38</code>) &amp; direct 0%-tax builder tips."
+        }
+      };
+
+      let swapTimer = null;
+      sw.querySelectorAll("[data-compare-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.compareMode;
+          if (!COPY_MAP[mode] || sw.dataset.mode === mode) return;
+          sw.dataset.mode = mode;
+          sw.querySelectorAll("[data-compare-mode]").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          clearTimeout(swapTimer);
+          copy.classList.add("swapping");
+          swapTimer = setTimeout(() => {
+            headline.textContent = COPY_MAP[mode].headline;
+            sub.innerHTML = COPY_MAP[mode].sub;
+            copy.classList.remove("swapping");
+          }, 140);
+        });
+      });
+    }
+
+    function initFlipPlates() {
+      document.querySelectorAll(".flip-plate").forEach((plate) => {
+        const toggle = () => {
+          const flipped = plate.classList.toggle("flipped");
+          plate.setAttribute("aria-pressed", flipped ? "true" : "false");
+        };
+        plate.addEventListener("click", toggle);
+        plate.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+    }
+
     function initLiquidGlassMotion() {
       const progressBar = $("scrollProgress");
       const topbar = document.querySelector(".topbar");
@@ -3309,7 +3471,7 @@
 
       // Staggered blur-to-sharp scroll reveals
       const targets = document.querySelectorAll(
-        ".section-head, .studio-controls, .studio-canvas-frame, .manifesto-col, .diagram-frame, .supply-bar, .vault-row, .burn-console, .proof-card, .lookup-box, .passport-paper, .star-frame"
+        ".section-head, .studio-controls, .studio-canvas-frame, .compare-stage, .flip-plate, .diagram-frame, .supply-bar, .vault-row, .burn-console, .proof-card, .lookup-box, .passport-paper, .star-frame"
       );
       targets.forEach((el, idx) => {
         el.classList.add("reveal");
@@ -3334,7 +3496,7 @@
       // Interactive cursor-tracking Liquid Glass specular sheen (desktop pointers)
       if (window.matchMedia("(pointer: fine)").matches) {
         const glassCards = document.querySelectorAll(
-          ".spec-panel, .studio-controls, .studio-canvas-frame, .diagram-frame, .vault-row, .burn-console, .proof-card, .lookup-box, .star-frame, .manifesto-col, .wallet-modal"
+          ".spec-panel, .studio-controls, .studio-canvas-frame, .compare-stage, .flip-front, .diagram-frame, .vault-row, .burn-console, .proof-card, .lookup-box, .star-frame, .wallet-modal"
         );
         glassCards.forEach((card) => {
           card.addEventListener("pointermove", (e) => {
@@ -3352,6 +3514,9 @@
     renderPassport();
     renderPassportCanvas(studioCurrentRepo);
     renderBuildersGrid();
+    renderQuietMarquee();
+    initCompareToggle();
+    initFlipPlates();
     handleOAuthReturn();
     hydrateLiveOnChainData();
     hydrateBurnConsole();
