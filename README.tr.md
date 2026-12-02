@@ -65,10 +65,10 @@
       <p><a href="contracts/src/"><b>Solidity kodlarını incele →</b></a></p>
     </td>
     <td width="50%" valign="top">
-      <sub>02 / CANLI DAPP, CÜZDAN &amp; SWAP</sub>
+      <sub>02 / CANLI DAPP, STÜDYO &amp; YAKIM</sub>
       <h3><a href="https://notchprotocol.org">notchprotocol.org</a></h3>
-      <p>Sıfır bağımlılıklı Apple Liquid Glass arayüz, EIP-6963 çoklu cüzdan keşfi, cüzdan bağlanınca logolu canlı <code>$NTCH</code> bakiye kartı, akıcı sayaç animasyonlu site içi Uniswap v3 alımı ve tek seferlik GitHub claim.</p>
-      <p><a href="https://notchprotocol.org/#passport"><b>5–100 ★ reponu doğrula →</b></a></p>
+      <p>Sıfır bağımlılıklı Apple Liquid Glass arayüz: <strong>girişsiz 2K Builder Pasaport Kart Stüdyosu</strong>, EIP-6963 Base cüzdanı, site içi Uniswap v3 alımı, <strong>herkese açık %15 Burn Konsolu</strong> ve %0 vergili <code>$NTCH</code> destekli <strong>Quiet Builders Vitrini</strong>.</p>
+      <p><a href="https://notchprotocol.org/#card-studio"><b>Pasaport kartını oluştur →</b></a></p>
     </td>
   </tr>
   <tr>

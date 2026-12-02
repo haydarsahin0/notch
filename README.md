@@ -65,10 +65,10 @@
       <p><a href="contracts/src/"><b>Inspect Solidity contracts →</b></a></p>
     </td>
     <td width="50%" valign="top">
-      <sub>02 / LIVE DAPP, WALLET &amp; SWAP</sub>
+      <sub>02 / LIVE DAPP, STUDIO &amp; BURN</sub>
       <h3><a href="https://notchprotocol.org">notchprotocol.org</a></h3>
-      <p>Zero-dependency Apple Liquid Glass web app with EIP-6963 multi-wallet discovery, live on-page <code>$NTCH</code> balance with logo, on-site Uniswap v3 swap with smooth rolling quote numbers, and 1-time GitHub claim.</p>
-      <p><a href="https://notchprotocol.org/#passport"><b>Claim your 5–100 ★ repo →</b></a></p>
+      <p>Zero-dependency Apple Liquid Glass web app with a <strong>0-login Builder Passport PNG Studio</strong>, EIP-6963 Base wallet, on-site Uniswap v3 swap, <strong>Permissionless 15% Burn Console</strong>, and <strong>Hall of Quiet Builders</strong> with 0%-tax <code>$NTCH</code> tipping.</p>
+      <p><a href="https://notchprotocol.org/#card-studio"><b>Generate your Passport Card →</b></a></p>
     </td>
   </tr>
   <tr>

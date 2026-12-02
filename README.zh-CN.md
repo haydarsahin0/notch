@@ -65,10 +65,10 @@
       <p><a href="contracts/src/"><b>查看 Solidity 合约 →</b></a></p>
     </td>
     <td width="50%" valign="top">
-      <sub>02 / 实时 DAPP、钱包与兑换</sub>
+      <sub>02 / 实时 DAPP、卡片工作室与销毁</sub>
       <h3><a href="https://notchprotocol.org">notchprotocol.org</a></h3>
-      <p>零依赖 Apple Liquid Glass 网页应用，内置 EIP-6963 多钱包发现、带徽标的实时 <code>$NTCH</code> 余额栏、丝滑数字滚动动画的站内 Uniswap v3 兑换及一次性 GitHub 领取流程。</p>
-      <p><a href="https://notchprotocol.org/#passport"><b>验证 5–100 ★ 仓库 →</b></a></p>
+      <p>零依赖 Apple Liquid Glass 网页应用：内置<strong>免登录 2K 开发者护照卡片生成器</strong>、EIP-6963 Base 钱包、站内 Uniswap v3 兑换、<strong>无许可 15% 销毁控制台</strong>与支持 0% 税率 <code>$NTCH</code> 打赏的<strong>独立开发者名录</strong>。</p>
+      <p><a href="https://notchprotocol.org/#card-studio"><b>生成你的护照卡片 →</b></a></p>
     </td>
   </tr>
   <tr>

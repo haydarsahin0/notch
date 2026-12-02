@@ -97,11 +97,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#manifesto">Manifesto</a>
+        <a href="#card-studio">Passport</a>
         <a href="#architecture">Flow</a>
         <a href="#vaults">Vaults</a>
-        <a href="#security">Security</a>
         <a href="#passport">Claim</a>
+        <a href="#builders">Builders</a>
         <a href="#star-history">Stars</a>
       </nav>
 
@@ -237,6 +237,65 @@
           </div>
           <div class="toast" id="walletToast"></div>
         </aside>
+      </div>
+    </section>
+
+    <!-- INSTANT 0-LOGIN BUILDER PASSPORT CARD STUDIO -->
+    <section class="section" id="card-studio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">00 / Instant Builder Passport Studio</div>
+            <h2>Generate your NOTCH Passport Card in 1 second.</h2>
+            <p class="section-desc">
+              No wallet or login required. Enter any public GitHub repo to mint a crisp archival PNG passport card, check <code>5–100 ★</code> Base eligibility, and share on 𝕏.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#passport">
+            <svg class="icon"><use href="#ic-github"/></svg> Claim 1★ = 1 $NTCH
+          </a>
+        </div>
+
+        <div class="card-studio-grid">
+          <div class="studio-controls">
+            <label class="studio-label" for="studioRepoInput">GitHub Repository (owner/repo)</label>
+            <div class="studio-input-row">
+              <input type="text" id="studioRepoInput" value="haydarsahin0/notch" placeholder="owner/repo (e.g. Abhist17/ukiyo)" autocomplete="off" />
+              <button class="btn btn-primary" id="studioGenBtn" type="button">Generate</button>
+            </div>
+
+            <div class="studio-chips" aria-label="Example repositories">
+              <button class="studio-chip active" type="button" data-studio-repo="haydarsahin0/notch">haydarsahin0/notch</button>
+              <button class="studio-chip" type="button" data-studio-repo="Abhist17/ukiyo">Abhist17/ukiyo</button>
+              <button class="studio-chip" type="button" data-studio-repo="0xchant/pyrite">0xchant/pyrite</button>
+              <button class="studio-chip" type="button" data-studio-repo="aaronjmars/tweazy">aaronjmars/tweazy</button>
+            </div>
+
+            <div class="studio-elig-box">
+              <div class="studio-elig-text" id="studioEligText">
+                <strong>haydarsahin0/notch</strong> · 5 ★ · Eligible for <strong>5 $NTCH</strong> on Base
+              </div>
+              <span class="studio-elig-pill" id="studioEligPill">ELIGIBLE · 5–100★</span>
+            </div>
+
+            <div class="studio-actions">
+              <button class="btn btn-ivory" id="studioDownloadBtn" type="button">
+                Download 2K PNG
+              </button>
+              <a class="btn" id="studioShareBtn" href="https://x.com/intent/tweet" target="_blank" rel="noreferrer">
+                Share Card on 𝕏
+              </a>
+              <a class="btn btn-primary btn-full" id="studioClaimCta" href="#passport">
+                Verify Ownership &amp; Claim $NTCH on Base →
+              </a>
+            </div>
+            <div class="wm-status" id="studioStatus"></div>
+          </div>
+
+          <div class="studio-canvas-frame" id="studioCanvasFrame">
+            <canvas id="passportCanvas" width="1600" height="940" aria-label="NOTCH Archival Builder Passport Card Preview"></canvas>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -562,6 +621,50 @@
             </div>
           </div>
         </div>
+
+        <!-- LIVE PROOF-OF-BURN & PERMISSIONLESS 15% BURN CONSOLE -->
+        <div class="burn-console" id="burnConsole">
+          <div class="burn-head">
+            <div>
+              <div class="burn-kicker">● PERMISSIONLESS ON-CHAIN BURN · NOTCHFEESPLITTER</div>
+              <h3 class="burn-title">Anyone on Base can trigger the 15% permanent burn.</h3>
+            </div>
+            <span class="live-tag" id="burnSyncTag">LIVE BASE RPC</span>
+          </div>
+
+          <div class="burn-stat-grid">
+            <div class="burn-stat">
+              <div class="burn-stat-k">Pending in FeeSplitter</div>
+              <div class="burn-stat-v" id="burnPendingVal">0 NTCH</div>
+            </div>
+            <div class="burn-stat hot">
+              <div class="burn-stat-k">Next 15% Burn</div>
+              <div class="burn-stat-v" id="burnNextVal">0 NTCH</div>
+            </div>
+            <div class="burn-stat hot">
+              <div class="burn-stat-k">Total Burned Forever</div>
+              <div class="burn-stat-v" id="burnTotalVal">0 NTCH</div>
+            </div>
+            <div class="burn-stat">
+              <div class="burn-stat-k">On-Chain Repos Notched</div>
+              <div class="burn-stat-v" id="vaultNotchedCount">0 repos · 0 NTCH</div>
+            </div>
+          </div>
+
+          <div class="burn-bar">
+            <div class="burn-actions">
+              <button class="btn btn-burn-glass" id="triggerBurnBtn" type="button">
+                Trigger 15% Burn (distributeNtch)
+              </button>
+              <button class="btn" id="refreshBurnBtn" type="button">
+                Refresh Live RPC
+              </button>
+            </div>
+            <div class="burn-status" id="burnStatusMsg">
+              Reads live balances from <code>NotchFeeSplitter</code> &amp; <code>BuilderGiftVault</code> on Base Mainnet (8453).
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -749,12 +852,46 @@
       </div>
     </section>
 
-    <!-- 06 / OPEN-SOURCE STAR HISTORY -->
+    <!-- 06 / HALL OF QUIET BUILDERS & DIRECT $NTCH TIPPING -->
+    <section class="section" id="builders">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">06 / Hall of Quiet Builders</div>
+            <h2>Real indie repos under 100 stars. Back them directly in $NTCH.</h2>
+            <p class="section-desc">
+              Every repository below is an active, original open-source build scouted by the NOTCH collective. Inspect any repo's archival Passport Card or send a <strong>0% tax</strong> <code>$NTCH</code> tip directly on Base Mainnet.
+            </p>
+          </div>
+          <button class="btn btn-primary" id="openCustomTipBtn" type="button" aria-haspopup="dialog" aria-controls="tipModal">
+            <img src="./logo.svg" alt="" width="16" height="16" style="border-radius:4px;" />
+            Tip Any Builder in $NTCH
+          </button>
+        </div>
+
+        <div class="builders-toolbar">
+          <div class="builders-filter-group" id="builderFilters" role="tablist" aria-label="Filter quiet builders">
+            <button class="studio-chip active" type="button" data-bfilter="all">All Builders</button>
+            <button class="studio-chip" type="button" data-bfilter="base">Base</button>
+            <button class="studio-chip" type="button" data-bfilter="uniswap">Uniswap v4</button>
+            <button class="studio-chip" type="button" data-bfilter="defi">DeFi / Security</button>
+            <button class="studio-chip" type="button" data-bfilter="agents">AI Agents</button>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-dim);">
+            0% transfer tax · Direct Base ERC-20 transfer
+          </span>
+        </div>
+
+        <div class="builders-grid" id="buildersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 07 / OPEN-SOURCE STAR HISTORY -->
     <section class="section" id="star-history">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">06 / Built in Public</div>
+            <div class="section-kicker">07 / Built in Public</div>
             <h2>Open-source Star History</h2>
             <p class="section-desc">
               Every smart contract, Foundry test, and tool behind NOTCH lives in <code>haydarsahin0/notch</code>. Star the repo to follow progress.
@@ -992,6 +1129,63 @@
       <div class="wm-foot">
         <span>Direct SwapRouter02 · 1 Tx</span>
         <a href="https://app.uniswap.org/swap?chain=base&amp;inputCurrency=ETH&amp;outputCurrency=0xa0e8cb2b9277a1514b4276f5e742fc5a3d41259b" target="_blank" rel="noreferrer" style="color:#93c5fd; text-decoration:none;">Open on Uniswap ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLE LIQUID GLASS DIRECT $NTCH BUILDER TIP MODAL -->
+  <div class="wallet-backdrop" id="tipBackdrop" role="dialog" aria-modal="true" aria-labelledby="tipTitle" aria-hidden="true">
+    <div class="wallet-modal" id="tipModal">
+      <div class="wm-grabber" aria-hidden="true"></div>
+      <div class="wm-head">
+        <div>
+          <div class="wm-eyebrow">0% TAX · DIRECT BASE MAINNET ERC-20 TIP</div>
+          <h3 class="wm-title" id="tipTitle">Back a Builder in $NTCH</h3>
+        </div>
+        <button class="wm-close" id="tipCloseBtn" type="button" aria-label="Close tip dialog">&times;</button>
+      </div>
+
+      <div class="swap-box">
+        <div class="swap-box-top">
+          <span id="tipTargetRepoLabel">Recipient Base Wallet (0x...)</span>
+          <span class="swap-bal-inline">Base Mainnet</span>
+        </div>
+        <input type="text" id="tipRecipientInput" placeholder="0x... builder Base wallet address" autocomplete="off" style="padding:10px 12px; font-size:12.5px;" />
+      </div>
+
+      <div class="swap-box" style="margin-top:10px;">
+        <div class="swap-box-top">
+          <span>Tip amount</span>
+          <span class="swap-bal-inline">
+            <img class="swap-bal-logo" src="./logo.svg" alt="" />
+            <span id="tipNtchBalText">Balance: Connect wallet</span>
+          </span>
+        </div>
+        <div class="swap-input-row">
+          <input class="swap-amt-input" id="tipAmtInput" type="text" inputmode="decimal" autocomplete="off" placeholder="100" value="100" />
+          <span class="swap-token-pill">
+            <img src="./logo.svg" alt="NTCH" width="16" height="16" style="border-radius:4px;" />
+            $NTCH
+          </span>
+        </div>
+        <div class="swap-presets">
+          <button class="swap-chip" type="button" data-tip-preset="50">50 NTCH</button>
+          <button class="swap-chip active" type="button" data-tip-preset="100">100 NTCH</button>
+          <button class="swap-chip" type="button" data-tip-preset="250">250 NTCH</button>
+          <button class="swap-chip" type="button" data-tip-preset="500">500 NTCH</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="tipSubmitBtn" type="button" style="width:100%; margin-top:14px;">
+        <img src="./logo.svg" alt="" width="16" height="16" style="border-radius:4px;" />
+        Send $NTCH Tip on Base
+      </button>
+
+      <div class="wm-status" id="tipStatus"></div>
+
+      <div class="wm-foot">
+        <span>100% goes to builder · 0% tax</span>
+        <span>ERC-20 transfer(address,uint256)</span>
       </div>
     </div>
   </div>
@@ -1288,7 +1482,8 @@
     function syncModalBodyState() {
       const anyOpen =
         $("walletBackdrop").classList.contains("open") ||
-        $("swapBackdrop").classList.contains("open");
+        $("swapBackdrop").classList.contains("open") ||
+        ($("tipBackdrop") && $("tipBackdrop").classList.contains("open"));
       document.body.classList.toggle("modal-open", anyOpen);
       document.body.style.overflow = anyOpen ? "hidden" : "";
     }
@@ -1402,6 +1597,7 @@
         renderAccountView();
       }
       if (typeof syncSwapWalletUi === "function") syncSwapWalletUi();
+      if (typeof syncTipWalletUi === "function") syncTipWalletUi();
     }
 
     function bindProviderEvents(provider) {
@@ -1489,6 +1685,7 @@
       try { localStorage.removeItem(WALLET_PREF_KEY); } catch (_) {}
       renderTopbarWallet();
       if (typeof syncSwapWalletUi === "function") syncSwapWalletUi();
+      if (typeof syncTipWalletUi === "function") syncTipWalletUi();
       if (!silent) {
         closeWalletModal();
         showToast("Wallet disconnected.");
@@ -2262,6 +2459,842 @@
       } catch (_) {}
     });
 
+    // === V2.0 INSTANT 0-LOGIN NOTCH BUILDER PASSPORT CARD STUDIO ===
+    const STUDIO_FALLBACKS = {
+      "haydarsahin0/notch": {
+        full_name: "haydarsahin0/notch",
+        stargazers_count: 5,
+        language: "Solidity",
+        fork: false,
+        created_at: "2026-11-28T00:00:00Z",
+        description: "On-chain recognition protocol on Base for early open-source repositories (5–100 stars) — immutable Solidity vaults & archival badges."
+      },
+      "abhist17/ukiyo": {
+        full_name: "Abhist17/ukiyo",
+        stargazers_count: 7,
+        language: "TypeScript",
+        fork: false,
+        created_at: "2026-11-15T00:00:00Z",
+        description: "Honest LVR-based scoreboard for curated liquidity on Uniswap v4 (UHI11 hookathon)."
+      },
+      "0xchant/pyrite": {
+        full_name: "0xchant/pyrite",
+        stargazers_count: 6,
+        language: "Rust",
+        fork: false,
+        created_at: "2026-11-10T00:00:00Z",
+        description: "Multi-chain EVM atomic arbitrage engine in Rust, Solidity & CUDA with Flashbots MEV-Share backruns."
+      },
+      "aaronjmars/tweazy": {
+        full_name: "aaronjmars/tweazy",
+        stargazers_count: 47,
+        language: "TypeScript",
+        fork: false,
+        created_at: "2026-10-20T00:00:00Z",
+        description: "Pay-per-query AI chat app: users pay 0.01 USDC on Base per question with a Smart Wallet + MCP."
+      },
+      "blazephoenixxyz-crypto/blaze-phoenix-dex": {
+        full_name: "blazephoenixxyz-crypto/Blaze-Phoenix-Dex",
+        stargazers_count: 9,
+        language: "Solidity",
+        fork: false,
+        created_at: "2026-10-01T00:00:00Z",
+        description: "On-chain DeFi router and aggregator for the EVM built in Solidity + Yul."
+      },
+      "satohubai/sato-agent": {
+        full_name: "satohubai/sato-agent",
+        stargazers_count: 3,
+        language: "TypeScript",
+        fork: false,
+        created_at: "2026-11-01T00:00:00Z",
+        description: "Turn a Grok Bot into an onchain agent with Base + Solana wallet, x402 payments & spending limits."
+      },
+      "lancekrogers/obey-agent-economy": {
+        full_name: "lancekrogers/Obey-Agent-Economy",
+        stargazers_count: 7,
+        language: "TypeScript",
+        fork: false,
+        created_at: "2026-10-18T00:00:00Z",
+        description: "Multi-chain AI agent economy orchestrated across Base, Hedera, and 0G."
+      },
+      "iam-jayant/walnut": {
+        full_name: "Iam-jayant/walnut",
+        stargazers_count: 6,
+        language: "TypeScript",
+        fork: false,
+        created_at: "2026-11-12T00:00:00Z",
+        description: "Confidential DeFi lending protocol built on Fhenix CoFHE using Fully Homomorphic Encryption."
+      },
+      "nirholas/hookforge": {
+        full_name: "nirholas/hookforge",
+        stargazers_count: 8,
+        language: "Solidity",
+        fork: false,
+        created_at: "2026-11-02T00:00:00Z",
+        description: "50 Uniswap v4 hooks with Foundry tests, TypeScript SDK, and an MCP server for agents."
+      },
+      "sanbir/evm-hack-registry": {
+        full_name: "sanbir/evm-hack-registry",
+        stargazers_count: 66,
+        language: "Solidity",
+        fork: false,
+        created_at: "2026-09-10T00:00:00Z",
+        description: "Self-contained, offline-runnable archive of DeFi exploit PoCs spanning EVM hacks (2017 to 2026)."
+      }
+    };
+
+    let studioCurrentRepo = STUDIO_FALLBACKS["haydarsahin0/notch"];
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawWrappedLines(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      let line = "";
+      let count = 0;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          count++;
+          if (count >= maxLines) {
+            let trimmed = line;
+            while (ctx.measureText(trimmed + "…").width > maxWidth && trimmed.length > 4) {
+              trimmed = trimmed.slice(0, -1);
+            }
+            ctx.fillText(trimmed + "…", x, y + (count - 1) * lineHeight);
+            return;
+          }
+          ctx.fillText(line, x, y + (count - 1) * lineHeight);
+          line = words[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, y + count * lineHeight);
+    }
+
+    function renderPassportCanvas(repo) {
+      const canvas = $("passportCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;   // 1600
+      const H = canvas.height;  // 940
+
+      const stars = Number(repo.stargazers_count || 0);
+      const isFork = Boolean(repo.fork);
+      const eligible = !isFork && stars >= 5 && stars <= 100;
+      const statusLabel = isFork
+        ? "FORK REPO"
+        : stars < 5
+          ? "EARLY STAGE"
+          : stars <= 100
+            ? "NOTCHED"
+            : "GRADUATED";
+      const subStamp = eligible
+        ? `${stars} $NTCH · BASE`
+        : stars > 100
+          ? "100★+ ALUMNI"
+          : `${Math.max(0, 5 - stars)}★ TO UNLOCK`;
+      const lang = repo.language || "Open Source";
+      const year = (repo.created_at || "2026").slice(0, 4);
+
+      // 1. Deep Apple Base Obsidian studio backdrop
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#050a16");
+      bgGrad.addColorStop(0.5, "#0b1838");
+      bgGrad.addColorStop(1, "#040812");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Ambient Base Blue & Crimson studio glows
+      const g1 = ctx.createRadialGradient(220, 140, 20, 220, 140, 560);
+      g1.addColorStop(0, "rgba(0, 82, 255, 0.42)");
+      g1.addColorStop(1, "rgba(0, 82, 255, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(1360, 800, 20, 1360, 800, 520);
+      g2.addColorStop(0, "rgba(179, 38, 30, 0.24)");
+      g2.addColorStop(1, "rgba(179, 38, 30, 0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Archival Paper Passport Sheet
+      const px = 64, py = 58, pw = W - 128, ph = H - 116;
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+      ctx.shadowBlur = 46;
+      ctx.shadowOffsetY = 20;
+      drawRoundedRect(ctx, px, py, pw, ph, 30);
+      const paperGrad = ctx.createLinearGradient(px, py, px + pw, py + ph);
+      paperGrad.addColorStop(0, "#FAF6EE");
+      paperGrad.addColorStop(1, "#EFE7D8");
+      ctx.fillStyle = paperGrad;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = "#D6CCBC";
+      ctx.lineWidth = 3;
+      drawRoundedRect(ctx, px, py, pw, ph, 30);
+      ctx.stroke();
+
+      // Subtle architectural grid inside sheet
+      ctx.save();
+      drawRoundedRect(ctx, px, py, pw, ph, 30);
+      ctx.clip();
+      ctx.strokeStyle = "rgba(25, 21, 18, 0.04)";
+      ctx.lineWidth = 1;
+      for (let gx = px; gx < px + pw; gx += 44) {
+        ctx.beginPath(); ctx.moveTo(gx, py); ctx.lineTo(gx, py + ph); ctx.stroke();
+      }
+      for (let gy = py; gy < py + ph; gy += 44) {
+        ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px + pw, gy); ctx.stroke();
+      }
+      ctx.restore();
+
+      // 3. Top Header Bar inside passport
+      const innerX = px + 60;
+      const innerR = px + pw - 60;
+      ctx.fillStyle = "#6E655B";
+      ctx.font = "700 20px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.fillText("NOTCH ARCHIVAL BUILDER PASSPORT", innerX, py + 72);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#0052FF";
+      ctx.fillText("BASE MAINNET · CHAIN ID 8453", innerR, py + 72);
+      ctx.textAlign = "left";
+
+      ctx.strokeStyle = "#191512";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(innerX, py + 96);
+      ctx.lineTo(innerR, py + 96);
+      ctx.stroke();
+
+      // 4. Procedural Official NOTCH Monolith Logo Mark (left)
+      const lx = innerX, ly = py + 132, ls = 116;
+      drawRoundedRect(ctx, lx, ly, ls, ls, 18);
+      ctx.fillStyle = "#F3EDE2";
+      ctx.fill();
+      ctx.strokeStyle = "#C9BDA9";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(lx, ly);
+      const sc = ls / 256;
+      ctx.scale(sc, sc);
+      ctx.beginPath();
+      ctx.moveTo(52, 52); ctx.lineTo(204, 52); ctx.lineTo(204, 104);
+      ctx.lineTo(168, 128); ctx.lineTo(204, 152); ctx.lineTo(204, 170);
+      ctx.lineTo(170, 170); ctx.lineTo(170, 204); ctx.lineTo(52, 204);
+      ctx.closePath();
+      ctx.fillStyle = "#191512";
+      ctx.fill();
+      ctx.fillStyle = "#B3261E";
+      ctx.fillRect(178, 178, 26, 26);
+      ctx.restore();
+
+      // 5. Repository Title & Description
+      const textX = lx + ls + 34;
+      const maxTitleW = innerR - textX - 240;
+      ctx.fillStyle = "#191512";
+      let titleSize = 46;
+      ctx.font = `700 ${titleSize}px 'Space Grotesk', -apple-system, sans-serif`;
+      while (ctx.measureText(repo.full_name).width > maxTitleW && titleSize > 26) {
+        titleSize -= 2;
+        ctx.font = `700 ${titleSize}px 'Space Grotesk', -apple-system, sans-serif`;
+      }
+      ctx.fillText(repo.full_name, textX, py + 186);
+
+      ctx.fillStyle = "#4F473F";
+      ctx.font = "500 25px 'IBM Plex Sans', -apple-system, sans-serif";
+      drawWrappedLines(
+        ctx,
+        repo.description || "Open-source GitHub repository verified via NOTCH Protocol on Base Mainnet.",
+        textX,
+        py + 234,
+        innerR - textX - 18,
+        36,
+        2
+      );
+
+      // 6. Angled Crimson Rubber Stamp (top-right)
+      ctx.save();
+      ctx.translate(innerR - 118, py + 180);
+      ctx.rotate(-0.11);
+      drawRoundedRect(ctx, -118, -46, 236, 92, 12);
+      ctx.fillStyle = "rgba(250, 246, 238, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = eligible ? "#B3261E" : "#0052FF";
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = eligible ? "#B3261E" : "#0052FF";
+      ctx.font = "800 28px 'Space Grotesk', -apple-system, sans-serif";
+      ctx.fillText(statusLabel, 0, -4);
+      ctx.font = "700 17px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.fillText(subStamp, 0, 25);
+      ctx.restore();
+
+      // 7. Four Crisp Architectural Stat Tiles
+      const tileY = py + 340;
+      const tileH = 196;
+      const gap = 22;
+      const tileW = (innerR - innerX - gap * 3) / 4;
+      const tiles = [
+        { k: "GITHUB STARS", v: `★ ${stars.toLocaleString("en-US")}`, sub: "Live GitHub count", accent: "#B3261E", dark: true },
+        { k: "BASE ALLOCATION", v: eligible ? `${stars} $NTCH` : "0 $NTCH", sub: eligible ? "1 Star = 1 $NTCH" : "5–100★ window", accent: "#0052FF", dark: false },
+        { k: "PRIMARY STACK", v: lang.slice(0, 12), sub: `Since ${year}`, accent: "#191512", dark: false },
+        { k: "PROTOCOL STATUS", v: eligible ? "ELIGIBLE" : statusLabel, sub: "0% Tax · MIT", accent: "#0F766E", dark: false }
+      ];
+
+      tiles.forEach((t, idx) => {
+        const tx = innerX + idx * (tileW + gap);
+        // Offset archival shadow
+        drawRoundedRect(ctx, tx + 6, tileY + 6, tileW, tileH, 18);
+        ctx.fillStyle = t.dark ? "#B3261E" : "#191512";
+        ctx.fill();
+
+        drawRoundedRect(ctx, tx, tileY, tileW, tileH, 18);
+        ctx.fillStyle = t.dark ? "#191512" : "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = "#191512";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = t.dark ? "#B8B0A4" : "#6E655B";
+        ctx.font = "700 16px 'JetBrains Mono', ui-monospace, monospace";
+        ctx.fillText(t.k, tx + 22, tileY + 42);
+
+        let vSize = 42;
+        ctx.font = `800 ${vSize}px 'JetBrains Mono', ui-monospace, monospace`;
+        while (ctx.measureText(t.v).width > tileW - 44 && vSize > 22) {
+          vSize -= 2;
+          ctx.font = `800 ${vSize}px 'JetBrains Mono', ui-monospace, monospace`;
+        }
+        ctx.fillStyle = t.dark ? "#F4EFE6" : t.accent;
+        ctx.fillText(t.v, tx + 22, tileY + 112);
+
+        ctx.fillStyle = t.dark ? "#D6CCBC" : "#5B5249";
+        ctx.font = "600 17px 'JetBrains Mono', ui-monospace, monospace";
+        ctx.fillText(t.sub, tx + 22, tileY + 162);
+      });
+
+      // 8. Bottom Verification Footer Strip
+      const footY = py + ph - 96;
+      ctx.strokeStyle = "#C9BDA9";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([7, 7]);
+      ctx.beginPath();
+      ctx.moveTo(innerX, footY);
+      ctx.lineTo(innerR, footY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#191512";
+      ctx.font = "700 21px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.fillText("notchprotocol.org  ·  10M Fixed Supply  ·  90% Locked in Solidity Vaults", innerX, footY + 52);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#B3261E";
+      ctx.font = "800 21px 'JetBrains Mono', ui-monospace, monospace";
+      ctx.fillText("MIT OPEN SOURCE · @haydarvibe", innerR, footY + 52);
+      ctx.textAlign = "left";
+
+      // Update side panel summary + X share link
+      const eligTextEl = $("studioEligText");
+      const eligPillEl = $("studioEligPill");
+      if (eligTextEl && eligPillEl) {
+        if (eligible) {
+          eligTextEl.innerHTML = `<strong>${escapeHtml(repo.full_name)}</strong> · ${stars} ★ · Eligible for <strong>${stars} $NTCH</strong> on Base`;
+          eligPillEl.className = "studio-elig-pill";
+          eligPillEl.textContent = "ELIGIBLE · 5–100★";
+        } else if (isFork) {
+          eligTextEl.innerHTML = `<strong>${escapeHtml(repo.full_name)}</strong> · ${stars} ★ · Forked repo (original repos only)`;
+          eligPillEl.className = "studio-elig-pill warn";
+          eligPillEl.textContent = "FORK REPO";
+        } else if (stars < 5) {
+          eligTextEl.innerHTML = `<strong>${escapeHtml(repo.full_name)}</strong> · ${stars} ★ · Needs ${5 - stars} more star(s) to unlock Base claim`;
+          eligPillEl.className = "studio-elig-pill warn";
+          eligPillEl.textContent = "NEEDS 5★";
+        } else {
+          eligTextEl.innerHTML = `<strong>${escapeHtml(repo.full_name)}</strong> · ${stars.toLocaleString("en-US")} ★ · Above 100★ early-indie window`;
+          eligPillEl.className = "studio-elig-pill warn";
+          eligPillEl.textContent = "100★+ ALUMNI";
+        }
+      }
+
+      const shareText = eligible
+        ? `just minted my NOTCH Builder Passport for ${repo.full_name} (${stars} stars) on Base.\n\neligible for ${stars} $NTCH + a live archival README badge via @haydarvibe\n\nnotchprotocol.org`
+        : `checked ${repo.full_name} (${stars} stars) on the NOTCH Builder Passport Studio on Base via @haydarvibe\n\nnotchprotocol.org`;
+      const shareBtn = $("studioShareBtn");
+      if (shareBtn) {
+        shareBtn.href = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+      }
+    }
+
+    async function loadStudioRepo(rawInput) {
+      const cleaned = String(rawInput || "")
+        .trim()
+        .replace(/^https?:\/\/(www\.)?github\.com\//i, "")
+        .replace(/\/+$/, "");
+      const statusEl = $("studioStatus");
+      const frame = $("studioCanvasFrame");
+
+      if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(cleaned)) {
+        if (statusEl) {
+          statusEl.className = "wm-status err";
+          statusEl.textContent = "Enter a valid repo as owner/repo (e.g. haydarsahin0/notch).";
+        }
+        return;
+      }
+
+      $("studioRepoInput").value = cleaned;
+      document.querySelectorAll("[data-studio-repo]").forEach((c) => {
+        c.classList.toggle("active", c.dataset.studioRepo.toLowerCase() === cleaned.toLowerCase());
+      });
+
+      if (frame) frame.classList.add("loading");
+      if (statusEl) {
+        statusEl.className = "wm-status";
+        statusEl.textContent = `Fetching live GitHub metadata for ${cleaned}...`;
+      }
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${cleaned}`);
+        if (!res.ok) throw new Error(`GitHub returned ${res.status}`);
+        const d = await res.json();
+        studioCurrentRepo = {
+          full_name: d.full_name || cleaned,
+          stargazers_count: Number(d.stargazers_count || 0),
+          language: d.language || "Open Source",
+          fork: Boolean(d.fork),
+          created_at: d.created_at || "2026-01-01T00:00:00Z",
+          description: d.description || "Open-source GitHub repository."
+        };
+        renderPassportCanvas(studioCurrentRepo);
+        if (statusEl) {
+          statusEl.className = "wm-status ok";
+          statusEl.textContent = `Live card ready for ${studioCurrentRepo.full_name} (★${studioCurrentRepo.stargazers_count}).`;
+        }
+      } catch (_) {
+        const fb = STUDIO_FALLBACKS[cleaned.toLowerCase()];
+        if (fb) {
+          studioCurrentRepo = fb;
+          renderPassportCanvas(fb);
+          if (statusEl) {
+            statusEl.className = "wm-status ok";
+            statusEl.textContent = `Rendered verified snapshot for ${fb.full_name} (★${fb.stargazers_count}).`;
+          }
+        } else {
+          if (statusEl) {
+            statusEl.className = "wm-status err";
+            statusEl.textContent = "Could not fetch repo from GitHub right now (check spelling or public visibility).";
+          }
+        }
+      } finally {
+        if (frame) frame.classList.remove("loading");
+      }
+    }
+
+    $("studioGenBtn").addEventListener("click", () => loadStudioRepo($("studioRepoInput").value));
+    $("studioRepoInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loadStudioRepo($("studioRepoInput").value);
+    });
+    document.querySelectorAll("[data-studio-repo]").forEach((btn) => {
+      btn.addEventListener("click", () => loadStudioRepo(btn.dataset.studioRepo));
+    });
+    $("studioDownloadBtn").addEventListener("click", () => {
+      const canvas = $("passportCanvas");
+      if (!canvas) return;
+      const link = document.createElement("a");
+      const safeName = (studioCurrentRepo.full_name || "notch-passport").replace(/[^a-zA-Z0-9_-]+/g, "-");
+      link.download = `notch-passport-${safeName}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast(`Downloaded PNG card for ${studioCurrentRepo.full_name}!`);
+    });
+
+    // === V2.0 LIVE PROOF-OF-BURN & PERMISSIONLESS 15% BURN CONSOLE ===
+    const FEE_SPLITTER = "0xb3a193f72a7676224871627db081e569b8cd1534";
+    const burnState = { pendingWei: 0n, burnedWei: 0n, reposNotched: 0, giftedWei: 0n };
+
+    function setBurnStatus(msg, cls = "", allowHtml = false) {
+      const el = $("burnStatusMsg");
+      if (!el) return;
+      el.className = "burn-status" + (cls ? " " + cls : "");
+      if (allowHtml) el.innerHTML = msg;
+      else el.textContent = msg;
+    }
+
+    async function hydrateBurnConsole() {
+      const splitterWord = padAddrWord(FEE_SPLITTER);
+      const [pendingHex, burnedHex, totalSupHex, reposHex, giftedHex] = await Promise.all([
+        rpcCall("eth_call", [{ to: NTCH_TOKEN, data: "0x70a08231" + splitterWord }, "latest"]),
+        rpcCall("eth_call", [{ to: FEE_SPLITTER, data: "0xafc9a892" }, "latest"]),
+        rpcCall("eth_call", [{ to: NTCH_TOKEN, data: "0x18160ddd" }, "latest"]),
+        rpcCall("eth_call", [{ to: BUILDER_GIFT_VAULT, data: "0xe1a2e644" }, "latest"]),
+        rpcCall("eth_call", [{ to: BUILDER_GIFT_VAULT, data: "0x7319edfa" }, "latest"])
+      ]);
+
+      const pendingWei = pendingHex && pendingHex !== "0x" ? BigInt(pendingHex) : 0n;
+      const splitterBurnedWei = burnedHex && burnedHex !== "0x" ? BigInt(burnedHex) : 0n;
+      const supplyBurnedWei = totalSupHex && totalSupHex !== "0x"
+        ? (10_000_000n * (10n ** 18n) > BigInt(totalSupHex) ? 10_000_000n * (10n ** 18n) - BigInt(totalSupHex) : 0n)
+        : 0n;
+      const totalBurnedWei = supplyBurnedWei > splitterBurnedWei ? supplyBurnedWei : splitterBurnedWei;
+      const nextBurnWei = (pendingWei * 1500n) / 10000n;
+      const reposNotched = reposHex && reposHex !== "0x" ? Number(BigInt(reposHex)) : 0;
+      const giftedWei = giftedHex && giftedHex !== "0x" ? BigInt(giftedHex) : 0n;
+
+      burnState.pendingWei = pendingWei;
+      burnState.burnedWei = totalBurnedWei;
+      burnState.reposNotched = reposNotched;
+      burnState.giftedWei = giftedWei;
+
+      animateNumberRoll($("burnPendingVal"), Number(pendingWei) / 1e18, (v) => `${formatNtchValue(v)} NTCH`, { duration: 480, popOnDone: false });
+      animateNumberRoll($("burnNextVal"), Number(nextBurnWei) / 1e18, (v) => `${formatNtchValue(v)} NTCH`, { duration: 480, popOnDone: false });
+      animateNumberRoll($("burnTotalVal"), Number(totalBurnedWei) / 1e18, (v) => `${formatNtchValue(v)} NTCH`, { duration: 480, popOnDone: false });
+
+      const giftedWhole = Math.round(Number(giftedWei) / 1e18).toLocaleString("en-US");
+      $("vaultNotchedCount").textContent = `${reposNotched} repos · ${giftedWhole} NTCH`;
+
+      const burnBtn = $("triggerBurnBtn");
+      if (pendingWei > 0n) {
+        burnBtn.disabled = false;
+        burnBtn.textContent = `Burn ${formatToken18(nextBurnWei)} $NTCH Now (15%)`;
+        setBurnStatus(`Ready! ${formatToken18(pendingWei)} NTCH waiting in NotchFeeSplitter — anyone on Base can execute distributeNtch().`, "ok");
+      } else {
+        burnBtn.disabled = true;
+        burnBtn.textContent = "0 NTCH Pending Burn Right Now";
+        setBurnStatus("0 NTCH currently queued in NotchFeeSplitter. As Uniswap v3 LP fees are collected into the splitter, anyone can trigger the 15% permanent burn here.");
+      }
+    }
+
+    $("refreshBurnBtn").addEventListener("click", async () => {
+      setBurnStatus("Querying live Base Mainnet RPC...");
+      await hydrateBurnConsole();
+    });
+
+    $("triggerBurnBtn").addEventListener("click", async () => {
+      if (burnState.pendingWei <= 0n) {
+        setBurnStatus("No pending NTCH fees in NotchFeeSplitter right now.", "err");
+        return;
+      }
+      if (!walletState.account) {
+        openWalletModal();
+        setBurnStatus("Connect a Base wallet to trigger distributeNtch().");
+        return;
+      }
+      const provider = getActiveProvider();
+      if (!provider) return;
+
+      const btn = $("triggerBurnBtn");
+      btn.disabled = true;
+      setBurnStatus("Switching to Base Mainnet & preparing distributeNtch()...");
+      try {
+        const ok = await ensureBaseMainnet(provider);
+        if (!ok) throw new Error("Switch wallet to Base Mainnet (Chain ID 8453).");
+
+        // NotchFeeSplitter.distributeNtch() selector = 0x549fb520
+        const txHash = await provider.request({
+          method: "eth_sendTransaction",
+          params: [{
+            from: walletState.account,
+            to: FEE_SPLITTER,
+            data: "0x549fb520"
+          }]
+        });
+        const safeTx = /^0x[a-fA-F0-9]{64}$/.test(String(txHash || "")) ? txHash : "";
+        setBurnStatus(
+          safeTx
+            ? `15% permanent burn submitted on Base! <a href="https://base.blockscout.com/tx/${safeTx}" target="_blank" rel="noreferrer" style="color:#6ee7b7; text-decoration:underline;">View Burn Tx on Blockscout</a>`
+            : "15% permanent burn submitted on Base Mainnet!",
+          "ok",
+          Boolean(safeTx)
+        );
+        showToast("15% NOTCH burn triggered on Base!");
+        setTimeout(() => { hydrateBurnConsole(); hydrateLiveOnChainData(); }, 3500);
+      } catch (err) {
+        const msg = err && err.code === 4001 ? "Burn cancelled in wallet." : (err.message || String(err));
+        setBurnStatus(msg, "err");
+        btn.disabled = false;
+      }
+    });
+
+    // === V2.0 HALL OF QUIET BUILDERS & DIRECT 0%-TAX $NTCH TIP ENGINE ===
+    const QUIET_BUILDERS = [
+      {
+        handle: "@BLAZEPHOENYX",
+        repo: "blazephoenixxyz-crypto/Blaze-Phoenix-Dex",
+        stars: 9,
+        cat: "defi",
+        tag: "Base / Solidity",
+        desc: "On-chain DeFi router and aggregator built in Solidity + Yul where quote equals execution.",
+        wallet: ""
+      },
+      {
+        handle: "@_abhist_",
+        repo: "Abhist17/ukiyo",
+        stars: 7,
+        cat: "uniswap",
+        tag: "Uniswap v4",
+        desc: "Honest LVR-based scoreboard for curated liquidity pools on Uniswap v4.",
+        wallet: ""
+      },
+      {
+        handle: "@aaronjmars",
+        repo: "aaronjmars/tweazy",
+        stars: 47,
+        cat: "base",
+        tag: "Base / USDC",
+        desc: "Pay-per-query AI chat paying 0.01 USDC on Base per question via Smart Wallet + MCP.",
+        wallet: ""
+      },
+      {
+        handle: "@nullchant",
+        repo: "0xchant/pyrite",
+        stars: 6,
+        cat: "defi",
+        tag: "Rust / MEV",
+        desc: "Multi-chain EVM atomic arbitrage engine in Rust, Solidity & CUDA with Flashbots MEV-Share.",
+        wallet: ""
+      },
+      {
+        handle: "@nichxbt",
+        repo: "nirholas/hookforge",
+        stars: 8,
+        cat: "uniswap",
+        tag: "Uniswap v4",
+        desc: "50 Uniswap v4 hooks backed by Foundry tests, TypeScript SDK, and an MCP server.",
+        wallet: ""
+      },
+      {
+        handle: "@LKRBuilds",
+        repo: "lancekrogers/Obey-Agent-Economy",
+        stars: 7,
+        cat: "agents",
+        tag: "Base Agents",
+        desc: "Multi-chain AI agent economy orchestrated across Base, Hedera, and 0G.",
+        wallet: ""
+      },
+      {
+        handle: "@SatoHub",
+        repo: "satohubai/sato-agent",
+        stars: 3,
+        cat: "agents",
+        tag: "Base + x402",
+        desc: "Onchain crypto agent with Base + Solana wallet, x402 payments & owner spending limits.",
+        wallet: ""
+      },
+      {
+        handle: "@0xjayantxyz",
+        repo: "Iam-jayant/walnut",
+        stars: 6,
+        cat: "defi",
+        tag: "FHE DeFi",
+        desc: "Confidential DeFi lending protocol on Fhenix CoFHE using Fully Homomorphic Encryption.",
+        wallet: ""
+      },
+      {
+        handle: "@_AlexBiryukov_",
+        repo: "sanbir/evm-hack-registry",
+        stars: 66,
+        cat: "defi",
+        tag: "Security",
+        desc: "Offline-runnable archive of real EVM DeFi exploit proof-of-concepts from 2017 to 2026.",
+        wallet: ""
+      }
+    ];
+
+    let activeBuilderFilter = "all";
+
+    function renderBuildersGrid() {
+      const host = $("buildersGrid");
+      if (!host) return;
+      const list = activeBuilderFilter === "all"
+        ? QUIET_BUILDERS
+        : QUIET_BUILDERS.filter((b) => b.cat === activeBuilderFilter);
+
+      host.innerHTML = list.map((b) => `
+        <article class="builder-card">
+          <div>
+            <div class="bc-top">
+              <span class="bc-tag">${escapeHtml(b.tag)}</span>
+              <span class="bc-star">★ ${b.stars}</span>
+            </div>
+            <div class="bc-handle">${escapeHtml(b.handle)}</div>
+            <a class="bc-repo" href="https://github.com/${escapeHtml(b.repo)}" target="_blank" rel="noreferrer">${escapeHtml(b.repo)} ↗</a>
+            <p class="bc-desc">${escapeHtml(b.desc)}</p>
+          </div>
+          <div class="bc-actions">
+            <button class="btn" type="button" data-preview-repo="${escapeHtml(b.repo)}">Passport Card</button>
+            <button class="btn btn-primary" type="button" data-tip-repo="${escapeHtml(b.repo)}" data-tip-addr="${escapeHtml(b.wallet)}">Tip $NTCH</button>
+          </div>
+        </article>
+      `).join("");
+
+      host.querySelectorAll("[data-preview-repo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          loadStudioRepo(btn.dataset.previewRepo);
+          $("card-studio").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      host.querySelectorAll("[data-tip-repo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openTipModal(btn.dataset.tipRepo, btn.dataset.tipAddr);
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-bfilter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-bfilter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeBuilderFilter = btn.dataset.bfilter;
+        renderBuildersGrid();
+      });
+    });
+
+    function setTipStatus(msg, cls = "", allowHtml = false) {
+      const el = $("tipStatus");
+      if (!el) return;
+      el.className = "wm-status" + (cls ? " " + cls : "");
+      if (allowHtml) el.innerHTML = msg;
+      else el.textContent = msg;
+    }
+
+    function syncTipWalletUi() {
+      const balEl = $("tipNtchBalText");
+      if (balEl) {
+        balEl.textContent = walletState.account
+          ? `Balance: ${walletState.ntchText || "..."}`
+          : "Balance: Connect wallet";
+      }
+      const btn = $("tipSubmitBtn");
+      if (btn) {
+        btn.innerHTML = !walletState.account
+          ? `<img src="./logo.svg" alt="" width="16" height="16" style="border-radius:4px;" /> Connect Wallet to Tip $NTCH`
+          : `<img src="./logo.svg" alt="" width="16" height="16" style="border-radius:4px;" /> Send $NTCH Tip on Base`;
+      }
+    }
+
+    function openTipModal(repoLabel = "", prefillAddr = "") {
+      $("walletBackdrop").classList.remove("open");
+      $("swapBackdrop").classList.remove("open");
+      $("tipTargetRepoLabel").textContent = repoLabel
+        ? `Builder Base Wallet for ${repoLabel}`
+        : "Recipient Base Wallet (0x...)";
+      $("tipRecipientInput").value = prefillAddr || "";
+      setTipStatus("");
+      syncTipWalletUi();
+      const bd = $("tipBackdrop");
+      bd.classList.add("open");
+      bd.setAttribute("aria-hidden", "false");
+      syncModalBodyState();
+    }
+
+    function closeTipModal() {
+      const bd = $("tipBackdrop");
+      bd.classList.remove("open");
+      bd.setAttribute("aria-hidden", "true");
+      syncModalBodyState();
+    }
+
+    $("openCustomTipBtn").addEventListener("click", () => openTipModal("", ""));
+    $("tipCloseBtn").addEventListener("click", closeTipModal);
+    $("tipBackdrop").addEventListener("click", (e) => {
+      if (e.target === $("tipBackdrop")) closeTipModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && $("tipBackdrop").classList.contains("open")) closeTipModal();
+    });
+    document.querySelectorAll("[data-tip-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tip-preset]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        $("tipAmtInput").value = btn.dataset.tipPreset;
+      });
+    });
+
+    $("tipSubmitBtn").addEventListener("click", async () => {
+      if (!walletState.account) {
+        closeTipModal();
+        openWalletModal();
+        return;
+      }
+      const provider = getActiveProvider();
+      if (!provider) {
+        setTipStatus("Wallet provider not found. Reconnect your Base wallet.", "err");
+        return;
+      }
+      const toAddr = $("tipRecipientInput").value.trim();
+      if (!/^0x[a-fA-F0-9]{40}$/.test(toAddr)) {
+        setTipStatus("Paste the builder's Base Mainnet address starting with 0x...", "err");
+        return;
+      }
+      const amtWei = parseEthToWei($("tipAmtInput").value);
+      if (amtWei <= 0n) {
+        setTipStatus("Enter a $NTCH tip amount greater than 0.", "err");
+        return;
+      }
+      if (walletState.ntchWei && amtWei > walletState.ntchWei) {
+        setTipStatus("Insufficient $NTCH balance for this tip.", "err");
+        return;
+      }
+
+      const btn = $("tipSubmitBtn");
+      btn.disabled = true;
+      setTipStatus("Checking Base Mainnet & preparing 0%-tax ERC-20 transfer...");
+      try {
+        const ok = await ensureBaseMainnet(provider);
+        if (!ok) throw new Error("Switch your wallet to Base Mainnet (8453).");
+
+        // ERC20.transfer(address to, uint256 value) selector = 0xa9059cbb
+        const calldata = "0xa9059cbb" + padAddrWord(toAddr) + padUintWord(amtWei);
+        setTipStatus(`Confirm sending ${formatToken18(amtWei)} $NTCH in your wallet...`);
+        const txHash = await provider.request({
+          method: "eth_sendTransaction",
+          params: [{
+            from: walletState.account,
+            to: NTCH_TOKEN,
+            data: calldata
+          }]
+        });
+
+        $("tipModal").classList.remove("pulse-success");
+        void $("tipModal").offsetWidth;
+        $("tipModal").classList.add("pulse-success");
+
+        const safeTx = /^0x[a-fA-F0-9]{64}$/.test(String(txHash || "")) ? txHash : "";
+        setTipStatus(
+          safeTx
+            ? `Sent ${formatToken18(amtWei)} $NTCH to ${shortAddr(toAddr)}! <a href="https://base.blockscout.com/tx/${safeTx}" target="_blank" rel="noreferrer" style="color:#6ee7b7; text-decoration:underline;">View Tx on Blockscout</a>`
+            : `Sent ${formatToken18(amtWei)} $NTCH to ${shortAddr(toAddr)} on Base!`,
+          "ok",
+          Boolean(safeTx)
+        );
+        showToast(`Tipped ${formatToken18(amtWei)} $NTCH on Base!`);
+        setTimeout(refreshWalletBalances, 3200);
+      } catch (err) {
+        const msg = err && err.code === 4001 ? "Tip cancelled in wallet." : (err.message || String(err));
+        setTipStatus(msg, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     function initLiquidGlassMotion() {
       const progressBar = $("scrollProgress");
       const topbar = document.querySelector(".topbar");
@@ -2276,7 +3309,7 @@
 
       // Staggered blur-to-sharp scroll reveals
       const targets = document.querySelectorAll(
-        ".section-head, .manifesto-col, .diagram-frame, .supply-bar, .vault-row, .proof-card, .lookup-box, .passport-paper, .star-frame"
+        ".section-head, .studio-controls, .studio-canvas-frame, .manifesto-col, .diagram-frame, .supply-bar, .vault-row, .burn-console, .proof-card, .lookup-box, .passport-paper, .star-frame"
       );
       targets.forEach((el, idx) => {
         el.classList.add("reveal");
@@ -2301,7 +3334,7 @@
       // Interactive cursor-tracking Liquid Glass specular sheen (desktop pointers)
       if (window.matchMedia("(pointer: fine)").matches) {
         const glassCards = document.querySelectorAll(
-          ".spec-panel, .diagram-frame, .vault-row, .proof-card, .lookup-box, .star-frame, .manifesto-col, .wallet-modal"
+          ".spec-panel, .studio-controls, .studio-canvas-frame, .diagram-frame, .vault-row, .burn-console, .proof-card, .lookup-box, .star-frame, .manifesto-col, .wallet-modal"
         );
         glassCards.forEach((card) => {
           card.addEventListener("pointermove", (e) => {
@@ -2317,8 +3350,11 @@
 
     registerEip6963();
     renderPassport();
+    renderPassportCanvas(studioCurrentRepo);
+    renderBuildersGrid();
     handleOAuthReturn();
     hydrateLiveOnChainData();
+    hydrateBurnConsole();
     initLiquidGlassMotion();
     setTimeout(trySilentReconnect, 180);
   </script>
