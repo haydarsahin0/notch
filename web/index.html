@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2.2.1" />
 </head>
 <body>
   <!-- Apple Liquid Glass Scroll Progress Hairline & Drifting Blue Aurora Backdrop -->
@@ -3636,11 +3636,11 @@
       let lightningX = 0.5;
       let nextLightningAt = 3.8 + Math.random() * 3.5;
 
-      // Pre-render photorealistic multi-puff volumetric storm cloud sprites
+      // Pre-render ultra-realistic soft volumetric storm cloud banks (zero hard circular edges)
       function makeCloudSprite(seed, darkTone) {
         const off = document.createElement("canvas");
-        off.width = 500;
-        off.height = 230;
+        off.width = 640;
+        off.height = 260;
         const c = off.getContext("2d");
         let s = seed;
         const rand = () => {
@@ -3648,37 +3648,58 @@
           return (s - 1) / 2147483646;
         };
 
-        // Layered storm-cloud puffs: dark rain belly + slate-blue body + crisp moonlight silver rim
-        const puffCount = 26;
-        for (let i = 0; i < puffCount; i++) {
-          const t = i / (puffCount - 1);
+        // Pass 1: Wide diffused atmospheric storm veil
+        c.save();
+        if ("filter" in c) c.filter = "blur(18px)";
+        for (let i = 0; i < 16; i++) {
+          const t = i / 15;
           const arch = Math.sin(t * Math.PI);
-          const cx = 74 + t * 352 + (rand() - 0.5) * 36;
-          const cy = 142 - arch * 58 + (rand() - 0.5) * 26;
-          const r = 50 + arch * 48 + rand() * 24;
+          const cx = 90 + t * 460 + (rand() - 0.5) * 60;
+          const cy = 152 - arch * 44 + (rand() - 0.5) * 28;
+          const rx = 68 + arch * 54 + rand() * 34;
+          const ry = 28 + arch * 26 + rand() * 14;
 
-          // Deep rain-laden storm belly
-          const gShadow = c.createRadialGradient(cx, cy + r * 0.24, r * 0.08, cx, cy + r * 0.14, r);
-          gShadow.addColorStop(0, darkTone ? "rgba(8, 18, 42, 0.84)" : "rgba(18, 34, 68, 0.72)");
-          gShadow.addColorStop(0.55, darkTone ? "rgba(15, 31, 66, 0.50)" : "rgba(28, 52, 98, 0.44)");
-          gShadow.addColorStop(1, "rgba(15, 31, 66, 0)");
-          c.fillStyle = gShadow;
+          const gBody = c.createRadialGradient(cx, cy, 4, cx, cy, rx);
+          gBody.addColorStop(0, darkTone ? "rgba(10, 21, 48, 0.72)" : "rgba(22, 42, 84, 0.58)");
+          gBody.addColorStop(0.55, darkTone ? "rgba(14, 30, 64, 0.36)" : "rgba(30, 56, 104, 0.28)");
+          gBody.addColorStop(1, "rgba(14, 30, 64, 0)");
+          c.fillStyle = gBody;
           c.beginPath();
-          c.arc(cx, cy + r * 0.14, r, 0, Math.PI * 2);
+          c.ellipse(cx, cy, rx, ry, (rand() - 0.5) * 0.2, 0, Math.PI * 2);
           c.fill();
-
-          // Luminous silver-blue billow highlights on upper cloud contours
-          if (rand() > 0.18) {
-            const gRim = c.createRadialGradient(cx - r * 0.14, cy - r * 0.36, r * 0.04, cx, cy - r * 0.2, r * 0.84);
-            gRim.addColorStop(0, darkTone ? "rgba(214, 234, 255, 0.34)" : "rgba(228, 242, 255, 0.40)");
-            gRim.addColorStop(0.45, "rgba(116, 168, 245, 0.16)");
-            gRim.addColorStop(1, "rgba(96, 148, 232, 0)");
-            c.fillStyle = gRim;
-            c.beginPath();
-            c.arc(cx, cy - r * 0.2, r * 0.84, 0, Math.PI * 2);
-            c.fill();
-          }
         }
+
+        // Pass 2: Soft upper moonlight-silver mist wisps along cloud tops
+        if ("filter" in c) c.filter = "blur(14px)";
+        for (let i = 0; i < 14; i++) {
+          const t = i / 13;
+          const arch = Math.sin(t * Math.PI);
+          const cx = 110 + t * 420 + (rand() - 0.5) * 48;
+          const cy = 112 - arch * 42 + (rand() - 0.5) * 20;
+          const rx = 56 + arch * 40 + rand() * 28;
+          const ry = 20 + arch * 16 + rand() * 10;
+
+          const gRim = c.createRadialGradient(cx, cy - 6, 2, cx, cy, rx);
+          gRim.addColorStop(0, darkTone ? "rgba(176, 208, 252, 0.22)" : "rgba(206, 228, 255, 0.28)");
+          gRim.addColorStop(0.5, "rgba(96, 148, 232, 0.08)");
+          gRim.addColorStop(1, "rgba(96, 148, 232, 0)");
+          c.fillStyle = gRim;
+          c.beginPath();
+          c.ellipse(cx, cy, rx, ry, (rand() - 0.5) * 0.16, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // Pass 3: Dark flat rain-bearing storm base shadow
+        if ("filter" in c) c.filter = "blur(20px)";
+        const baseGrad = c.createRadialGradient(320, 178, 12, 320, 178, 240);
+        baseGrad.addColorStop(0, darkTone ? "rgba(5, 11, 26, 0.68)" : "rgba(9, 18, 40, 0.52)");
+        baseGrad.addColorStop(0.65, "rgba(7, 15, 34, 0.24)");
+        baseGrad.addColorStop(1, "rgba(7, 15, 34, 0)");
+        c.fillStyle = baseGrad;
+        c.beginPath();
+        c.ellipse(320, 178, 250, 42, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
         return off;
       }
 
@@ -3702,8 +3723,8 @@
           const fromLeft = i % 2 === 0;
           const layer = i < Math.floor(count / 2) ? 0 : 1; // 0 = far, 1 = near
           const scale = (layer === 0 ? 1.0 : 1.32) * (W < 640 ? 0.72 : 1) * (0.88 + Math.random() * 0.42);
-          const cw = 500 * scale;
-          const ch = 230 * scale;
+          const cw = 640 * scale;
+          const ch = 260 * scale;
           const targetX = (i / Math.max(1, count - 1)) * (W + cw * 0.42) - cw * 0.42;
           const startX = fromLeft ? -cw - 70 - Math.random() * 140 : W + 70 + Math.random() * 140;
           clouds.push({
@@ -3714,7 +3735,7 @@
             startX,
             targetX,
             x: startX,
-            y: (layer === 0 ? -38 : -16) + Math.random() * (W < 640 ? 48 : 70),
+            y: (layer === 0 ? -56 : -30) + Math.random() * (W < 640 ? 44 : 62),
             driftSpeed: (layer === 0 ? 10 : 18) + Math.random() * 10,
             alpha: layer === 0 ? 0.78 : 0.96,
             delay: (i % 4) * 0.1
