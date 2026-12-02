@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2.2.2" />
+  <link rel="stylesheet" href="./styles.css?v=2.2.3" />
 </head>
 <body>
   <!-- Apple Liquid Glass Scroll Progress Hairline & Drifting Blue Aurora Backdrop -->
@@ -277,13 +277,6 @@
           </div>
           <div class="toast" id="walletToast"></div>
         </aside>
-      </div>
-
-      <div class="storm-hud" id="stormHud" aria-live="polite">
-        <span class="storm-dot" aria-hidden="true"></span>
-        <span class="storm-label" id="stormGaugeLabel">RAIN FILLING BASIN · 0%</span>
-        <button class="storm-replay-btn" id="stormReplayBtn" type="button" title="Replay storm and water fill">↻ Replay</button>
-        <button class="storm-replay-btn" id="stormPauseBtn" type="button" title="Pause or resume animation">⏸</button>
       </div>
     </section>
 
@@ -3608,13 +3601,10 @@
       }
     }
 
-    // === V2.2.2 ULTRA-FAST BATCHED 60FPS STORM CLOUDS + RAINFALL + RISING WATER BASIN ===
+    // === V2.2.3 ULTRA-FAST BATCHED 60FPS STORM CLOUDS + RAINFALL + RISING WATER BASIN ===
     function initStormWaterScene() {
       const hero = $("heroStorm");
       const canvas = $("stormCanvas");
-      const gaugeEl = $("stormGaugeLabel");
-      const replayBtn = $("stormReplayBtn");
-      const pauseBtn = $("stormPauseBtn");
       if (!hero || !canvas) return;
       const ctx = canvas.getContext("2d", { alpha: false });
       if (!ctx) return;
@@ -3891,24 +3881,6 @@
         if (!drops.length) buildRain();
       }
 
-      function resetStorm() {
-        paused = false;
-        if (pauseBtn) pauseBtn.textContent = "⏸";
-        startTime = performance.now();
-        lastTime = startTime;
-        simElapsed = 0;
-        waterFill = 0;
-        lightningAlpha = 0;
-        nextLightningAt = 2.6 + Math.random() * 2.2;
-        springs.forEach((sp) => { sp.h = 0; sp.v = 0; });
-        splashes.length = 0;
-        ripples.length = 0;
-        bubbles.length = 0;
-        buildClouds();
-        buildRain();
-        if (gaugeEl) gaugeEl.textContent = "CLOUDS ARRIVING · 0%";
-      }
-
       function drawFrame(now) {
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
         lastTime = now;
@@ -3954,16 +3926,6 @@
           waterFill = 1 - Math.pow(1 - fillT, 1.8);
         } else {
           waterFill = 0;
-        }
-
-        if (gaugeEl && (frameCount & 3) === 0) {
-          const pct = Math.round(waterFill * 100);
-          const nextTxt = simElapsed < 0.35
-            ? "CLOUDS ARRIVING · 0%"
-            : pct < 100
-              ? `RAIN FILLING BASIN · ${pct}%`
-              : "BASIN FULL · LIVE RAINFALL";
-          if (gaugeEl.textContent !== nextTxt) gaugeEl.textContent = nextTxt;
         }
 
         stepSprings(dt);
@@ -4160,25 +4122,10 @@
         }
       });
       hero.addEventListener("pointerdown", (e) => {
-        if (paused || e.target.closest("a, button, input")) return;
+        if (e.target.closest("a, button, input")) return;
         const rect = hero.getBoundingClientRect();
         disturbWater(e.clientX - rect.left, 10.5, true);
       });
-
-      if (replayBtn) {
-        replayBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          resetStorm();
-        });
-      }
-      if (pauseBtn) {
-        pauseBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          paused = !paused;
-          pauseBtn.textContent = paused ? "▶" : "⏸";
-          if (!paused) lastTime = performance.now();
-        });
-      }
 
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver((entries) => {
