@@ -160,6 +160,18 @@ flowchart LR
 | **浅色档案纸 (Light)** | [![NOTCH Light](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=light&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38)](https://notchprotocol.org)`` |
 | **深色黑曜石 (Dark)** | [![NOTCH Dark](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=dark&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38&theme=dark)](https://notchprotocol.org)`` |
 
+如需让徽章跟随读者的配色偏好，请替换以下三个网址中的 `OWNER` 和 `REPO`。省略 `stars` 参数时，徽章会显示当前的星标数。备用图片使用默认的浅色主题。
+
+```html
+<a href="https://notchprotocol.org/#passport">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.notchprotocol.org/badge/OWNER/REPO.svg?theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.notchprotocol.org/badge/OWNER/REPO.svg?theme=light">
+    <img src="https://api.notchprotocol.org/badge/OWNER/REPO.svg" alt="此仓库的 NOTCH 徽章">
+  </picture>
+</a>
+```
+
 ---
 
 <details>

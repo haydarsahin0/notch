@@ -175,6 +175,18 @@ Every notched repository gets a dynamic SVG badge served from `api.notchprotocol
 | **Archival Paper (Light)** | [![NOTCH Light](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=light&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38)](https://notchprotocol.org)`` |
 | **Obsidian (Dark)** | [![NOTCH Dark](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=dark&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/OWNER/REPO.svg?stars=38&theme=dark)](https://notchprotocol.org)`` |
 
+To follow the reader’s color scheme, replace `OWNER` and `REPO` in all three URLs. The badge uses the live star count when you omit `stars`. The fallback image uses the default light theme.
+
+```html
+<a href="https://notchprotocol.org/#passport">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.notchprotocol.org/badge/OWNER/REPO.svg?theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.notchprotocol.org/badge/OWNER/REPO.svg?theme=light">
+    <img src="https://api.notchprotocol.org/badge/OWNER/REPO.svg" alt="NOTCH badge for this repository">
+  </picture>
+</a>
+```
+
 ---
 
 <details>
