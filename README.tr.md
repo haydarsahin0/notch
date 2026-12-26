@@ -175,6 +175,18 @@ NOTCH alan her repo `api.notchprotocol.org` üzerinden canlı sunulan resmi NOTC
 | **Arşiv Kağıdı (Light)** | [![NOTCH Light](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=light&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/KULLANICI/REPO.svg?stars=38)](https://notchprotocol.org)`` |
 | **Obsidyen (Dark)** | [![NOTCH Dark](https://api.notchprotocol.org/badge/haydarsahin0/notch.svg?stars=38&theme=dark&v=2)](https://notchprotocol.org/#passport) | ``[![Notched](https://api.notchprotocol.org/badge/KULLANICI/REPO.svg?stars=38&theme=dark)](https://notchprotocol.org)`` |
 
+Okuyucunun renk tercihine uyum sağlamak için üç URL’de de `OWNER` ve `REPO` alanlarını değiştirin. `stars` parametresini belirtmezseniz rozet güncel yıldız sayısını gösterir. Yedek görsel varsayılan açık temayı kullanır.
+
+```html
+<a href="https://notchprotocol.org/#passport">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.notchprotocol.org/badge/OWNER/REPO.svg?theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.notchprotocol.org/badge/OWNER/REPO.svg?theme=light">
+    <img src="https://api.notchprotocol.org/badge/OWNER/REPO.svg" alt="Bu deponun NOTCH rozeti">
+  </picture>
+</a>
+```
+
 ---
 
 <details>
